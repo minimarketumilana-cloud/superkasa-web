@@ -4,7 +4,7 @@
 // cena je v nabídce podle obratu. Než se cokoli z toho změní, ověřit proti partnerské smlouvě.
 
 /** Jméno poskytovatele platebních služeb. Prázdné = stránka ho nejmenuje („licencovaný poskytovatel“). */
-export const ACQUIRER = "Teya";
+export const ACQUIRER = "";
 
 const who = (named, generic) => (ACQUIRER ? named(ACQUIRER) : generic);
 
