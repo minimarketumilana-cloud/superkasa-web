@@ -12,6 +12,7 @@ Web je česky (https://superkasa.cz/), vietnamsky (https://superkasa.cz/vi/) a a
 - [Ceník SuperKasa – 99 Kč měsíčně s DPH, 10 dní zdarma](https://superkasa.cz/cenik.html): Tarify Obchod, Gastro a Služby za 99 Kč měsíčně nebo 990 Kč ročně včetně DPH. 10 dní zdarma, pokladna běží v prohlížeči. Doplňky od 69 Kč.
 - [Pokladna s EET 2.0 – tržby odesílá na pozadí](https://superkasa.cz/eet.html): Jak SuperKasa odesílá tržby do EET 2.0: na pozadí, s opakováním při výpadku internetu a se zkušebním režimem. Termíny a postup pro DIS+.
 - [Jak začít – pokladna SuperKasa v prohlížeči bez instalace](https://superkasa.cz/jak-zacit.html): Pokladnu SuperKasa založíte v prohlížeči na počítači, tabletu i mobilu. Nic se neinstaluje, 10 dní zdarma. Jaké vybavení budete potřebovat.
+- [Platební terminál i bez pokladny SuperKasa](https://superkasa.cz/platebni-terminal.html): Zařídíme vám platební terminál na karty. Funguje samostatně nebo s jakoukoli pokladnou, SuperKasu mít nemusíte. Nabídku připravíme podle obratu.
 - [Kontakt](https://superkasa.cz/kontakt.html): Kontakt na výrobce pokladny SuperKasa: Thanh Lam Nguyen, IČO 14161648, 1. května 117/141, 725 25 Ostrava, tel. +420 608 886 882.
 
 ## Návody

@@ -1,6 +1,7 @@
 // Společné části stránek: ikony, karty, hlavička a patička. Výsledkem jsou obyčejné statické HTML soubory.
 import { createHash } from "node:crypto";
 import { LANG_INFO, LANGS, SITE, langHref, pageUrl } from "./i18n.mjs";
+import { TERMINAL } from "./terminal-texty.mjs";
 export { SITE };
 export const INLINE_JS = 'document.documentElement.className+=" js"';
 
@@ -337,6 +338,7 @@ ${body.trim()}
         <h2>${L.footPages}</h2>
         <ul>
           ${NAV_FILES.map((href, i) => `<li><a href="${href}">${L.nav[i]}</a></li>`).join("\n          ")}
+          <li><a href="platebni-terminal.html">${TERMINAL[lang].nav}</a></li>
           <li><a href="${DEMO_URL}">${L.demoLink}</a></li>
         </ul>
       </div>
