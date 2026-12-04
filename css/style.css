@@ -805,3 +805,9 @@ h2 { line-height: 1.14; }
   .steps-row li::before { left: 22px; top: 22px; }
 }
 @media (min-width: 640px) and (max-width: 999px) { .steps-row { grid-template-columns: 1fr 1fr; } }
+
+/* Přihlášení přes Google: světlé tlačítko podle pravidel značky Google (bílé, šedý okraj, barevné G). */
+.login-oauth { display: grid; gap: 8px; }
+.btn-oauth { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; background: #fff; color: #1f1f1f; border: 1px solid #dadce0; font-weight: 600; text-decoration: none; }
+.btn-oauth:hover { background: #f7f8f8; border-color: #c6c9cc; }
+.login-oauth-or { text-align: center; color: var(--muted); }

@@ -74,6 +74,19 @@
         .then(function () { btn.disabled = false; btn.textContent = label; });
     };
     form.addEventListener("submit", function (e) { e.preventDefault(); send(); });
+    // Přihlášení přes Google: tlačítko jen pro poskytovatele, které cloud opravdu nabízí (bez klíčů žádné).
+    var oauth = form.querySelector(".login-oauth");
+    if (oauth) {
+      fetch(api + "/api/cloud/oauth/providers", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : { providers: [] }; })
+        .then(function (d) {
+          var list = (d && d.providers) || [];
+          var any = false;
+          oauth.querySelectorAll("[data-p]").forEach(function (a) { a.hidden = list.indexOf(a.getAttribute("data-p")) < 0; if (!a.hidden) any = true; });
+          oauth.hidden = !any;
+        })
+        .catch(function () { oauth.hidden = true; });
+    }
   }
 
   var seg = document.querySelector(".picker .seg");

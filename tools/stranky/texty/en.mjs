@@ -455,6 +455,8 @@ export default {
     offline: "The sign-in server isn't responding right now. Please try again in a moment, or open your shop's own address (name.superkasa.cz).",
     forgot: `Forgot your password? Open your shop's address (name.superkasa.cz) on a device that is not signed in yet and tap Forgot password. Enter the account e-mail, the owner PIN and a new password. Or call us: <a href="tel:+420608886882">${PHONE}</a>.`,
     register: "No till yet? Create one free (10 days)",
+    google: "Sign in with Google",
+    orEmail: "or with email and password",
     pcTitle: "More devices and staff",
     pcText: "The till runs at your shop's own address (name.superkasa.cz). Open it on a new computer, tablet or phone and the owner signs in once with e-mail and password. Staff then sign in with their PIN.",
     accText: "The owner's e-mail and password are entered when creating the shop on app.superkasa.cz. You can change them in Admin → System → Owner account.",

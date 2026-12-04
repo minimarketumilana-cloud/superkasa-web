@@ -460,6 +460,8 @@ export default {
     offline: "Server přihlášení teď neodpovídá. Zkuste to prosím za chvíli, nebo otevřete přímo adresu svého obchodu (název.superkasa.cz).",
     forgot: `Zapomenuté heslo? Otevřete adresu svého obchodu (název.superkasa.cz) na zařízení, které ještě není přihlášené, a klepněte na Zapomenuté heslo. Zadáte e-mail účtu, PIN majitele a nové heslo. Jinak zavolejte: <a href="tel:+420608886882">${PHONE}</a>.`,
     register: "Nemáte pokladnu? Založit zdarma (10 dní)",
+    google: "Přihlásit se přes Google",
+    orEmail: "nebo e-mailem a&nbsp;heslem",
     pcTitle: "Další zařízení a prodavači",
     pcText: "Pokladna běží na adrese vašeho obchodu (název.superkasa.cz). Na novém počítači, tabletu nebo mobilu ji otevřete a majitel se jednou přihlásí e-mailem a heslem. Prodavači se pak přihlašují svým PINem.",
     accText: "E-mail a heslo majitele zadáte při založení obchodu na app.superkasa.cz. Změníte je ve Správě → Systém → Účet majitele.",

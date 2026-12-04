@@ -392,6 +392,11 @@ export const prihlaseni = (c) => {
     <div class="grid grid-2">
       <form class="card login-form" id="login-form" action="https://app.superkasa.cz/#prihlaseni" method="post" novalidate data-api="https://app.superkasa.cz" data-busy="${t.busy}" data-choose="${t.choose}" data-error="${t.error}" data-offline="${t.offline}">
         <h2>${t.h1}</h2>
+        <!-- Přihlášení přes Google: skript tlačítko ukáže, jen když ho SuperKasa Cloud nabízí (/api/cloud/oauth/providers). -->
+        <div class="login-oauth" hidden>
+          <a class="btn btn-oauth" data-p="google" href="https://app.superkasa.cz/api/cloud/oauth/google/start" hidden><img src="${c.up}img/google-g.svg" alt="" width="18" height="18">${t.google}</a>
+          <p class="small login-oauth-or">${t.orEmail}</p>
+        </div>
         <!-- Upozornění na nedostupný server je ve výchozím stavu skryté: skript ho ukáže až po skutečném selhání. Heslo nikdy v adrese (POST). -->
         <p class="cloud-soon" id="login-note" role="status" hidden></p>
         <noscript><p class="cloud-soon">${t.noscript}</p></noscript>

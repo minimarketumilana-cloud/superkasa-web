@@ -455,6 +455,8 @@ export default {
     offline: "Máy chủ đăng nhập hiện chưa phản hồi. Vui lòng thử lại sau ít phút, hoặc mở thẳng địa chỉ cửa hàng của bạn (ten-cua-hang.superkasa.cz).",
     forgot: `Quên mật khẩu? Mở địa chỉ cửa hàng của bạn (ten-cua-hang.superkasa.cz) trên thiết bị chưa đăng nhập và bấm Quên mật khẩu. Nhập e-mail tài khoản, mã PIN của chủ và mật khẩu mới. Hoặc gọi: <a href="tel:+420608886882">${PHONE}</a>.`,
     register: "Chưa có máy tính tiền? Tạo miễn phí (10 ngày)",
+    google: "Đăng nhập bằng Google",
+    orEmail: "hoặc bằng email và mật khẩu",
     pcTitle: "Thiết bị khác và nhân viên",
     pcText: "Máy tính tiền chạy tại địa chỉ riêng của cửa hàng (ten-cua-hang.superkasa.cz). Mở địa chỉ này trên máy tính, máy tính bảng hoặc điện thoại mới, chủ đăng nhập một lần bằng e-mail và mật khẩu. Sau đó nhân viên đăng nhập bằng mã PIN của mình.",
     accText: "Chủ nhập e-mail và mật khẩu khi tạo cửa hàng trên app.superkasa.cz. Có thể đổi trong Quản lý → Hệ thống → Tài khoản chủ.",
