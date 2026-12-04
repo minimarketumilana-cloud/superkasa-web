@@ -1,5 +1,5 @@
 // Ceník, EET 2.0, Jak začít, Přihlášení a Kontakt. Texty jsou ve slovníku c.T.<stránka> (tools/stranky/texty/<jazyk>.mjs).
-import { CONTACT_EMAIL, DEMO_URL, LOGIN_LIVE, ORG, ORG_ID, PROVIDER, REGISTER_URL, SITE, card, cta, faqLd, faqSection, icon, plain, software } from "./parts.mjs";
+import { CONTACT_EMAIL, DEMO_URL, LOGIN_LIVE, ORG, ORG_ID, PROVIDER, REGISTER_URL, SITE, card, googleSignupBtn, cta, faqLd, faqSection, icon, plain, software } from "./parts.mjs";
 import { pageUrl } from "./i18n.mjs";
 import { FEATURE_ORDER } from "./obory.mjs";
 
@@ -407,6 +407,7 @@ export const prihlaseni = (c) => {
         <div class="login-shops" hidden></div>
         <p class="small">${t.forgot}</p>
         <a class="btn btn-gold login-register" href="${REGISTER_URL}">${t.register}</a>
+        ${googleSignupBtn(c)}
       </form>
       <article class="card">
         ${icon("monitor")}

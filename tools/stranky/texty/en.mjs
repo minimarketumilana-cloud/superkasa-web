@@ -20,6 +20,7 @@ export default {
     loginSoon: "",
     loginAria: "Sign in to your till",
     registerBtn: "Try it free",
+    googleSignup: "Sign up with Google",
     demoBtn: "Try the demo",
     demoLink: "Till demo",
     registerCta: "Create in the browser",

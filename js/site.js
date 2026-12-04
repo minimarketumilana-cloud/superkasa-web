@@ -89,6 +89,18 @@
     }
   }
 
+  // Registrace přes Google (úvod, přihlášení): tlačítko se ukáže, jen když ho SuperKasa Cloud nabízí.
+  var signup = document.querySelectorAll("a[data-oauth]");
+  if (signup.length && window.fetch) {
+    fetch("https://app.superkasa.cz/api/cloud/oauth/providers", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : { providers: [] }; })
+      .then(function (d) {
+        var list = (d && d.providers) || [];
+        signup.forEach(function (a) { a.hidden = list.indexOf(a.getAttribute("data-oauth")) < 0; });
+      })
+      .catch(function () {});
+  }
+
   var seg = document.querySelector(".picker .seg");
   if (seg) {
     var kinds = document.querySelectorAll(".picker .obor-kind");

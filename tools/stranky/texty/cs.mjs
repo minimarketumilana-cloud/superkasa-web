@@ -22,6 +22,7 @@ export default {
     loginSoon: "",
     loginAria: "Přihlásit se do pokladny",
     registerBtn: "Vyzkoušet zdarma",
+    googleSignup: "Registrovat přes Google",
     demoBtn: "Vyzkoušet ukázku",
     demoLink: "Ukázka pokladny",
     registerCta: "Založit v prohlížeči",

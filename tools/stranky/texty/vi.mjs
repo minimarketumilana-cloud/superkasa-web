@@ -20,6 +20,7 @@ export default {
     loginSoon: "",
     loginAria: "Đăng nhập vào máy tính tiền",
     registerBtn: "Dùng thử miễn phí",
+    googleSignup: "Đăng ký bằng Google",
     demoBtn: "Thử bản demo",
     demoLink: "Bản demo máy tính tiền",
     registerCta: "Tạo trên trình duyệt",

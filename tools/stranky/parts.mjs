@@ -12,6 +12,11 @@ export const INLINE_JS = 'document.documentElement.className+=" js"';
 export const LOGIN_LIVE = true;
 /** Registrace nového obchodu v SuperKasa Cloud (jen když LOGIN_LIVE). */
 export const REGISTER_URL = "https://app.superkasa.cz/";
+/** Registrace přes Google (SuperKasa Cloud): výběr účtu Google → registrační formulář s ověřeným e-mailem, bez hesla. */
+export const GOOGLE_SIGNUP_URL = "https://app.superkasa.cz/api/cloud/oauth/google/start?registrace=1";
+/** Tlačítko je ve výchozím stavu skryté; js/site.js ho ukáže, jen když cloud Google nabízí. */
+export const googleSignupBtn = (c, cls = "") =>
+  LOGIN_LIVE ? `<a class="btn btn-oauth${cls ? " " + cls : ""}" data-oauth="google" href="${GOOGLE_SIGNUP_URL}" hidden><img src="${c.up}img/google-g.svg" alt="" width="18" height="18">${c.T.common.googleSignup}</a>` : "";
 /** Veřejná ukázka pokladny s vymyšlenými daty (demo.superkasa.cz) – bez registrace, data se každou noc smažou. */
 export const DEMO_URL = "https://demo.superkasa.cz/";
 
