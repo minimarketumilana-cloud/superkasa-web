@@ -140,7 +140,9 @@ Před zapnutím:
    analytiku. Navržená doba uchování jednotlivých záznamů je 30 dní; ověřit, že nastavení a logy hostitele
    tomu odpovídají. Souhrny lze držet déle. Upravit zásady podle skutečného nastavení a poskytovatele.
 3. Z konzole opsat veřejný host účtu `*.matomo.cloud` a číselné ID webu. Nikdy nedávat do HTML API klíč.
-   Sestavení: `SK_MATOMO_HOST=… SK_MATOMO_SITE_ID=… node tools/sestavit.mjs`.
+   Pro ověřený účet SuperKasa (`superkasa.matomo.cloud`, ID `1`) spustit
+   `node tools/sestavit-matomo.mjs --pripravit`. Příkaz sestaví a zkontroluje soubory, nic nepublikuje.
+   Obecné sestavení: `SK_MATOMO_HOST=… SK_MATOMO_SITE_ID=… node tools/sestavit.mjs`.
    Stejně nastavit proměnné pro `node tools/overit-navstevnost.mjs`; dále spustit `node tools/overit.mjs`.
    Bez volby nebo při odmítnutí se nic neodesílá. Volbu lze změnit pod stránkou i v zásadách.
    Přihlášení, pokladna, text chatu, parametry URL a formuláře se neměří.
