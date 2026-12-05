@@ -1,3 +1,4 @@
+import { umamiConnect, umamiEnabled, umamiFooter, umamiFooterLink, umamiPage, umamiPanel, umamiScript } from "./umami.mjs";
 // Společné části stránek: ikony, karty, hlavička a patička. Výsledkem jsou obyčejné statické HTML soubory.
 import { createHash } from "node:crypto";
 import { LANG_INFO, LANGS, SITE, langHref, pageUrl } from "./i18n.mjs";
@@ -133,7 +134,7 @@ export const CSP = [
   // Bez 'unsafe-inline': stránky nemají žádný vložený styl (style="…" ani <style>), mezery řeší třídy u-* v css/style.css.
   "style-src 'self'",
   "img-src 'self' data:",
-  "connect-src 'self' https://app.superkasa.cz",
+  "connect-src 'self' https://app.superkasa.cz" + umamiConnect,
   "base-uri 'self'",
   "form-action 'self' https://app.superkasa.cz",
 ].join("; ");
@@ -264,6 +265,7 @@ const langSwitch = (c, file) => `<nav class="langs" aria-label="${c.T.common.lan
 export function page(c, { file, title, desc, current, body, noindex = false, canonicalPath, canonicalUrl, jsonld, footerObory = [], altLangs = LANGS, og = {} }) {
   const { T, up, lang } = c;
   const L = T.common;
+  const configureUmami = umamiPage(file);
   const target = canonicalPath ?? file;
   const url = pageUrl(lang, target);
   const noindexCanonical = canonicalUrl ?? (canonicalPath ? url : null);
@@ -308,7 +310,7 @@ ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternat
 ${fontPreload(lang, up)}
 <script>${INLINE_JS}</script>
 <script src="${up}js/site.js" defer></script>
-${ld}</head>
+${configureUmami ? umamiScript(up) : ""}${ld}</head>
 <body>
 <a class="skip" href="#obsah">${L.skip}</a>
 <header class="site-header">
@@ -329,7 +331,7 @@ ${ld}</head>
 </header>
 <main id="obsah">
 ${body.trim()}
-</main>
+${configureUmami ? umamiPanel(lang, file) + "\n" : ""}</main>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
@@ -357,13 +359,13 @@ ${body.trim()}
         <h2>${L.footDocs}</h2>
         <ul>
           <li><a href="obchodni-podminky.html">${L.docOp}</a></li>
-          <li><a href="ochrana-osobnich-udaju.html">${L.docGdpr}</a></li>
+          <li><a href="ochrana-osobnich-udaju.html">${L.docGdpr}</a></li>${umamiEnabled ? "\n          " + umamiFooterLink(lang) : ""}
           <li><a href="https://eet.gov.cz/" rel="noopener">${L.docEet}</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      ${L.footBottom}
+      ${umamiFooter(lang, L.footBottom)}
     </div>
   </div>
 </footer>

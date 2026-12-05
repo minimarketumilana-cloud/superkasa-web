@@ -1,3 +1,4 @@
+import { umamiEnabled, umamiPrivacy, umamiPrivacySummary } from "./umami.mjs";
 // Obchodní podmínky (včetně smlouvy o zpracování osobních údajů) a zásady ochrany osobních údajů SuperKasa.
 // Odpovídají skutečnému provozu: pokladna jen v prohlížeči (SuperKasa Cloud), pronájem 99 Kč/měsíc s DPH, 10 dní zkouška,
 // 3 dny tolerance, server INTERNET CZ v ČR. Fakta: src/domain/license.ts, src/services/license.ts, deploy/cloud/zaloha.sh.
@@ -163,7 +164,7 @@ export const gdpr = {
 
     <h2>2. Web superkasa.cz</h2>
     <ul>
-      <li>Web nepoužívá cookies, analytické ani reklamní nástroje a nenačítá obsah z cizích serverů.</li>
+      ${umamiEnabled ? umamiPrivacy : "<li>Web nepoužívá cookies, analytické ani reklamní nástroje a nenačítá obsah z cizích serverů.</li>"}
       <li>Web běží na službě GitHub Pages (GitHub, Inc., USA). Ta technicky zaznamenává přístupy (IP adresu, čas, adresu stránky, údaje o prohlížeči) kvůli provozu a zabezpečení. Předání do USA se opírá o rozhodnutí Evropské komise o odpovídající ochraně (EU-US Data Privacy Framework). Právní základ: oprávněný zájem na provozu a zabezpečení webu (čl. 6 odst. 1 písm. f) GDPR).</li>
     </ul>
 
@@ -255,7 +256,7 @@ export const legalStub = (c, kind) => {
     <div class="actions"><a class="btn btn-primary" href="../${file}" hreflang="cs">${t.readCzech}</a></div>
     <h2>${t.summaryTitle}</h2>
     <ul class="checks">
-      ${(op ? t.opSummary : t.gdprSummary).map((x) => `<li>${x}</li>`).join("\n      ")}
+      ${(op ? t.opSummary : umamiPrivacySummary(c.lang, t.gdprSummary)).map((x) => `<li>${x}</li>`).join("\n      ")}
     </ul>
     <p class="small mt-2">${t.help}</p>
   </div>

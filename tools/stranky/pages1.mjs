@@ -1,3 +1,4 @@
+import { umamiEnabled } from "./umami.mjs";
 // Úvod a Funkce. Texty jsou ve slovníku c.T.index a c.T.funkce (tools/stranky/texty/<jazyk>.mjs).
 import { pageUrl, SITE } from "./i18n.mjs";
 import { DEMO_URL, LOGIN_LIVE, REGISTER_URL, card, googleSignupBtn, cta, faqLd, faqSection, icon, software } from "./parts.mjs";
@@ -43,7 +44,7 @@ export const index = (c) => {
         <h1>${t.h1}</h1>
         <p class="lead">${t.lead}</p>
         <div class="actions hero-cta">
-          ${LOGIN_LIVE ? `<a class="btn btn-gold btn-lg" href="${REGISTER_URL}">${t.heroCta[0]}</a>` : ""}
+          ${LOGIN_LIVE ? `<a class="btn btn-gold btn-lg" href="${REGISTER_URL}"${umamiEnabled ? " data-sk-umami-trial" : ""}>${t.heroCta[0]}</a>` : ""}
           ${googleSignupBtn(c, "btn-lg")}
           <a class="btn btn-ghost btn-lg" href="${DEMO_URL}">${c.T.common.demoBtn}</a>
         </div>
