@@ -31,11 +31,16 @@
     // when the vendor has actually mounted its own launcher.
     const update = () => {
       const launcher = document.querySelector(".sk-help-launch");
-      const button = document.getElementById("widgetButtonFrame") ||
-        document.getElementById("button-application-iframe");
-      if (launcher) launcher.hidden = Boolean(button && button.getClientRects().length);
+      const active = ["widgetButtonFrame", "widgetMessengerFrame", "button-application-iframe", "messenger-application-iframe"].some(id => {
+        const frame = document.getElementById(id);
+        const box = frame?.getBoundingClientRect();
+        return box && box.width > 0 && box.height > 0 && getComputedStyle(frame).visibility !== "hidden";
+      });
+      if (launcher) launcher.hidden = active;
     };
-    new MutationObserver(update).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(update).observe(document.body, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"]
+    });
     update();
     const script = document.createElement("script");
     script.async = true;
