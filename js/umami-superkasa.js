@@ -31,6 +31,11 @@
   const allowed = () => !deniedHere && !privacySignal() && currentChoice() === "allow";
   const header = tracked ? document.querySelector(".site-header") : null;
   let banner;
+  function updateBannerSpace() {
+    const height = banner && !banner.hidden ? Math.ceil(banner.getBoundingClientRect().height) : 0;
+    if (height) document.documentElement.style.setProperty("--sk-umami-space", height + "px");
+    else document.documentElement.style.removeProperty("--sk-umami-space");
+  }
   function showBanner(show) {
     if (!header) return;
     if (show && !banner) {
@@ -59,10 +64,14 @@
       inner.append(copy, actions);
       banner.append(inner);
       header.before(banner);
+      // Space for the bottom bar also keeps the mobile menu and chatbot above it.
+      if ("ResizeObserver" in window) new ResizeObserver(updateBannerSpace).observe(banner);
+      else window.addEventListener("resize", updateBannerSpace);
     }
     if (!banner) return;
     const restoreFocus = !show && !banner.hidden && banner.contains(document.activeElement);
     banner.hidden = !show;
+    updateBannerSpace();
     if (restoreFocus) header.querySelector(".brand")?.focus({ preventScroll: true });
   }
   const isCampaign = ({ source, medium, campaign } = {}) =>

@@ -812,32 +812,41 @@ h2 { line-height: 1.14; }
 .btn-oauth:hover { background: #f7f8f8; border-color: #c6c9cc; }
 .login-oauth-or { text-align: center; color: var(--muted); }
 
-/* Volitelná analytika: banner patří do toku stránky, aby nezakrýval ovládání ani poradnu. */
+/* Volitelná analytika: spodní, neblokující lišta se stejnou váhou obou voleb. */
+html { scroll-padding-block-end: var(--sk-umami-space, 0px); }
+body { padding-block-end: var(--sk-umami-space, 0px); }
 .sk-umami-banner {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 22;
+  max-block-size: min(50dvh, 15rem);
+  overflow: auto;
   background: var(--plum-soft);
   color: var(--plum-dark);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  padding-block-end: env(safe-area-inset-bottom);
 }
 .sk-umami-banner-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) max-content;
   align-items: center;
-  gap: .75rem 1.5rem;
-  padding-block: .65rem;
-  font-size: .9rem;
-  line-height: 1.45;
+  gap: .55rem 1rem;
+  padding-block: .6rem;
+  padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+  font-size: .85rem;
+  line-height: 1.35;
 }
-.sk-umami-banner-inner p { margin: .15rem 0 0; }
+.sk-umami-banner-inner p { margin: .1rem 0 0; }
 .sk-umami-banner-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .55rem;
+  gap: .45rem;
 }
 .sk-umami-banner-actions .btn {
   min-height: 44px;
   min-width: 0;
   white-space: normal;
-  padding: .5rem .85rem;
+  padding: .45rem .7rem;
   line-height: 1.2;
   text-align: center;
   background: var(--white);
@@ -845,6 +854,15 @@ h2 { line-height: 1.14; }
 }
 .sk-umami-banner-actions .btn:hover { background: var(--gold-soft); }
 @media (max-width: 620px) {
-  .sk-umami-banner-inner { grid-template-columns: 1fr; gap: .5rem; }
+  .sk-umami-banner-inner { grid-template-columns: 1fr; gap: .4rem; }
 }
-@media print { .sk-umami-banner { display: none; } }
+@media (max-width: 1220px) {
+  .js:has(.sk-umami-banner:not([hidden])) .nav {
+    max-block-size: calc(100dvh - var(--sk-umami-space, 0px) - 5.25rem);
+    overflow: auto;
+  }
+}
+@media print {
+  .sk-umami-banner { display: none; }
+  body { padding-block-end: 0; }
+}

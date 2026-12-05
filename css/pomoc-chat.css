@@ -2,7 +2,7 @@
 .sk-help-launch {
   position: fixed;
   inset-inline-end: max(1rem, env(safe-area-inset-right));
-  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  inset-block-end: calc(var(--sk-umami-space, 0px) + max(1rem, env(safe-area-inset-bottom)));
   z-index: 20;
   min-height: 48px;
   max-width: calc(100vw - 2rem);
@@ -21,8 +21,8 @@
   box-sizing: border-box;
   width: min(460px, calc(100% - 1.5rem));
   max-width: none;
-  max-height: min(650px, calc(100dvh - 2rem));
-  inset: auto max(.75rem, env(safe-area-inset-right)) max(.75rem, env(safe-area-inset-bottom)) auto;
+  max-height: min(650px, calc(100dvh - 2rem - var(--sk-umami-space, 0px)));
+  inset: auto max(.75rem, env(safe-area-inset-right)) calc(var(--sk-umami-space, 0px) + max(.75rem, env(safe-area-inset-bottom))) auto;
   margin: 0;
   padding: clamp(.85rem, 3.5vw, 1.3rem);
   overflow: auto;
