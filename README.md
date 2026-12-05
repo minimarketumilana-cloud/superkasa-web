@@ -1,8 +1,8 @@
 # superkasa.cz – prezentační web pokladny SuperKasa
 
-Statický web: hotové HTML a CSS, jeden malý skript na mobilní menu a filtr oborů (`js/site.js`). Žádný framework,
-na hosting se nahrávají soubory tak, jak jsou. Žádné cookies ani sledovací skripty (proto není potřeba cookie lišta).
-Písmo je systémové, nic se nenačítá z cizích serverů.
+Statický web: hotové HTML a CSS, malý skript na mobilní menu, filtr oborů a načtení poradny (`js/site.js`). Žádný framework,
+na hosting se nahrávají soubory tak, jak jsou. Ve výchozí konfiguraci bez cookies a sledovacích skriptů.
+Písma a skripty poradny jsou na stejném webu.
 
 Web je ve třech jazycích: **čeština** v kořeni (`/index.html`…), **vietnamština** v `/vi/` a **angličtina** v `/en/` – se stejnými
 názvy souborů. Přepínač jazyků v hlavičce (na mobilu v menu) vede na stejnou stránku v jiném jazyce, každá stránka má
@@ -121,3 +121,28 @@ zobrazí kořenovou českou `404.html`.
 
 Obchodní podmínky a ochrana osobních údajů jsou v konečném znění pro pronájem v prohlížeči (`pages3.mjs`); chybí v nich
 jen kontaktní e-mail (`CONTACT_EMAIL`).
+
+## Chat a souhrnná návštěvnost
+
+Chat nabízí automatické odpovědi z připravené nápovědy, ne generativní AI ani živou obsluhu.
+Dotazy se zpracují v prohlížeči a neukládají se. Odkaz na kontakt uživatele přesměruje na kontaktní stránku;
+zprávu neodesílá za něj.
+
+Měření návštěvnosti je **vypnuté**, dokud není aktivované pro schválený účet. Jde o souhrnná zobrazení, návštěvy
+(příchody, ne unikátní lidé), stránky, zdroje, zařízení a země. Nejde o jmenný seznam ani o registrace do pokladny.
+
+Před zapnutím:
+1. V účtu vlastníka otevřít [Cloudflare Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics),
+   přidat `superkasa.cz` a použít ruční instalaci. Není nutné měnit DNS ani GitHub Pages.
+2. Ověřit podmínky zpracování a doplnit údaje o právním základu, příjemci/předání a době uchování
+   do zásad ochrany údajů. Nepublikovat neověřené právní předpoklady.
+3. Veřejný token měření ze snippetu (nikoli přístupový API klíč) vložit při sestavení:
+   `SK_ANALYTICS_SITE_TOKEN=… node tools/sestavit.mjs`, potom spustit
+   `node tools/overit.mjs` a `SK_ANALYTICS_SITE_TOKEN=… node tools/overit-navstevnost.mjs`.
+   Pouze vybrané veřejné stránky dostanou měření. Přihlášení, kontakt, URL s parametry či fragmentem a pokladna se neměří.
+4. Po schváleném nasazení zkontrolovat jeden normální příchod a že se údaje objeví v soukromém přehledu.
+   Vypnutí: sestavit bez tokenu a přegenerované soubory zveřejnit.
+
+[Instalace](https://developers.cloudflare.com/web-analytics/get-started/) ·
+[Co Cloudflare měří](https://developers.cloudflare.com/web-analytics/data-metrics/high-level-metrics/) ·
+[Sběr dat a CSP](https://developers.cloudflare.com/web-analytics/faq/)

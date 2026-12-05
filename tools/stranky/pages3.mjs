@@ -4,6 +4,7 @@
 // Jen pro podnikatele (B2B); čl. 1.5 je pojistka pro případ, že by smlouvu přesto uzavřel spotřebitel.
 // Údaje provozovatele a kontaktní e-mail jsou v parts.mjs (PROVIDER, CONTACT_EMAIL). Dokud je e-mail prázdný, texty ho
 // prostě neuvádějí (kontakt je telefon a adresa místa podnikání); po doplnění se sám objeví ve všech větách níže.
+import { analyticsToken } from "./navstevnost.mjs";
 import { pageUrl } from "./i18n.mjs";
 import { CONTACT_EMAIL, PROVIDER as P } from "./parts.mjs";
 
@@ -163,7 +164,7 @@ export const gdpr = {
 
     <h2>2. Web superkasa.cz</h2>
     <ul>
-      <li>Web nepoužívá cookies, analytické ani reklamní nástroje a nenačítá obsah z cizích serverů.</li>
+      ${analyticsToken ? `<li>Na vybraných veřejných stránkách používáme Cloudflare Web Analytics k měření návštěvnosti a rychlosti webu. Měření nepoužívá cookies. Zpracovává navštívenou stránku, zdroj návštěvy, přibližnou zemi, typ zařízení, prohlížeč a údaje o načítání. Výsledky vidíme souhrnně, ne podle jména návštěvníka. Neměříme přihlášení do pokladny, obsah chatu ani kontaktní údaje. Další informace o zpracování uvádí <a href="https://developers.cloudflare.com/web-analytics/faq/">Cloudflare</a>.</li>` : `<li>Web nepoužívá cookies, analytické ani reklamní nástroje a nenačítá obsah z cizích serverů.</li>`}
       <li>Web běží na službě GitHub Pages (GitHub, Inc., USA). Ta technicky zaznamenává přístupy (IP adresu, čas, adresu stránky, údaje o prohlížeči) kvůli provozu a zabezpečení. Předání do USA se opírá o rozhodnutí Evropské komise o odpovídající ochraně (EU-US Data Privacy Framework). Právní základ: oprávněný zájem na provozu a zabezpečení webu (čl. 6 odst. 1 písm. f) GDPR).</li>
     </ul>
 
