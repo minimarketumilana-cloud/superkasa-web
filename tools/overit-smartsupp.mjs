@@ -2,39 +2,22 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import vm from "node:vm";
 import { readFileSync } from "node:fs";
-const code = readFileSync(new URL("../js/smartsupp-superkasa.js", import.meta.url), "utf8");
-const mk = () => ({ callbacks: {}, hidden: true, addEventListener(name, fn) { this.callbacks[name] = fn; } });
-function fixture({ origin = "https://superkasa.cz", search = "", stored = false, panel = true } = {}) {
-  const values = new Map(stored ? [["sk-live-chat-session-v1", "1"]] : []);
+const code = name => readFileSync(new URL("../js/" + name + ".js", import.meta.url), "utf8");
+function fixture({ path = "/", search = "", stored, login = false } = {}) {
+  const values = new Map(stored ? [["sk-chat-open-once", String(stored)]] : []);
   const sessionStorage = { getItem: k => values.get(k), setItem: (k,v) => values.set(k,v), removeItem: k => values.delete(k) };
-  const events = [], scripts = [];
-  const nodes = { on: mk(), off: mk(), status: mk() };
-  const element = { dataset: { error: "Chat se nepodařilo načíst." }, querySelector: s => nodes[s.match(/chat-(.+)\]/)[1]] };
-  const location = { origin, search, hash: "", pathname: "/cenik.html", replace: url => events.push(url), reload: () => events.push("reload") };
+  const nav = [], scripts = [], launchers = [];
+  const location = { origin: "https://superkasa.cz", search, pathname: path, assign: url => nav.push(url) };
   const window = {}; window.top = window.self = window;
-  const document = { body: {}, querySelector: s => s === "[data-sk-live-chat]" && panel ? element : null, getElementById: () => null, createElement: mk, head: { append: s => scripts.push(s) } };
-  vm.runInNewContext(code, { window, document, location, sessionStorage, MutationObserver: class { observe(){} } });
-  return { window, scripts, events, nodes, values, allow: (trusted = true) => nodes.on.callbacks.click({ isTrusted: trusted }), revoke: () => nodes.off.callbacks.click({ isTrusted: true }) };
+  const document = { body: { append: l => launchers.push(l) }, querySelector: () => launchers[0], getElementById: id => id === "login-form" && login ? {} : null, createElement: () => ({ dataset:{}, addEventListener(name,fn){this[name] = fn;} }), head: { append: s => scripts.push(s) } };
+  const ctx=vm.createContext({window,location,document,sessionStorage,setTimeout(){},MutationObserver:class {observe(){}}});
+  vm.runInContext(code("smartsupp-superkasa"),ctx);
+  vm.runInContext(code("pomoc-chat"),ctx);
+  return { window, scripts, nav, launchers, values, click: (isTrusted=true) => launchers[0].click({isTrusted,button:0,preventDefault(){}}) };
 }
-test("before permission, and with an untrusted click, no vendor loads", () => { const f = fixture(); f.allow(false); assert.equal(f.scripts.length, 0); });
-test("action loads one Czech widget with optional analytics and marketing denied", () => {
-  const f = fixture(); f.allow(); f.allow(); assert.equal(f.scripts.length, 1);
-  assert.equal(f.scripts[0].src, "https://www.smartsuppchat.com/loader.js");
-  assert.equal(f.scripts[0].referrerPolicy, "no-referrer");
-  assert.deepEqual(Array.from(f.window.smartsupp._, x => Array.from(x)).slice(0, 4), [["language","cs"],["analyticsConsent",false],["marketingConsent",false],["chat:open"]]);
-});
-test("local session preference opens presence on the next clean page; withdrawal removes it", () => {
-  const f = fixture({ stored: true }); assert.equal(f.scripts.length, 1);
-  f.revoke(); assert.equal(f.values.size, 0); assert.deepEqual(f.events, ["reload"]);
-});
-test("a page with a query only loads after explicit clean navigation", () => {
-  const f = fixture({ search: "?token=ignored", stored: true }); assert.equal(f.scripts.length, 0);
-  assert.equal(f.nodes.off.hidden,false); f.allow(); assert.deepEqual(f.events, ["/cenik.html"]); assert.equal(f.scripts.length, 0);
-});
-test("nothing on other origins or pages without a panel", () => {
-  for (const options of [{origin:"https://app.superkasa.cz"},{panel:false}]) assert.equal(fixture({stored:true,...options}).scripts.length,0);
-});
-test("a blocked provider shows a Czech fallback status", () => {
-  const f=fixture();f.allow();f.scripts[0].callbacks.error();
-  assert.equal(f.nodes.status.textContent,"Chat se nepodařilo načíst.");
-});
+test("a visit always shows contact but does not load Smartsupp", () => { const f=fixture();assert.equal(f.launchers[0].textContent,"Napsat nám");assert.equal(f.scripts.length,0);f.click(false);assert.equal(f.scripts.length,0);});
+test("one click opens Czech chat with optional analytics and marketing denied", () => { const f=fixture();f.click();assert.equal(f.scripts.length,1);assert.deepEqual(Array.from(f.window.smartsupp._, x=>Array.from(x)),[["language","cs"],["analyticsConsent",false],["marketingConsent",false],["chat:open"]]);});
+test("one-time request is read and forgotten; old request is ignored", () => { const f=fixture({stored:Date.now()});assert.equal(f.scripts.length,1);assert.equal(f.values.size,0);assert.equal(fixture({stored:Date.now()-40000}).scripts.length,0);});
+test("query strings and other pages lead to a clean home only after click", () => { for(const f of [fixture({search:"?anything"}),fixture({path:"/kontakt.html"})]) {f.click();assert.equal(f.scripts.length,0);assert.deepEqual(f.nav,["/"]);assert.equal(f.values.size,1);} });
+test("login has neither chat launcher nor provider", () => { const f=fixture({login:true});assert.equal(f.launchers.length,0);assert.equal(f.scripts.length,0);});
+test("provider failure forwards to standard contact rather than a second bot", () => {const f=fixture();f.click();f.scripts[0].error();assert.deepEqual(f.nav,["/kontakt.html"]);});

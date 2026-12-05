@@ -1,4 +1,4 @@
-import { liveChat, chatSettings } from "./smartsupp.mjs";
+import { liveChat } from "./smartsupp.mjs";
 import { umamiConnect, umamiEnabled, umamiFooter, umamiFooterLink, umamiPage, umamiPanel, umamiScript } from "./umami.mjs";
 // Společné části stránek: ikony, karty, hlavička a patička. Výsledkem jsou obyčejné statické HTML soubory.
 import { createHash } from "node:crypto";
@@ -341,7 +341,7 @@ ${configureUmami ? umamiScript(up) : ""}${configureChat ? `<script src="${up}js/
 </header>
 <main id="obsah">
 ${body.trim()}
-${configureUmami ? umamiPanel(lang, file) + "\n" : ""}${configureChat ? chatSettings(lang) + "\n" : ""}</main>
+${configureUmami ? umamiPanel(lang, file) + "\n" : ""}</main>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
