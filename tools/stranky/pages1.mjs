@@ -2,6 +2,7 @@
 import { pageUrl, SITE } from "./i18n.mjs";
 import { DEMO_URL, LOGIN_LIVE, REGISTER_URL, card, googleSignupBtn, cta, faqLd, faqSection, icon, software } from "./parts.mjs";
 import { oborPicker } from "./obory-stranky.mjs";
+import { terminalOffer } from "./terminal.mjs";
 
 /**
  * Skutečný snímek ukázkové pokladny (img/pokladna, pořízený bez značek) v jazyce stránky: 1920×1200 a 960×600.
@@ -62,6 +63,7 @@ export const index = (c) => {
     <ul class="hero-facts">
       ${t.heroFacts.map((x) => `<li>${x}</li>`).join("\n      ")}
     </ul>
+    ${terminalOffer(c)}
     <section class="hero-businesses" aria-labelledby="hero-businesses-title">
       <h2 id="hero-businesses-title">${t.heroBusinessTitle}</h2>
       <div class="hero-business-grid">
@@ -215,6 +217,7 @@ export const funkce = (c) => {
     <div class="grid grid-3">
       ${cards([["touch"], ["scan"], ["scale"], ["percent"], ["bottle"], ["qr"], ["keyboard", "gold"]], t.prodej)}
     </div>
+    ${terminalOffer(c)}
   </div>
 </section>
 

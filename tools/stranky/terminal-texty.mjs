@@ -1,7 +1,7 @@
 // Texty stránky „Platební terminál“ (platebni-terminal.html) ve všech jazycích. Bez importů – čte je i patička.
 // Terminál zprostředkujeme i obchodům, které SuperKasu nemají. Platební služby neposkytuje SuperKasa:
-// smlouvu uzavírá obchodník přímo s poskytovatelem (ACQUIRER). Stránka záměrně neuvádí sazby ani logo poskytovatele –
-// cena je v nabídce podle obratu. Než se cokoli z toho změní, ověřit proti partnerské smlouvě.
+// smlouvu uzavírá obchodník přímo s poskytovatelem (ACQUIRER). Veřejná stránka neuvádí sazby ani logo poskytovatele.
+// Značku poskytovatele doplňte teprve po písemném schválení marketingových materiálů.
 
 /** Jméno poskytovatele platebních služeb. Prázdné = stránka ho nejmenuje („licencovaný poskytovatel“). */
 export const ACQUIRER = "";
@@ -11,10 +11,13 @@ const who = (named, generic) => (ACQUIRER ? named(ACQUIRER) : generic);
 export const TERMINAL = {
   cs: {
     nav: "Platební terminál",
-    title: "Platební terminál i bez pokladny SuperKasa",
-    desc: "Zařídíme vám platební terminál na karty. Funguje samostatně nebo s jakoukoli pokladnou, SuperKasu mít nemusíte. Nabídku připravíme podle obratu.",
-    h1: "Platební terminál, i když nemáte SuperKasu",
-    lead: "Chcete přijímat karty? Pomůžeme vám zařídit platební terminál. Funguje samostatně i vedle pokladny, kterou už máte. SuperKasu k němu mít nemusíte.",
+    title: "Platební terminál přes SuperKasu",
+    desc: "Poptávka platebního terminálu přes SuperKasu. Pro platby kartou na provozovně, i s vlastní pokladnou. Nabídka podle obratu, bez závazku.",
+    h1: "Platební terminál přes SuperKasu",
+    lead: "Chcete přijímat karty na provozovně? Pomůžeme vám s poptávkou platebního terminálu, i když používáte jinou pokladnu. Tato nabídka je na fyzický terminál, ne na platební bránu pro e-shop.",
+    offerTitle: "Platební terminál pro vaši provozovnu",
+    offerText: "S nezávaznou poptávkou vám pomůžeme přímo my. SuperKasu k terminálu nepotřebujete.",
+    inquiry: "Poptat platební terminál",
     cards: [
       ["wallet", "Bez SuperKasy", "Terminál funguje sám. Částku zadáte na terminálu, zákazník přiloží kartu nebo telefon a je zaplaceno. Pokladnu si můžete nechat tu, kterou máte."],
       ["monitor", "Se SuperKasou", "Kasa pošle částku na terminál sama. Nic nepřepisujete, takže se nespletete, a platba se hned zapíše k účtence."],
@@ -36,21 +39,24 @@ export const TERMINAL = {
     faq: [
       ["Musím mít pokladnu SuperKasa?", "Ne. Terminál funguje samostatně i vedle jiné pokladny. Propojení, při kterém se částka pošle na terminál sama, je jen se SuperKasou."],
       ["Kolik to stojí?", "Platíte procento z plateb kartou. Jeho výše závisí hlavně na tržbách kartou, proto ji dostanete v nabídce a ne v ceníku. Nabídka je zdarma a k ničemu vás nezavazuje."],
-      ["Jak dlouho to trvá?", "Nabídku máte obvykle do druhého pracovního dne. Pak záleží na ověření totožnosti u poskytovatele a na doručení terminálu."],
+      ["Jak dlouho to trvá?", "Termín závisí na nabídce, ověření u poskytovatele a doručení terminálu."],
       ["S kým budu mít smlouvu?", "S poskytovatelem platebních služeb. Peníze z plateb kartou vám posílá on, přímo na váš účet. SuperKasa k nim nemá přístup."],
       ["Potřebuji k terminálu internet?", "Ano. Terminál se připojuje přes Wi-Fi nebo mobilní data."],
     ],
-    ctaTitle: "Chcete nabídku na terminál?",
-    ctaText: "Zavolejte nebo napište. Stačí obor, město a přibližné měsíční tržby kartou.",
-    mail: "Napsat e-mail",
-    mailSubject: "Platební terminál – žádost o nabídku",
+    ctaTitle: "Poptávka terminálu přímo u SuperKasy",
+    ctaText: "Napište nebo zavolejte přímo nám. Pro nezávaznou nabídku nám stačí obor, město a přibližné měsíční tržby kartou. Smlouvu o přijímání karet uzavíráte přímo s poskytovatelem platebních služeb.",
+    mail: "Napsat poptávku",
+    mailSubject: "Poptávka: platební terminál",
   },
   vi: {
     nav: "Máy quẹt thẻ",
-    title: "Máy quẹt thẻ, không cần máy tính tiền SuperKasa",
-    desc: "Chúng tôi giúp bạn có máy quẹt thẻ. Máy chạy riêng hoặc cùng bất kỳ máy tính tiền nào, không cần SuperKasa. Báo giá theo doanh thu thẻ của bạn.",
-    h1: "Máy quẹt thẻ, kể cả khi bạn không dùng SuperKasa",
-    lead: "Bạn muốn nhận thanh toán bằng thẻ? Chúng tôi giúp bạn có máy quẹt thẻ. Máy chạy riêng hoặc bên cạnh máy tính tiền bạn đang có. Không cần SuperKasa.",
+    title: "Máy quẹt thẻ qua SuperKasa",
+    desc: "Đăng ký nhận báo giá máy quẹt thẻ qua SuperKasa. Dành cho thanh toán thẻ tại cửa hàng, kể cả khi dùng máy tính tiền khác.",
+    h1: "Máy quẹt thẻ qua SuperKasa",
+    lead: "Bạn muốn nhận thanh toán thẻ tại cửa hàng? Chúng tôi giúp bạn hỏi giá máy quẹt thẻ, kể cả khi bạn đang dùng máy tính tiền khác. Đây là thiết bị tại cửa hàng, không phải cổng thanh toán cho website.",
+    offerTitle: "Máy quẹt thẻ cho cửa hàng của bạn",
+    offerText: "Chúng tôi giúp bạn nhận báo giá không ràng buộc. Bạn không cần phải dùng SuperKasa.",
+    inquiry: "Yêu cầu báo giá máy quẹt thẻ",
     cards: [
       ["wallet", "Không cần SuperKasa", "Máy quẹt thẻ chạy riêng. Bạn nhập số tiền trên máy, khách chạm thẻ hoặc điện thoại là xong. Máy tính tiền cũ vẫn dùng được."],
       ["monitor", "Dùng cùng SuperKasa", "Máy tính tiền tự gửi số tiền sang máy quẹt thẻ. Không phải gõ lại nên không nhầm, và thanh toán được ghi ngay vào hóa đơn."],
@@ -72,21 +78,24 @@ export const TERMINAL = {
     faq: [
       ["Tôi có phải dùng máy tính tiền SuperKasa không?", "Không. Máy quẹt thẻ chạy riêng hoặc bên cạnh máy tính tiền khác. Chỉ SuperKasa mới tự gửi số tiền sang máy quẹt thẻ."],
       ["Chi phí bao nhiêu?", "Bạn trả một tỷ lệ phần trăm trên thanh toán thẻ. Mức phí phụ thuộc chủ yếu vào doanh thu thẻ, nên bạn nhận nó trong báo giá chứ không phải trong bảng giá. Báo giá miễn phí và không ràng buộc."],
-      ["Mất bao lâu?", "Báo giá thường có trong ngày làm việc tiếp theo. Sau đó tùy vào việc xác minh danh tính ở nhà cung cấp và thời gian giao máy."],
+      ["Mất bao lâu?", "Thời gian phụ thuộc vào báo giá, bước xác minh của nhà cung cấp và việc giao máy."],
       ["Tôi ký hợp đồng với ai?", "Với nhà cung cấp dịch vụ thanh toán. Họ chuyển tiền thanh toán thẻ thẳng vào tài khoản của bạn. SuperKasa không chạm vào số tiền đó."],
       ["Máy quẹt thẻ có cần internet không?", "Có. Máy kết nối qua Wi-Fi hoặc dữ liệu di động."],
     ],
-    ctaTitle: "Bạn muốn nhận báo giá máy quẹt thẻ?",
-    ctaText: "Hãy gọi điện hoặc viết e-mail. Chỉ cần ngành hàng, thành phố và doanh thu thẻ ước tính mỗi tháng.",
-    mail: "Viết e-mail",
-    mailSubject: "Máy quẹt thẻ – xin báo giá",
+    ctaTitle: "Hỏi giá máy quẹt thẻ trực tiếp qua SuperKasa",
+    ctaText: "Hãy gọi hoặc viết email trực tiếp cho chúng tôi. Chỉ cần ngành hàng, thành phố và doanh thu thẻ ước tính mỗi tháng. Bạn ký hợp đồng nhận thanh toán thẻ trực tiếp với đơn vị cung cấp dịch vụ thanh toán.",
+    mail: "Gửi yêu cầu báo giá",
+    mailSubject: "Yêu cầu báo giá máy quẹt thẻ",
   },
   en: {
     nav: "Card terminal",
-    title: "A card terminal, with or without SuperKasa",
-    desc: "We help you get a card payment terminal. It works on its own or next to any POS, so you do not need SuperKasa. You get a quote based on your card turnover.",
-    h1: "A card terminal, even if you do not use SuperKasa",
-    lead: "Want to accept cards? We help you get a payment terminal. It works on its own or next to the POS you already have. You do not need SuperKasa.",
+    title: "Card terminal through SuperKasa",
+    desc: "Request a quote for a card terminal through SuperKasa. For in-person card payments, with or without a SuperKasa till.",
+    h1: "Card terminal through SuperKasa",
+    lead: "Want to accept cards in person? We can help you request a terminal, whether you use SuperKasa or another till. This is a physical terminal, not an online checkout gateway.",
+    offerTitle: "A card terminal for your business",
+    offerText: "We'll help you get a quote with no obligation. You don't need a SuperKasa till to request it.",
+    inquiry: "Request a card terminal",
     cards: [
       ["wallet", "Without SuperKasa", "The terminal works on its own. You key in the amount, the customer taps a card or phone and the payment is done. You can keep the POS you have."],
       ["monitor", "With SuperKasa", "The POS sends the amount to the terminal itself. Nothing is retyped, so there are no mistakes, and the payment is recorded on the receipt straight away."],
@@ -108,13 +117,13 @@ export const TERMINAL = {
     faq: [
       ["Do I need the SuperKasa POS?", "No. The terminal works on its own or next to another POS. Only SuperKasa sends the amount to the terminal by itself."],
       ["How much does it cost?", "You pay a percentage of card payments. It depends mostly on your card turnover, so you get it in a quote and not in a price list. The quote is free and does not bind you."],
-      ["How long does it take?", "You usually have the quote by the next working day. After that it depends on the identity check at the provider and on delivery of the terminal."],
+      ["How long does it take?", "Timing depends on the quote, the provider’s verification and terminal delivery."],
       ["Who is my contract with?", "With the payment service provider. They pay the money from card payments straight to your account. SuperKasa has no access to it."],
       ["Does the terminal need internet?", "Yes. It connects over Wi-Fi or mobile data."],
     ],
-    ctaTitle: "Want a quote for a terminal?",
-    ctaText: "Call or write. Your line of business, town and rough monthly card turnover are enough.",
-    mail: "Write an e-mail",
-    mailSubject: "Card terminal – request for a quote",
+    ctaTitle: "Get a card terminal quote through SuperKasa",
+    ctaText: "Contact us directly by phone or email. Tell us your line of business, town and rough monthly card turnover. Your card acceptance agreement is directly with the payment service provider.",
+    mail: "Email your enquiry",
+    mailSubject: "Request for a card terminal",
   },
 };
