@@ -167,9 +167,10 @@ export default {
     heroTrial: "Miễn phí 10 ngày",
     heroBusinessTitle: "Bạn đang kinh doanh gì?",
     heroBusiness: [["Cửa hàng tạp hóa hoặc cửa hàng tiện lợi","Mã vạch, nhãn giá và quản lý kho"],["Quán ăn và đồ mang đi","Phục vụ nhanh và bán đồ mang đi"]],
-    heroCta: ["Đăng ký bằng email","Hướng dẫn bắt đầu"],
-    heroFacts: ["Sẵn sàng cho EET 2.0 từ 1/1/2027","99 Kč/tháng đã gồm DPH","Nhân viên tự chọn tiếng Séc, tiếng Việt hoặc tiếng Anh","Tối đa 10 thiết bị trong gói trả phí"],
-    heroCtaNote: "Đăng ký để tạo máy tính tiền riêng. Không cần thẻ thanh toán, không ràng buộc.",
+    heroPrice: "Gói trả phí <strong>99 Kč/tháng</strong>, đã gồm DPH",
+    heroCta: ["Qua email","Hướng dẫn bắt đầu"],
+    heroFacts: ["Sẵn sàng cho EET 2.0 từ 1/1/2027","Nhân viên tự chọn tiếng Séc, tiếng Việt hoặc tiếng Anh","Tối đa 10 thiết bị trong gói trả phí","Hóa đơn từ điện thoại in ra ở quầy chính"],
+    heroCtaNote: "Bạn cần đăng ký, không cần thẻ thanh toán.",
     newTitle: "Tính năng mới",
     newLead: "SuperKasa được cải tiến mỗi tuần. Đây là những gì mới nhất – đã có trong giá gói.",
     newCards: [

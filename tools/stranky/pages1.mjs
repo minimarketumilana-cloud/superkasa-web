@@ -47,15 +47,16 @@ export const index = (c) => {
             <strong>${t.heroSignupTitle}</strong>
             <span class="hero-signup-trial">${t.heroTrial}</span>
           </div>
+          <p class="hero-signup-price">${t.heroPrice}</p>
           <div class="actions hero-cta">
             ${googleSignupBtn(c, "btn-lg")}
-            <a class="btn btn-gold btn-lg" href="${REGISTER_URL}${c.lang === "cs" ? "" : "?lang=" + c.lang}">${t.heroCta[0]}</a>
+            <a class="btn btn-ghost btn-lg hero-email-signup" href="${REGISTER_URL}${c.lang === "cs" ? "" : "?lang=" + c.lang}">${t.heroCta[0]}</a>
           </div>
           <p class="small hero-cta-note">${t.heroCtaNote} <a href="jak-zacit.html">${t.heroCta[1]}</a></p>
         </div>` : ""}
       </div>
       <div class="stage">
-        ${shot(c, "prodej", t.shotAlt, { above: true, sizes: "(max-width: 900px) 100vw, 720px" })}
+        ${shot(c, "prodej", t.shotAlt, { above: true, sizes: "(max-width: 900px) 100vw, 720px", cap: t.shotCap })}
       </div>
     </div>
     <ul class="hero-facts">

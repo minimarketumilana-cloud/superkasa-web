@@ -820,10 +820,17 @@ h2 { line-height: 1.14; }
 }
 .hero-signup-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--plum-dark); }
 .hero-signup-trial { padding: 3px 9px; border-radius: 999px; background: var(--plum-soft); color: var(--plum); font-size: .79rem; font-weight: 700; }
-.hero-signup .hero-cta { margin-top: 13px; gap: 8px; }
+.hero-signup-price { margin: 5px 0 0; color: var(--muted); font-size: .9rem; }
+.hero-signup-price strong { color: var(--plum-dark); white-space: nowrap; }
+.hero-signup .hero-cta { margin-top: 12px; gap: 8px; }
 .hero-signup .btn { flex: 1 1 9.5rem; min-height: 48px; padding: 8px 12px; font-size: .93rem; text-align: center; white-space: normal; }
+.hero-signup .btn-oauth { flex-grow: 1.5; border-color: var(--plum-mid); }
+.hero-signup .hero-email-signup { flex: 1 1 6rem; white-space: nowrap; border-color: var(--line); }
 .hero-signup .btn[hidden] { display: none; }
-.hero-signup .hero-cta-note { margin-top: 10px; }
+.hero-signup .btn-oauth[hidden] + .hero-email-signup { background: var(--gold); border-color: transparent; color: var(--plum-dark); }
+.hero-signup .btn-oauth[hidden] + .hero-email-signup:hover { background: #ebc39e; }
+.hero-signup .hero-cta-note { margin-top: 9px; }
+.hero-x .stage .shot figcaption { margin-top: 9px; }
 .hero-businesses { margin-top: clamp(24px, 4vw, 42px); }
 .hero-businesses h2 { font-size: clamp(1.45rem, 3vw, 1.95rem); }
 .hero-business-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -842,7 +849,12 @@ h2 { line-height: 1.14; }
 .hero-feature-actions { align-items: center; }
 .hero-demo-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; padding-inline: 8px; }
 @media (max-width: 560px) {
-  .hero-signup { padding: 14px; }
+  .hero-x { padding-top: 34px; }
+  .hero-x .hero-top { gap: 22px; }
+  .hero-x .eyebrow { margin-bottom: 12px; }
+  .hero-x h1 { font-size: clamp(2.05rem, 8.5vw, 2.55rem); }
+  .hero-x .lead { font-size: 1.03rem; line-height: 1.48; }
+  .hero-signup { margin-top: 17px; padding: 14px; }
   .hero-business-grid { grid-template-columns: 1fr; }
   .hero-business { min-height: 70px; }
 }

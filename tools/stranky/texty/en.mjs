@@ -167,9 +167,10 @@ export default {
     heroTrial: "10 days free",
     heroBusinessTitle: "What kind of business do you run?",
     heroBusiness: [["Grocery or convenience store","Barcodes, price labels and stock"],["Bistro and takeaway","Fast service and takeaway sales"]],
-    heroCta: ["Sign up with email","How to get started"],
-    heroFacts: ["Ready for EET 2.0 from 1 Jan 2027","CZK 99 per month incl. VAT","Each staff member can choose Czech, Vietnamese or English","Up to 10 devices on a paid plan"],
-    heroCtaNote: "Sign up to create your own POS. No payment card, no commitment.",
+    heroPrice: "Paid plan <strong>CZK 99/month</strong> incl. VAT",
+    heroCta: ["By email","How to get started"],
+    heroFacts: ["Ready for EET 2.0 from 1 Jan 2027","Each staff member can choose Czech, Vietnamese or English","Up to 10 devices on a paid plan","Receipts from your phone print at the main till"],
+    heroCtaNote: "Registration is required. No payment card needed.",
     newTitle: "What's new",
     newLead: "SuperKasa improves every week. Here is the latest – included in the plan.",
     newCards: [

@@ -171,9 +171,10 @@ export default {
     heroTrial: "10 dní zdarma",
     heroBusinessTitle: "Co provozujete?",
     heroBusiness: [["Prodejna potravin nebo večerka","Čárové kódy, cenovky a sklad"],["Bistro a občerstvení","Rychlá obsluha a prodej s sebou"]],
-    heroCta: ["Registrovat e-mailem","Jak začít"],
-    heroFacts: ["Připraveno na EET 2.0 od 1. 1. 2027","99 Kč měsíčně včetně DPH","Obsluha si vybírá češtinu, vietnamštinu nebo angličtinu","Až 10 zařízení v placeném tarifu"],
-    heroCtaNote: "Vlastní pokladna vyžaduje registraci. Bez platební karty a bez závazku.",
+    heroPrice: "Placený tarif <strong>99 Kč měsíčně</strong> včetně DPH",
+    heroCta: ["Přes e-mail","Jak začít"],
+    heroFacts: ["Připraveno na EET 2.0 od 1. 1. 2027","Obsluha si vybírá češtinu, vietnamštinu nebo angličtinu","Až 10 zařízení v placeném tarifu","Účtenka z mobilu vyjede u hlavní kasy"],
+    heroCtaNote: "Registrace je nutná, platební kartu nepotřebujete.",
     newTitle: "Novinky v pokladně",
     newLead: "SuperKasu vyvíjíme každý týden. Tyto novinky přibyly v poslední době – všechny v ceně tarifu.",
     newCards: [
