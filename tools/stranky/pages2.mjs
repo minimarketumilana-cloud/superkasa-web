@@ -2,6 +2,7 @@
 import { CONTACT_EMAIL, DEMO_URL, LOGIN_LIVE, ORG, ORG_ID, PROVIDER, REGISTER_URL, SITE, card, googleSignupBtn, cta, faqLd, faqSection, icon, plain, software } from "./parts.mjs";
 import { pageUrl } from "./i18n.mjs";
 import { FEATURE_ORDER } from "./obory.mjs";
+import { terminalOffer } from "./terminal.mjs";
 
 /** Počet ikon musí sedět s počtem karet v textech – jinak by se karta potichu nevykreslila. */
 const cards = (icons, texts) => {
@@ -97,6 +98,7 @@ export const cenik = (c) => {
       </article>`).join("")}
     </div>
     <p class="pay-foot">${t.pay.foot}${LOGIN_LIVE ? ` <a href="${DEMO_URL}">${c.T.common.demoBtn}</a>` : ""}</p>
+    ${terminalOffer(c)}
 
     <div class="card pay-every">
       <h2>${t.everyTitle}</h2>
@@ -467,6 +469,7 @@ export const kontakt = (c) => {
         </dl>
       </article>
     </div>
+    ${terminalOffer(c)}
   </div>
 </section>
 <section class="section alt">
