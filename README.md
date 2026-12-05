@@ -1,8 +1,7 @@
 # superkasa.cz – prezentační web pokladny SuperKasa
 
-Statický web: hotové HTML a CSS, jeden malý skript na mobilní menu a filtr oborů (`js/site.js`). Žádný framework,
-na hosting se nahrávají soubory tak, jak jsou. Žádné cookies ani sledovací skripty (proto není potřeba cookie lišta).
-Písmo je systémové, nic se nenačítá z cizích serverů.
+Statický web: hotové HTML a CSS bez frameworku. Na hosting se nahrávají soubory tak, jak jsou.
+Volitelné měření na veřejném webu je bez analytických cookies a jen se souhlasem; viz [Umami](UMAMI.md).
 
 Web je ve třech jazycích: **čeština** v kořeni (`/index.html`…), **vietnamština** v `/vi/` a **angličtina** v `/en/` – se stejnými
 názvy souborů. Přepínač jazyků v hlavičce (na mobilu v menu) vede na stejnou stránku v jiném jazyce, každá stránka má
@@ -125,3 +124,9 @@ jen kontaktní e-mail (`CONTACT_EMAIL`).
 ## Poradna
 
 Poradna nabízí automatické odpovědi z připravené nápovědy. Nejde o generativní AI ani živou obsluhu. Text dotazů se neodesílá ani neukládá. Na podporu přejdete pouze kliknutím na odkaz v poradně.
+
+## Sestavení produkčního webu s měřením
+
+Na tomto webu se nasazují vygenerované soubory z `main`. Pro zachování nasazeného volitelného měření použijte
+`node tools/sestavit-umami.mjs --pripravit`. Příkaz nic nepublikuje. Chcete-li připravit verzi bez měření,
+spusťte místo něj `node tools/sestavit.mjs` bez proměnných `SK_UMAMI_…`.

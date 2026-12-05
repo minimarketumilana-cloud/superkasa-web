@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pfgOMgfVZwm2ODyms34QYW9h8EwicylhV77q5LHK8c0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://app.superkasa.cz; base-uri 'self'; form-action 'self' https://app.superkasa.cz">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pfgOMgfVZwm2ODyms34QYW9h8EwicylhV77q5LHK8c0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://app.superkasa.cz https://gateway.umami.is/api/send; base-uri 'self'; form-action 'self' https://app.superkasa.cz">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ochrana osobních údajů – SuperKasa</title>
@@ -36,6 +36,7 @@
 <link rel="preload" href="fonts/fraunces-latin-ext-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className+=" js"</script>
 <script src="js/site.js" defer></script>
+<script src="js/umami-superkasa.js" data-site-id="f1cbb28e-4121-44d2-8144-398e15c6e377" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://superkasa.cz/#organization","name":"SuperKasa","legalName":"Thanh Lam Nguyen","url":"https://superkasa.cz/","logo":{"@type":"ImageObject","@id":"https://superkasa.cz/#logo","url":"https://superkasa.cz/img/logo.png"},"image":"https://superkasa.cz/img/logo.png","telephone":"+420608886882","email":"info@superkasa.cz","address":{"@type":"PostalAddress","streetAddress":"1. května 117/141","postalCode":"725 25","addressLocality":"Ostrava","addressCountry":"CZ"},"identifier":{"@type":"PropertyValue","propertyID":"IČO","value":"14161648"}},{"@type":"WebSite","@id":"https://superkasa.cz/#website","url":"https://superkasa.cz/","name":"SuperKasa","inLanguage":["cs","vi","en"],"publisher":{"@id":"https://superkasa.cz/#organization"}},{"@type":"WebPage","@id":"https://superkasa.cz/ochrana-osobnich-udaju.html#webpage","url":"https://superkasa.cz/ochrana-osobnich-udaju.html","name":"Ochrana osobních údajů – SuperKasa","description":"Jak SuperKasa zachází s osobními údaji na webu superkasa.cz a v pokladně v prohlížeči.","inLanguage":"cs","isPartOf":{"@id":"https://superkasa.cz/#website"},"publisher":{"@id":"https://superkasa.cz/#organization"},"about":{"@id":"https://superkasa.cz/#app"}},{"@type":"BreadcrumbList","@id":"https://superkasa.cz/ochrana-osobnich-udaju.html#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Úvod","item":"https://superkasa.cz/"},{"@type":"ListItem","position":2,"name":"Ochrana osobních údajů – SuperKasa","item":"https://superkasa.cz/ochrana-osobnich-udaju.html"}]}]}</script>
 </head>
 <body>
@@ -74,7 +75,9 @@
 
     <h2>2. Web superkasa.cz</h2>
     <ul>
-      <li>Web nepoužívá cookies, analytické ani reklamní nástroje a&nbsp;nenačítá obsah z&nbsp;cizích serverů.</li>
+      <li>Pokud měření povolíte, Umami zaznamená zobrazení vybraných veřejných stránek, kliknutí na tlačítko Vyzkoušet zdarma na úvodu a&nbsp;povolené kódy kampaní. Kliknutí není dokončená registrace. Neposíláme jména, kontakty, text z&nbsp;poradny, jedinečná reklamní ID ani jiné parametry adresy. Účelem je zjistit, co lidé na webu používají. Právním základem je souhlas (čl. 6 odst. 1 písm. a) GDPR).</li>
+      <li>Volbu ukládáme do úložiště prohlížeče na 90&nbsp;dní. Jen při povoleném měření si pro tento panel prohlížeče uchováme kód kampaně nejdéle 30&nbsp;minut. Nepoužíváme analytické cookies. Souhlas můžete kdykoli odvolat v&nbsp;<a href="#mereni">nastavení měření</a>. Odvolání nemění zákonnost předchozího měření.</li>
+      <li>Měření zpracovává služba Umami Cloud. Analytická data v&nbsp;tarifu Hobby jsou uložena v&nbsp;regionu EU a&nbsp;uchovávají se běžně 6 měsíců. Při doručení požadavku Umami technicky zpracuje IP adresu a&nbsp;údaje prohlížeče; IP může použít pro odhad polohy a&nbsp;odvození identifikátoru relace, ale neukládá ji jako pole standardních analytických záznamů. Součástí provozních či bezpečnostních záznamů být může. Uložení analytiky v&nbsp;EU nevylučuje provozní zpracování mimo EU. Podrobnosti viz <a href="https://umami.is/privacy">ochrana soukromí Umami</a> a&nbsp;<a href="https://umami.is/dpa">podmínky zpracování údajů</a>.</li>
       <li>Web běží na službě GitHub Pages (GitHub, Inc., USA). Ta technicky zaznamenává přístupy (IP adresu, čas, adresu stránky, údaje o&nbsp;prohlížeči) kvůli provozu a&nbsp;zabezpečení. Předání do USA se opírá o&nbsp;rozhodnutí Evropské komise o&nbsp;odpovídající ochraně (EU-US Data Privacy Framework). Právní základ: oprávněný zájem na provozu a&nbsp;zabezpečení webu (čl. 6 odst. 1 písm. f) GDPR).</li>
     </ul>
 
@@ -109,6 +112,7 @@
     <p class="small">Účinné od 19.&nbsp;11.&nbsp;2026 (verze 2026-11-19).</p>
   </div>
 </section>
+<section class="section u-pt-24" id="mereni"><div class="wrap"><fieldset class="sk-umami" data-sk-umami data-active="Měření je povolené. Volbu můžete kdykoli změnit." data-inactive="Měření je vypnuté." data-blocked="Měření blokuje nastavení soukromí vašeho prohlížeče."><legend>Měření návštěvnosti</legend><p>Volitelné měření nám pomáhá zlepšit web SuperKasa. Není nutné pro jeho používání.</p><div class="actions"><button type="button" class="btn btn-ghost" data-sk-umami-yes>Povolit měření</button><button type="button" class="btn btn-ghost" data-sk-umami-no>Nepovolit měření</button></div><p role="status" data-sk-umami-status>Měření je vypnuté.</p></fieldset></div></section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -153,12 +157,13 @@
         <ul>
           <li><a href="obchodni-podminky.html">Obchodní podmínky</a></li>
           <li><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></li>
+          <li><a href="ochrana-osobnich-udaju.html#mereni">Měření návštěvnosti</a></li>
           <li><a href="https://eet.gov.cz/" rel="noopener">EET&nbsp;2.0 – Finanční správa</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      © 2026 Thanh Lam Nguyen, IČO 14161648, místo podnikání 1. května 117/141, 725 25 Ostrava, fyzická osoba podnikající podle živnostenského zákona, zapsaná v&nbsp;živnostenském rejstříku. Tento web nepoužívá cookies ani sledovací nástroje.
+      © 2026 Thanh Lam Nguyen, IČO 14161648, místo podnikání 1. května 117/141, 725 25 Ostrava, fyzická osoba podnikající podle živnostenského zákona, zapsaná v&nbsp;živnostenském rejstříku. Na vybraných stránkách je volitelné měření návštěvnosti.
     </div>
   </div>
 </footer>

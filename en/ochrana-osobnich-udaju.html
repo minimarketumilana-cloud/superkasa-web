@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pfgOMgfVZwm2ODyms34QYW9h8EwicylhV77q5LHK8c0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://app.superkasa.cz; base-uri 'self'; form-action 'self' https://app.superkasa.cz">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pfgOMgfVZwm2ODyms34QYW9h8EwicylhV77q5LHK8c0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://app.superkasa.cz https://gateway.umami.is/api/send; base-uri 'self'; form-action 'self' https://app.superkasa.cz">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy – SuperKasa</title>
@@ -35,6 +35,7 @@
 <link rel="preload" href="../fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className+=" js"</script>
 <script src="../js/site.js" defer></script>
+<script src="../js/umami-superkasa.js" data-site-id="f1cbb28e-4121-44d2-8144-398e15c6e377" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://superkasa.cz/#organization","name":"SuperKasa","legalName":"Thanh Lam Nguyen","url":"https://superkasa.cz/","logo":{"@type":"ImageObject","@id":"https://superkasa.cz/#logo","url":"https://superkasa.cz/img/logo.png"},"image":"https://superkasa.cz/img/logo.png","telephone":"+420608886882","email":"info@superkasa.cz","address":{"@type":"PostalAddress","streetAddress":"1. května 117/141","postalCode":"725 25","addressLocality":"Ostrava","addressCountry":"CZ"},"identifier":{"@type":"PropertyValue","propertyID":"IČO","value":"14161648"}},{"@type":"WebSite","@id":"https://superkasa.cz/#website","url":"https://superkasa.cz/","name":"SuperKasa","inLanguage":["cs","vi","en"],"publisher":{"@id":"https://superkasa.cz/#organization"}},{"@type":"WebPage","@id":"https://superkasa.cz/en/ochrana-osobnich-udaju.html#webpage","url":"https://superkasa.cz/en/ochrana-osobnich-udaju.html","name":"Privacy Policy – SuperKasa","description":"How SuperKasa handles personal data on superkasa.cz and in the browser POS: purposes, recipients, retention and your rights. The binding version is in Czech.","inLanguage":"en","isPartOf":{"@id":"https://superkasa.cz/#website"},"publisher":{"@id":"https://superkasa.cz/#organization"},"about":{"@id":"https://superkasa.cz/#app"}}]}</script>
 </head>
 <body>
@@ -74,7 +75,7 @@
     <div class="actions"><a class="btn btn-primary" href="../ochrana-osobnich-udaju.html" hreflang="cs">Read the Czech version</a></div>
     <h2>Main points (for guidance only, not binding)</h2>
     <ul class="checks">
-      <li>The website uses no cookies or tracking tools.</li>
+      <li>Optional analytics are available on selected pages.</li>
       <li>The shop's data is on the SuperKasa server in the Czech Republic, it is backed up daily and the server sends sales to EET. SuperKasa processes the data of the shop's customers and staff as a processor under the agreement in the Terms and Conditions.</li>
       <li>When a product is looked up, the barcode is sent. Contributing to the shared database is on by default and can be switched off in Admin: the name, pack size, group, VAT rate and your product photo are sent too – never prices or sales.</li>
       <li>Retention: an enquiry 1 year, contract data for the term of the contract and 3 years after it ends, tax documents 10 years, IP addresses at most 30 days. The shop's data in the POS is deleted 12 months after the contract ends.</li>
@@ -84,6 +85,7 @@
     <p class="small mt-2">Need something explained? Call us: <a href="tel:+420608886882">+420&nbsp;608&nbsp;886&nbsp;882</a>.</p>
   </div>
 </section>
+<section class="section u-pt-24" id="mereni"><div class="wrap"><fieldset class="sk-umami" data-sk-umami data-active="Analytics are enabled. You can change this at any time." data-inactive="Analytics are off." data-blocked="Your browser privacy settings block analytics."><legend>Website analytics</legend><p>Optional analytics help us improve SuperKasa. You do not need to enable them to use the site.</p><div class="actions"><button type="button" class="btn btn-ghost" data-sk-umami-yes>Allow analytics</button><button type="button" class="btn btn-ghost" data-sk-umami-no>Do not allow analytics</button></div><p role="status" data-sk-umami-status>Analytics are off.</p></fieldset></div></section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -128,12 +130,13 @@
         <ul>
           <li><a href="obchodni-podminky.html">Terms and Conditions</a></li>
           <li><a href="ochrana-osobnich-udaju.html">Privacy Policy</a></li>
+          <li><a href="ochrana-osobnich-udaju.html#mereni">Website analytics</a></li>
           <li><a href="https://eet.gov.cz/" rel="noopener">EET 2.0 – Financial Administration</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      © 2026 Thanh Lam Nguyen, IČO 14161648, place of business 1. května 117/141, 725 25 Ostrava, a sole trader under the Czech Trade Licensing Act, registered in the Trade Register (živnostenský rejstřík). This website uses no cookies or tracking tools.
+      © 2026 Thanh Lam Nguyen, IČO 14161648, place of business 1. května 117/141, 725 25 Ostrava, a sole trader under the Czech Trade Licensing Act, registered in the Trade Register (živnostenský rejstřík). Optional analytics are available on selected pages.
     </div>
   </div>
 </footer>
