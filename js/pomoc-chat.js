@@ -86,7 +86,9 @@
 
   const dialog = element("dialog", { id: "sk-help-dialog", class: "sk-help-dialog", "aria-labelledby": "sk-help-title" });
   if (typeof dialog.showModal !== "function") return;
-  const launch = element("button", { class: "sk-help-launch", type: "button", "aria-controls": dialog.id, "aria-haspopup": "dialog" }, t.launcher);
+  const settings = document.querySelector("[data-sk-live-chat]");
+  const launcher = settings ? ({cs: "Poradna a chat", vi: "Trợ giúp và chat", en: "Help and chat"})[lang] : t.launcher;
+  const launch = element("button", { class: "sk-help-launch", type: "button", "aria-controls": dialog.id, "aria-haspopup": "dialog" }, launcher);
   const title = element("h2", { id: "sk-help-title", tabindex: "-1" }, t.title);
   const close = element("button", { class: "sk-help-close", type: "button", "aria-label": t.close }, "×");
   const head = element("div", { class: "sk-help-head" });
@@ -122,6 +124,11 @@
   });
 
   dialog.append(head, intro, group, form, result);
+  if (settings) {
+    const live = element("a", { href: "#nastaveni-chatu" }, settings.querySelector("legend").textContent);
+    live.addEventListener("click", () => dialog.close());
+    dialog.append(live);
+  }
   document.body.append(launch, dialog);
   launch.addEventListener("click", () => {
     if (dialog.open) return;

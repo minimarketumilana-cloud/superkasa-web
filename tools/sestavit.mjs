@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { LANG_INFO, LANGS, OBORY_TEXTS, SITE, TEXTS, compareShape, pageUrl } from "./stranky/i18n.mjs";
 import { csOverlay, oboryData } from "./stranky/obory.mjs";
 import { oborPage, oboryPage } from "./stranky/obory-stranky.mjs";
-import { CSP, page, redirectPage } from "./stranky/parts.mjs";
+import { CHAT_CSP, page, redirectPage } from "./stranky/parts.mjs";
 import { funkce, index } from "./stranky/pages1.mjs";
 import { cenik, eet, kontakt, prihlaseni, stazeni } from "./stranky/pages2.mjs";
 import { gdpr, legalStub, notFound, op } from "./stranky/pages3.mjs";
@@ -211,6 +211,6 @@ writeFileSync(path.join(ROOT, "_headers"), `/*
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: ${CSP}; frame-ancestors 'none'
+  Content-Security-Policy: ${CHAT_CSP}; frame-ancestors 'none'
 `);
 console.log("✓ _headers, manifest.webmanifest (cs, vi, en)");
