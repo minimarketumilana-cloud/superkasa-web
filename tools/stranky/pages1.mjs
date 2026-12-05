@@ -42,12 +42,17 @@ export const index = (c) => {
         <span class="eyebrow">${t.eyebrow}</span>
         <h1>${t.h1}</h1>
         <p class="lead">${t.lead}</p>
-        <div class="actions hero-cta">
-          ${LOGIN_LIVE ? `<a class="btn btn-gold btn-lg" href="${REGISTER_URL}">${t.heroCta[0]}</a>` : ""}
-          ${googleSignupBtn(c, "btn-lg")}
-          <a class="btn btn-ghost btn-lg" href="${DEMO_URL}">${c.T.common.demoBtn}</a>
-        </div>
-        <p class="small hero-cta-note">${t.heroCtaNote} <a href="jak-zacit.html">${t.heroCta[1]}</a></p>
+        ${LOGIN_LIVE ? `<div class="hero-signup">
+          <div class="hero-signup-summary">
+            <strong>${t.heroSignupTitle}</strong>
+            <span class="hero-signup-trial">${t.heroTrial}</span>
+          </div>
+          <div class="actions hero-cta">
+            ${googleSignupBtn(c, "btn-lg")}
+            <a class="btn btn-gold btn-lg" href="${REGISTER_URL}${c.lang === "cs" ? "" : "?lang=" + c.lang}">${t.heroCta[0]}</a>
+          </div>
+          <p class="small hero-cta-note">${t.heroCtaNote} <a href="jak-zacit.html">${t.heroCta[1]}</a></p>
+        </div>` : ""}
       </div>
       <div class="stage">
         ${shot(c, "prodej", t.shotAlt, { above: true, sizes: "(max-width: 900px) 100vw, 720px" })}
@@ -56,7 +61,20 @@ export const index = (c) => {
     <ul class="hero-facts">
       ${t.heroFacts.map((x) => `<li>${x}</li>`).join("\n      ")}
     </ul>
-    ${oborPicker(c, { headingLevel: 1 })}
+    <section class="hero-businesses" aria-labelledby="hero-businesses-title">
+      <h2 id="hero-businesses-title">${t.heroBusinessTitle}</h2>
+      <div class="hero-business-grid">
+        ${[["pokladna-vecerka.html", "bag"], ["pokladna-kavarna-bistro.html", "clock"]].map(([href, symbol], i) => `<a class="hero-business" href="${href}">
+          ${icon(symbol)}
+          <span><strong>${t.heroBusiness[i][0]}</strong><span>${t.heroBusiness[i][1]}</span></span>
+          <span class="hero-business-arrow" aria-hidden="true">→</span>
+        </a>`).join("\n        ")}
+      </div>
+      <a class="hero-business-all" href="#prehled-oboru">${c.T.common.allObory}</a>
+    </section>
+    <div id="prehled-oboru">
+      ${oborPicker(c, { headingLevel: 2, cardLabels: { "pokladna-vecerka.html": t.heroBusiness[0][0] } })}
+    </div>
     <p class="hero-links">
       <a href="cenik.html">${t.heroLinks[0]}</a>
       <a href="funkce.html">${t.heroLinks[1]}</a>
@@ -80,7 +98,10 @@ export const index = (c) => {
       <ul class="checks">
         ${t.splitChecks.map((x) => `<li>${x}</li>`).join("\n        ")}
       </ul>
-      <div class="actions"><a class="btn btn-primary" href="funkce.html">${t.splitBtn}</a></div>
+      <div class="actions hero-feature-actions">
+        <a class="btn btn-primary" href="funkce.html">${t.splitBtn}</a>
+        <a class="hero-demo-link" href="${DEMO_URL}">${c.T.common.demoBtn}</a>
+      </div>
     </div>
     ${shot(c, "platba", t.payAlt, { cap: t.shotCap })}
   </div>

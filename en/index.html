@@ -67,14 +67,19 @@
     <div class="hero-top">
       <div class="hero-intro">
         <span class="eyebrow">POS system in the browser</span>
-        <h1>A POS with EET 2.0, set up for your type of business</h1>
-        <p class="lead">Choose what you run. SuperKasa prepares product groups, tiles and features just for you – and you can start selling.</p>
-        <div class="actions hero-cta">
-          <a class="btn btn-gold btn-lg" href="https://app.superkasa.cz/">Try it free for 10 days</a>
-          <a class="btn btn-oauth btn-lg" data-oauth="google" href="https://app.superkasa.cz/api/cloud/oauth/google/start?registrace=1" hidden><img src="../img/google-g.svg" alt="" width="18" height="18">Sign up with Google</a>
-          <a class="btn btn-ghost btn-lg" href="https://demo.superkasa.cz/">Try the demo</a>
+        <h1>A POS with EET 2.0 for your business</h1>
+        <p class="lead">Sales, stock and price labels in one POS. Set it up for your business, and let each member of staff choose the language they work in.</p>
+        <div class="hero-signup">
+          <div class="hero-signup-summary">
+            <strong>Create your own POS</strong>
+            <span class="hero-signup-trial">10 days free</span>
+          </div>
+          <div class="actions hero-cta">
+            <a class="btn btn-oauth btn-lg" data-oauth="google" href="https://app.superkasa.cz/api/cloud/oauth/google/start?registrace=1" hidden><img src="../img/google-g.svg" alt="" width="18" height="18">Sign up with Google</a>
+            <a class="btn btn-gold btn-lg" href="https://app.superkasa.cz/?lang=en">Sign up with email</a>
+          </div>
+          <p class="small hero-cta-note">Sign up to create your own POS. No payment card, no commitment. <a href="jak-zacit.html">How to get started</a></p>
         </div>
-        <p class="small hero-cta-note">No card, no commitment. In the browser on a computer, tablet or phone – nothing to download or install. <a href="jak-zacit.html">Get started</a></p>
       </div>
       <div class="stage">
         <figure class="shot"><img src="../img/pokladna/prodej-en.webp" srcset="../img/pokladna/prodej-en-960.webp 960w, ../img/pokladna/prodej-en.webp 1920w" sizes="(max-width: 900px) 100vw, 720px" width="1920" height="1200" alt="The SuperKasa sales screen: product tiles with photos and a sale in progress" fetchpriority="high" decoding="async"></figure>
@@ -82,12 +87,28 @@
     </div>
     <ul class="hero-facts">
       <li>Ready for EET 2.0 from 1 Jan 2027</li>
-      <li>CZK 99 a month incl. VAT, 10 days free</li>
-      <li>Up to 10 devices: computer, tablet, phone</li>
-      <li>Staff UI in Czech, Vietnamese and English</li>
-      <li>Receipts from your phone print at the main till</li>
+      <li>CZK 99 per month incl. VAT</li>
+      <li>Each staff member can choose Czech, Vietnamese or English</li>
+      <li>Up to 10 devices on a paid plan</li>
     </ul>
-    
+    <section class="hero-businesses" aria-labelledby="hero-businesses-title">
+      <h2 id="hero-businesses-title">What kind of business do you run?</h2>
+      <div class="hero-business-grid">
+        <a class="hero-business" href="pokladna-vecerka.html">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+          <span><strong>Grocery or convenience store</strong><span>Barcodes, price labels and stock</span></span>
+          <span class="hero-business-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="hero-business" href="pokladna-kavarna-bistro.html">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <span><strong>Bistro and takeaway</strong><span>Fast service and takeaway sales</span></span>
+          <span class="hero-business-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <a class="hero-business-all" href="#prehled-oboru">All business types</a>
+    </section>
+    <div id="prehled-oboru">
+      
   <div class="picker">
     <div class="seg" role="group" aria-label="Show business types" hidden>
       <button type="button" data-f="all" aria-pressed="true">All</button>
@@ -96,11 +117,11 @@
       <button type="button" data-f="service" aria-pressed="false">Services</button>
     </div>
     <div class="obor-kind" data-kind="shop">
-      <h2 class="obor-kind-title">Shops</h2>
+      <h3 class="obor-kind-title">Shops</h3>
       <div class="obor-grid">
         <a class="obor" href="pokladna-vecerka.html">
           <span class="obor-art"><img src="../img/obory/g-potraviny.svg" alt="" width="56" height="56"></span>
-          <span class="obor-name">Convenience store, minimarket</span>
+          <span class="obor-name">Grocery or convenience store</span>
           <span class="obor-desc">Groceries, drinks, tobacco, bakery</span>
           <span class="obor-go" aria-hidden="true"></span>
         </a>
@@ -191,7 +212,7 @@
       </div>
     </div>
     <div class="obor-kind" data-kind="food">
-      <h2 class="obor-kind-title">Food &amp; drink</h2>
+      <h3 class="obor-kind-title">Food &amp; drink</h3>
       <div class="obor-grid">
         <a class="obor" href="pokladna-kavarna-bistro.html">
           <span class="obor-art"><img src="../img/obory/g-kava.svg" alt="" width="56" height="56"></span>
@@ -214,7 +235,7 @@
       </div>
     </div>
     <div class="obor-kind" data-kind="service">
-      <h2 class="obor-kind-title">Services</h2>
+      <h3 class="obor-kind-title">Services</h3>
       <div class="obor-grid">
         <a class="obor" href="pokladna-kadernictvi.html">
           <span class="obor-art"><img src="../img/obory/g-kadernictvi.svg" alt="" width="56" height="56"></span>
@@ -267,6 +288,7 @@
       </div>
     </div>
   </div>
+    </div>
     <p class="hero-links">
       <a href="cenik.html">Pricing</a>
       <a href="funkce.html">All features</a>
@@ -296,7 +318,10 @@
         <li>The receipt goes straight to the receipt printer – even from a phone to the printer at the main till</li>
         <li>You keep selling when the internet is down – sales are sent to EET later</li>
       </ul>
-      <div class="actions"><a class="btn btn-primary" href="funkce.html">Explore features</a></div>
+      <div class="actions hero-feature-actions">
+        <a class="btn btn-primary" href="funkce.html">Explore features</a>
+        <a class="hero-demo-link" href="https://demo.superkasa.cz/">Try the demo</a>
+      </div>
     </div>
     <figure class="shot"><img src="../img/pokladna/platba-en.webp" srcset="../img/pokladna/platba-en-960.webp 960w, ../img/pokladna/platba-en.webp 1920w" sizes="(max-width: 900px) 100vw, 640px" width="1920" height="1200" alt="Paying in SuperKasa: cash, card, QR payment, banknotes to tap and the change due" loading="lazy" decoding="async"><figcaption>The real screen of a demo till</figcaption></figure>
   </div>

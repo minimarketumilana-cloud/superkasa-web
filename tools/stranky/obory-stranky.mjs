@@ -13,7 +13,7 @@ const qtyFmt = (q, unit) => (unit === "kg" ? `${String(q).replace(".", ",")} kg`
 const art = (c, name, size = 48) => `<img src="${c.up}img/obory/${name}.svg" alt="" width="${size}" height="${size}">`;
 
 /** Výběr oboru: filtr (s JavaScriptem) a karty rozdělené na obchody, gastro a služby. */
-export function oborPicker(c, { headingLevel = 2 } = {}) {
+export function oborPicker(c, { headingLevel = 2, cardLabels = {} } = {}) {
   const { KINDS, OBORY } = c.D;
   const h = `h${headingLevel + 1}`;
   const sections = KINDS.map(([kind, label]) => `
@@ -22,7 +22,7 @@ export function oborPicker(c, { headingLevel = 2 } = {}) {
       <div class="obor-grid">
         ${OBORY.filter((o) => o.kind === kind).map((o) => `<a class="obor" href="${o.file}">
           <span class="obor-art">${art(c, o.art, 56)}</span>
-          <span class="obor-name">${o.card}</span>
+          <span class="obor-name">${cardLabels[o.file] ?? o.card}</span>
           <span class="obor-desc">${o.cardDesc}</span>
           <span class="obor-go" aria-hidden="true"></span>
         </a>`).join("\n        ")}

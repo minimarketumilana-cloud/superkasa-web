@@ -69,14 +69,19 @@
     <div class="hero-top">
       <div class="hero-intro">
         <span class="eyebrow">Pokladní systém v&nbsp;prohlížeči</span>
-        <h1>Pokladna s&nbsp;EET&nbsp;2.0 nastavená pro váš obor</h1>
-        <p class="lead">Vyberte, co provozujete. SuperKasa si připraví skupiny zboží, dlaždice a&nbsp;funkce přesně pro vás – a&nbsp;vy můžete začít prodávat.</p>
-        <div class="actions hero-cta">
-          <a class="btn btn-gold btn-lg" href="https://app.superkasa.cz/">Vyzkoušet 10&nbsp;dní zdarma</a>
-          <a class="btn btn-oauth btn-lg" data-oauth="google" href="https://app.superkasa.cz/api/cloud/oauth/google/start?registrace=1" hidden><img src="img/google-g.svg" alt="" width="18" height="18">Registrovat přes Google</a>
-          <a class="btn btn-ghost btn-lg" href="https://demo.superkasa.cz/">Vyzkoušet ukázku</a>
+        <h1>Pokladna s&nbsp;EET&nbsp;2.0 pro váš provoz</h1>
+        <p class="lead">Prodej, sklad a&nbsp;cenovky v&nbsp;jedné pokladně. SuperKasu nastavíte pro svůj obor a&nbsp;obsluha pracuje v&nbsp;jazyce, který si sama zvolí.</p>
+        <div class="hero-signup">
+          <div class="hero-signup-summary">
+            <strong>Založte si vlastní pokladnu</strong>
+            <span class="hero-signup-trial">10&nbsp;dní zdarma</span>
+          </div>
+          <div class="actions hero-cta">
+            <a class="btn btn-oauth btn-lg" data-oauth="google" href="https://app.superkasa.cz/api/cloud/oauth/google/start?registrace=1" hidden><img src="img/google-g.svg" alt="" width="18" height="18">Registrovat přes Google</a>
+            <a class="btn btn-gold btn-lg" href="https://app.superkasa.cz/">Registrovat e-mailem</a>
+          </div>
+          <p class="small hero-cta-note">Vlastní pokladna vyžaduje registraci. Bez platební karty a&nbsp;bez závazku. <a href="jak-zacit.html">Jak začít</a></p>
         </div>
-        <p class="small hero-cta-note">Bez karty a&nbsp;bez závazku. V&nbsp;prohlížeči na počítači, tabletu i&nbsp;mobilu – nic se nestahuje ani neinstaluje. <a href="jak-zacit.html">Jak začít</a></p>
       </div>
       <div class="stage">
         <figure class="shot"><img src="img/pokladna/prodej.webp" srcset="img/pokladna/prodej-960.webp 960w, img/pokladna/prodej.webp 1920w" sizes="(max-width: 900px) 100vw, 720px" width="1920" height="1200" alt="Prodejní obrazovka SuperKasy: dlaždice zboží s fotkami a rozpracovaný nákup" fetchpriority="high" decoding="async"></figure>
@@ -84,12 +89,28 @@
     </div>
     <ul class="hero-facts">
       <li>Připraveno na EET&nbsp;2.0 od 1.&nbsp;1.&nbsp;2027</li>
-      <li>99&nbsp;Kč měsíčně s&nbsp;DPH, 10&nbsp;dní zdarma</li>
-      <li>Až 10 zařízení: počítač, tablet, mobil</li>
-      <li>Obsluha česky, vietnamsky i&nbsp;anglicky</li>
-      <li>Účtenka z&nbsp;mobilu vyjede u&nbsp;hlavní kasy</li>
+      <li>99&nbsp;Kč měsíčně včetně DPH</li>
+      <li>Obsluha si vybírá češtinu, vietnamštinu nebo angličtinu</li>
+      <li>Až 10 zařízení v&nbsp;placeném tarifu</li>
     </ul>
-    
+    <section class="hero-businesses" aria-labelledby="hero-businesses-title">
+      <h2 id="hero-businesses-title">Co provozujete?</h2>
+      <div class="hero-business-grid">
+        <a class="hero-business" href="pokladna-vecerka.html">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div>
+          <span><strong>Prodejna potravin nebo večerka</strong><span>Čárové kódy, cenovky a&nbsp;sklad</span></span>
+          <span class="hero-business-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="hero-business" href="pokladna-kavarna-bistro.html">
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <span><strong>Bistro a&nbsp;občerstvení</strong><span>Rychlá obsluha a&nbsp;prodej s&nbsp;sebou</span></span>
+          <span class="hero-business-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <a class="hero-business-all" href="#prehled-oboru">Všechny obory</a>
+    </section>
+    <div id="prehled-oboru">
+      
   <div class="picker">
     <div class="seg" role="group" aria-label="Zobrazit obory" hidden>
       <button type="button" data-f="all" aria-pressed="true">Vše</button>
@@ -98,11 +119,11 @@
       <button type="button" data-f="service" aria-pressed="false">Služby</button>
     </div>
     <div class="obor-kind" data-kind="shop">
-      <h2 class="obor-kind-title">Obchody</h2>
+      <h3 class="obor-kind-title">Obchody</h3>
       <div class="obor-grid">
         <a class="obor" href="pokladna-vecerka.html">
           <span class="obor-art"><img src="img/obory/g-potraviny.svg" alt="" width="56" height="56"></span>
-          <span class="obor-name">Večerka a&nbsp;minimarket</span>
+          <span class="obor-name">Prodejna potravin nebo večerka</span>
           <span class="obor-desc">Potraviny, nápoje, tabák, pečivo</span>
           <span class="obor-go" aria-hidden="true"></span>
         </a>
@@ -193,7 +214,7 @@
       </div>
     </div>
     <div class="obor-kind" data-kind="food">
-      <h2 class="obor-kind-title">Gastro</h2>
+      <h3 class="obor-kind-title">Gastro</h3>
       <div class="obor-grid">
         <a class="obor" href="pokladna-kavarna-bistro.html">
           <span class="obor-art"><img src="img/obory/g-kava.svg" alt="" width="56" height="56"></span>
@@ -216,7 +237,7 @@
       </div>
     </div>
     <div class="obor-kind" data-kind="service">
-      <h2 class="obor-kind-title">Služby</h2>
+      <h3 class="obor-kind-title">Služby</h3>
       <div class="obor-grid">
         <a class="obor" href="pokladna-kadernictvi.html">
           <span class="obor-art"><img src="img/obory/g-kadernictvi.svg" alt="" width="56" height="56"></span>
@@ -269,6 +290,7 @@
       </div>
     </div>
   </div>
+    </div>
     <p class="hero-links">
       <a href="cenik.html">Ceník</a>
       <a href="funkce.html">Všechny funkce</a>
@@ -298,7 +320,10 @@
         <li>Účtenka jde rovnou do pokladní tiskárny – i&nbsp;z&nbsp;mobilu na tiskárnu u&nbsp;hlavní kasy</li>
         <li>Prodáváte i&nbsp;při výpadku internetu – tržby do EET se odešlou později</li>
       </ul>
-      <div class="actions"><a class="btn btn-primary" href="funkce.html">Prohlédnout funkce</a></div>
+      <div class="actions hero-feature-actions">
+        <a class="btn btn-primary" href="funkce.html">Prohlédnout funkce</a>
+        <a class="hero-demo-link" href="https://demo.superkasa.cz/">Vyzkoušet ukázku</a>
+      </div>
     </div>
     <figure class="shot"><img src="img/pokladna/platba.webp" srcset="img/pokladna/platba-960.webp 960w, img/pokladna/platba.webp 1920w" sizes="(max-width: 900px) 100vw, 640px" width="1920" height="1200" alt="Placení v SuperKase: hotovost, karta, QR platba, bankovky k výběru a částka k vrácení" loading="lazy" decoding="async"><figcaption>Skutečná obrazovka ukázkové pokladny</figcaption></figure>
   </div>

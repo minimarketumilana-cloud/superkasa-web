@@ -811,3 +811,38 @@ h2 { line-height: 1.14; }
 .btn-oauth { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; background: #fff; color: #1f1f1f; border: 1px solid #dadce0; font-weight: 600; text-decoration: none; }
 .btn-oauth:hover { background: #f7f8f8; border-color: #c6c9cc; }
 .login-oauth-or { text-align: center; color: var(--muted); }
+
+/* Úvod: registrace vlastní kasy a zkratky k častým typům provozu. */
+.hero-signup {
+  margin-top: 24px; padding: 18px; max-width: 34rem;
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.hero-signup-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--plum-dark); }
+.hero-signup-trial { padding: 3px 9px; border-radius: 999px; background: var(--plum-soft); color: var(--plum); font-size: .79rem; font-weight: 700; }
+.hero-signup .hero-cta { margin-top: 13px; gap: 8px; }
+.hero-signup .btn { flex: 1 1 9.5rem; min-height: 48px; padding: 8px 12px; font-size: .93rem; text-align: center; white-space: normal; }
+.hero-signup .btn[hidden] { display: none; }
+.hero-signup .hero-cta-note { margin-top: 10px; }
+.hero-businesses { margin-top: clamp(24px, 4vw, 42px); }
+.hero-businesses h2 { font-size: clamp(1.45rem, 3vw, 1.95rem); }
+.hero-business-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.hero-business {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center;
+  min-height: 82px; padding: 13px 15px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--white); color: var(--plum-dark); text-decoration: none;
+}
+.hero-business:hover { background: var(--plum-soft); border-color: var(--plum-mid); }
+.hero-business > .ico { width: 40px; height: 40px; margin: 0; }
+.hero-business strong, .hero-business strong + span { display: block; }
+.hero-business strong + span { color: var(--muted); font-size: .91rem; }
+.hero-business-arrow { color: var(--plum); font-size: 1.15rem; }
+.hero-business-all { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-weight: 650; }
+#prehled-oboru { scroll-margin-top: 90px; }
+.hero-feature-actions { align-items: center; }
+.hero-demo-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; padding-inline: 8px; }
+@media (max-width: 560px) {
+  .hero-signup { padding: 14px; }
+  .hero-business-grid { grid-template-columns: 1fr; }
+  .hero-business { min-height: 70px; }
+}
