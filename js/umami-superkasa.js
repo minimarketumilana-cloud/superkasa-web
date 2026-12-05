@@ -20,14 +20,51 @@
     [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(value => value === "1" || value === "yes");
   const clearCampaign = () => { try { sessionStorage.removeItem(campaignKey); } catch {} };
   let deniedHere = false;
-  const allowed = () => {
-    if (deniedHere || privacySignal()) return false;
+  let decidedHere = false;
+  const currentChoice = () => {
     try {
       const choice = JSON.parse(localStorage.getItem(preference));
       const age = Date.now() - choice?.time;
-      return choice?.mode === "allow" && age >= 0 && age < lifetime;
-    } catch { return false; }
+      return age >= 0 && age < lifetime && ["allow", "deny"].includes(choice.mode) ? choice.mode : null;
+    } catch { return null; }
   };
+  const allowed = () => !deniedHere && !privacySignal() && currentChoice() === "allow";
+  const header = tracked ? document.querySelector(".site-header") : null;
+  let banner;
+  function showBanner(show) {
+    if (!header) return;
+    if (show && !banner) {
+      const titleText = panel.querySelector("legend")?.textContent;
+      const intro = panel.querySelector("p");
+      if (!titleText || !intro) return;
+      banner = document.createElement("section");
+      banner.className = "sk-umami-banner";
+      banner.setAttribute("aria-label", titleText);
+      const inner = document.createElement("div");
+      inner.className = "wrap sk-umami-banner-inner";
+      const copy = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = titleText;
+      copy.append(title, intro.cloneNode(true));
+      const actions = document.createElement("div");
+      actions.className = "sk-umami-banner-actions";
+      for (const [i, mode] of ["allow", "deny"].entries()) {
+        const button = document.createElement("button");
+        button.className = "btn btn-ghost";
+        button.type = "button";
+        button.textContent = buttons[i].textContent;
+        button.addEventListener("click", event => { if (event.isTrusted) save(mode); });
+        actions.append(button);
+      }
+      inner.append(copy, actions);
+      banner.append(inner);
+      header.before(banner);
+    }
+    if (!banner) return;
+    const restoreFocus = !show && !banner.hidden && banner.contains(document.activeElement);
+    banner.hidden = !show;
+    if (restoreFocus) header.querySelector(".brand")?.focus({ preventScroll: true });
+  }
   const isCampaign = ({ source, medium, campaign } = {}) =>
     ["facebook", "instagram", "meta"].includes(source) &&
     ["paid_social", "cpc"].includes(medium) &&
@@ -76,6 +113,7 @@
     const active = allowed();
     if (!active) clearCampaign();
     buttons[0].disabled = blocked;
+    showBanner(!blocked && !decidedHere && !currentChoice());
     status.textContent = panel.dataset[blocked ? "blocked" : active ? "active" : "inactive"];
     if (active && !viewed && tracked) {
       viewed = true;
@@ -84,6 +122,7 @@
   }
   function save(mode) {
     if (mode === "allow" && privacySignal()) return;
+    decidedHere = true;
     deniedHere = mode === "deny";
     try { localStorage.setItem(preference, JSON.stringify({ mode, time: Date.now() })); }
     catch {
