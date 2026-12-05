@@ -128,21 +128,25 @@ Chat nabízí automatické odpovědi z připravené nápovědy, ne generativní 
 Dotazy se zpracují v prohlížeči a neukládají se. Odkaz na kontakt uživatele přesměruje na kontaktní stránku;
 zprávu neodesílá za něj.
 
-Měření návštěvnosti je **vypnuté**, dokud není aktivované pro schválený účet. Jde o souhrnná zobrazení, návštěvy
-(příchody, ne unikátní lidé), stránky, zdroje, zařízení a země. Nejde o jmenný seznam ani o registrace do pokladny.
+Měření návštěvnosti je **vypnuté**. Matomo Cloud po zapnutí ukáže živý záznam návštěv
+a statistiky podle času, stránek a zdrojů. Údaje zobrazuje pouze v přihlášeném účtu majitele.
+Měří se pouze návštěvy se souhlasem; nejde o seznam identifikovaných lidí ani o registrace do pokladny.
 
 Před zapnutím:
-1. V účtu vlastníka otevřít [Cloudflare Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics),
-   přidat `superkasa.cz` a použít ruční instalaci. Není nutné měnit DNS ani GitHub Pages.
-2. Ověřit podmínky zpracování a doplnit údaje o právním základu, příjemci/předání a době uchování
-   do zásad ochrany údajů. Nepublikovat neověřené právní předpoklady.
-3. Veřejný token měření ze snippetu (nikoli přístupový API klíč) vložit při sestavení:
-   `SK_ANALYTICS_SITE_TOKEN=… node tools/sestavit.mjs`, potom spustit
-   `node tools/overit.mjs` a `SK_ANALYTICS_SITE_TOKEN=… node tools/overit-navstevnost.mjs`.
-   Pouze vybrané veřejné stránky dostanou měření. Přihlášení, kontakt, URL s parametry či fragmentem a pokladna se neměří.
-4. Po schváleném nasazení zkontrolovat jeden normální příchod a že se údaje objeví v soukromém přehledu.
-   Vypnutí: sestavit bez tokenu a přegenerované soubory zveřejnit.
+1. Přidat `superkasa.cz` ve vlastním účtu Matomo Cloud. Nastavit časové pásmo `Europe/Prague` a povolit
+   Visits Log a Visits in Real-time. Zkontrolovat pořizovací podmínky, DPA a přístup jen pro správce.
+2. V administraci Matomo nastavit maskování IP (doporučeno 2 nebo 3 bajty IPv4, odpovídající maskování
+   IPv6), anonymizovanou geolokaci, vypnout profily návštěvníků, heatmapy, záznamy relací a formulářovou
+   analytiku. Navržená doba uchování jednotlivých záznamů je 30 dní; ověřit, že nastavení a logy hostitele
+   tomu odpovídají. Souhrny lze držet déle. Upravit zásady podle skutečného nastavení a poskytovatele.
+3. Z konzole opsat veřejný host účtu `*.matomo.cloud` a číselné ID webu. Nikdy nedávat do HTML API klíč.
+   Sestavení: `SK_MATOMO_HOST=… SK_MATOMO_SITE_ID=… node tools/sestavit.mjs`.
+   Stejně nastavit proměnné pro `node tools/overit-navstevnost.mjs`; dále spustit `node tools/overit.mjs`.
+   Bez volby nebo při odmítnutí se nic neodesílá. Volbu lze změnit pod stránkou i v zásadách.
+   Přihlášení, pokladna, text chatu, parametry URL a formuláře se neměří.
+4. Po schválené aktivaci otestovat běžnou návštěvu s povolením v živém dashboardu a nezaznamenanou
+   návštěvu po odmítnutí. Vypnutí: sestavit bez obou proměnných a přegenerované soubory zveřejnit.
 
-[Instalace](https://developers.cloudflare.com/web-analytics/get-started/) ·
-[Co Cloudflare měří](https://developers.cloudflare.com/web-analytics/data-metrics/high-level-metrics/) ·
-[Sběr dat a CSP](https://developers.cloudflare.com/web-analytics/faq/)
+[Živý přehled](https://matomo.org/guide/reports/real-time-reports/) ·
+[Nastavení soukromí](https://matomo.org/faq/general/configure-privacy-settings-in-matomo/) ·
+[Tracking HTTP API](https://developer.matomo.org/api-reference/tracking-api)

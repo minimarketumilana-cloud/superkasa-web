@@ -1,4 +1,4 @@
-import { analyticsConnect, analyticsFiles, analyticsFooter, analyticsScript, analyticsToken } from "./navstevnost.mjs";
+import { analyticsConnect, analyticsFiles, analyticsFooter, analyticsPanel, analyticsSiteId } from "./navstevnost.mjs";
 // Společné části stránek: ikony, karty, hlavička a patička. Výsledkem jsou obyčejné statické HTML soubory.
 import { createHash } from "node:crypto";
 import { LANG_INFO, LANGS, SITE, langHref, pageUrl } from "./i18n.mjs";
@@ -130,7 +130,7 @@ export const ogImage = (lang) => `${SITE}/img/og${lang === "cs" ? "" : "-" + lan
 const INLINE_HASH = createHash("sha256").update(INLINE_JS).digest("base64");
 const makeCsp = (analytics = false) => [
   "default-src 'self'",
-  `script-src 'self' 'sha256-${INLINE_HASH}'${analytics ? " " + analyticsScript : ""}`,
+  `script-src 'self' 'sha256-${INLINE_HASH}'`,
   // Bez 'unsafe-inline': stránky nemají žádný vložený styl (style="…" ani <style>), mezery řeší třídy u-* v css/style.css.
   "style-src 'self'",
   "img-src 'self' data:",
@@ -139,7 +139,7 @@ const makeCsp = (analytics = false) => [
   "form-action 'self' https://app.superkasa.cz",
 ].join("; ");
 const CSP_BASE = makeCsp();
-export const CSP = makeCsp(Boolean(analyticsToken));
+export const CSP = makeCsp(Boolean(analyticsConnect));
 
 const P = {
   touch: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/>',
@@ -276,7 +276,8 @@ export function page(c, { file, title, desc, current, body, noindex = false, can
   const nav = NAV_FILES.map((href, i) => (href === "index.html" ? "" : `<a href="${href}"${href === current ? ' aria-current="page"' : ""}>${L.nav[i]}</a>`)).filter(Boolean).join("\n      ");
   const graph = entityGraph(c, { file, title, desc, url: pageUrl(lang, file), jsonld, noindex });
   const ld = `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, "\\u003c")}</script>\n`;
-  const measure = Boolean(analyticsToken && analyticsFiles.has(file));
+  const measure = Boolean(analyticsConnect && analyticsFiles.has(file));
+  const consent = measure || Boolean(analyticsConnect && file === "ochrana-osobnich-udaju.html");
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -312,7 +313,7 @@ ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternat
 ${fontPreload(lang, up)}
 <script>${INLINE_JS}</script>
 <script src="${up}js/site.js" defer></script>
-${measure ? `<script src="${up}js/navstevnost.js" data-site-token="${analyticsToken}" defer></script>\n` : ""}${ld}</head>
+${consent ? `<script src="${up}js/navstevnost.js" data-site-id="${analyticsSiteId}" data-endpoint="${analyticsConnect}" defer></script>\n` : ""}${ld}</head>
 <body>
 <a class="skip" href="#obsah">${L.skip}</a>
 <header class="site-header">
@@ -334,7 +335,7 @@ ${measure ? `<script src="${up}js/navstevnost.js" data-site-token="${analyticsTo
 <main id="obsah">
 ${body.trim()}
 </main>
-<footer class="site-footer">
+${consent ? analyticsPanel(lang, measure) + "\n" : ""}<footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
       <div>
@@ -367,7 +368,7 @@ ${body.trim()}
       </div>
     </div>
     <div class="foot-bottom">
-      ${analyticsToken ? L.footBottom.replace(/ [^.]*\.$/, " " + analyticsFooter[lang]) : L.footBottom}
+      ${analyticsConnect ? L.footBottom.replace(/ [^.]*\.$/, " " + analyticsFooter(lang)) : L.footBottom}
     </div>
   </div>
 </footer>
