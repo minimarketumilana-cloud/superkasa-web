@@ -1,8 +1,8 @@
 # superkasa.cz – prezentační web pokladny SuperKasa
 
-Statický web: hotové HTML a CSS, malý skript na mobilní menu, filtr oborů a načtení poradny (`js/site.js`). Žádný framework,
-na hosting se nahrávají soubory tak, jak jsou. Ve výchozí konfiguraci bez cookies a sledovacích skriptů.
-Písma a skripty poradny jsou na stejném webu.
+Statický web: hotové HTML a CSS, jeden malý skript na mobilní menu a filtr oborů (`js/site.js`). Žádný framework,
+na hosting se nahrávají soubory tak, jak jsou. Žádné cookies ani sledovací skripty (proto není potřeba cookie lišta).
+Písmo je systémové, nic se nenačítá z cizích serverů.
 
 Web je ve třech jazycích: **čeština** v kořeni (`/index.html`…), **vietnamština** v `/vi/` a **angličtina** v `/en/` – se stejnými
 názvy souborů. Přepínač jazyků v hlavičce (na mobilu v menu) vede na stejnou stránku v jiném jazyce, každá stránka má
@@ -122,33 +122,6 @@ zobrazí kořenovou českou `404.html`.
 Obchodní podmínky a ochrana osobních údajů jsou v konečném znění pro pronájem v prohlížeči (`pages3.mjs`); chybí v nich
 jen kontaktní e-mail (`CONTACT_EMAIL`).
 
-## Chat a souhrnná návštěvnost
+## Poradna
 
-Chat nabízí automatické odpovědi z připravené nápovědy, ne generativní AI ani živou obsluhu.
-Dotazy se zpracují v prohlížeči a neukládají se. Odkaz na kontakt uživatele přesměruje na kontaktní stránku;
-zprávu neodesílá za něj.
-
-Měření návštěvnosti je **vypnuté**. Matomo Cloud po zapnutí ukáže živý záznam návštěv
-a statistiky podle času, stránek a zdrojů. Údaje zobrazuje pouze v přihlášeném účtu majitele.
-Měří se pouze návštěvy se souhlasem; nejde o seznam identifikovaných lidí ani o registrace do pokladny.
-
-Před zapnutím:
-1. Přidat `superkasa.cz` ve vlastním účtu Matomo Cloud. Nastavit časové pásmo `Europe/Prague` a povolit
-   Visits Log a Visits in Real-time. Zkontrolovat pořizovací podmínky, DPA a přístup jen pro správce.
-2. V administraci Matomo nastavit maskování IP (doporučeno 2 nebo 3 bajty IPv4, odpovídající maskování
-   IPv6), anonymizovanou geolokaci, vypnout profily návštěvníků, heatmapy, záznamy relací a formulářovou
-   analytiku. Navržená doba uchování jednotlivých záznamů je 30 dní; ověřit, že nastavení a logy hostitele
-   tomu odpovídají. Souhrny lze držet déle. Upravit zásady podle skutečného nastavení a poskytovatele.
-3. Z konzole opsat veřejný host účtu `*.matomo.cloud` a číselné ID webu. Nikdy nedávat do HTML API klíč.
-   Pro ověřený účet SuperKasa (`superkasa.matomo.cloud`, ID `1`) spustit
-   `node tools/sestavit-matomo.mjs --pripravit`. Příkaz sestaví a zkontroluje soubory, nic nepublikuje.
-   Obecné sestavení: `SK_MATOMO_HOST=… SK_MATOMO_SITE_ID=… node tools/sestavit.mjs`.
-   Stejně nastavit proměnné pro `node tools/overit-navstevnost.mjs`; dále spustit `node tools/overit.mjs`.
-   Bez volby nebo při odmítnutí se nic neodesílá. Volbu lze změnit pod stránkou i v zásadách.
-   Přihlášení, pokladna, text chatu, parametry URL a formuláře se neměří.
-4. Po schválené aktivaci otestovat běžnou návštěvu s povolením v živém dashboardu a nezaznamenanou
-   návštěvu po odmítnutí. Vypnutí: sestavit bez obou proměnných a přegenerované soubory zveřejnit.
-
-[Živý přehled](https://matomo.org/guide/reports/real-time-reports/) ·
-[Nastavení soukromí](https://matomo.org/faq/general/configure-privacy-settings-in-matomo/) ·
-[Tracking HTTP API](https://developer.matomo.org/api-reference/tracking-api)
+Poradna nabízí automatické odpovědi z připravené nápovědy. Nejde o generativní AI ani živou obsluhu. Text dotazů se neodesílá ani neukládá. Na podporu přejdete pouze kliknutím na odkaz v poradně.

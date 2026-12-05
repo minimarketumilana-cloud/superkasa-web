@@ -811,9 +811,3 @@ h2 { line-height: 1.14; }
 .btn-oauth { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; background: #fff; color: #1f1f1f; border: 1px solid #dadce0; font-weight: 600; text-decoration: none; }
 .btn-oauth:hover { background: #f7f8f8; border-color: #c6c9cc; }
 .login-oauth-or { text-align: center; color: var(--muted); }
-
-/* Dobrovolná analytika, bez překrývání obsahu nebo poradny. */
-.sk-analytics { min-inline-size: 0; border: 1px solid currentColor; border-radius: .75rem; padding: 1rem; margin: 0; }
-.sk-analytics legend { font-weight: 700; padding-inline: .4rem; }
-.sk-analytics [aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 2px; }
-.sk-analytics [role="status"]:empty { display: none; }

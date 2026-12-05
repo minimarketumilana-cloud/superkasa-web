@@ -1,4 +1,3 @@
-import { analyticsConnect, analyticsFiles, analyticsFooter, analyticsPanel, analyticsSiteId } from "./navstevnost.mjs";
 // Společné části stránek: ikony, karty, hlavička a patička. Výsledkem jsou obyčejné statické HTML soubory.
 import { createHash } from "node:crypto";
 import { LANG_INFO, LANGS, SITE, langHref, pageUrl } from "./i18n.mjs";
@@ -128,18 +127,16 @@ export const ogImage = (lang) => `${SITE}/img/og${lang === "cs" ? "" : "-" + lan
 // nefunguje, to umí jen hlavička serveru – ochranu proti vložení do cizího rámu proto dělá js/site.js.) Hash patří k vloženému skriptu INLINE_JS; app.superkasa.cz = přihlášení.
 // Stejná pravidla zapisuje sestavit.mjs i do souboru _headers (hosting, který hlavičky umí – Netlify, Cloudflare Pages).
 const INLINE_HASH = createHash("sha256").update(INLINE_JS).digest("base64");
-const makeCsp = (analytics = false) => [
+export const CSP = [
   "default-src 'self'",
   `script-src 'self' 'sha256-${INLINE_HASH}'`,
   // Bez 'unsafe-inline': stránky nemají žádný vložený styl (style="…" ani <style>), mezery řeší třídy u-* v css/style.css.
   "style-src 'self'",
   "img-src 'self' data:",
-  `connect-src 'self' https://app.superkasa.cz${analytics ? " " + analyticsConnect : ""}`,
+  "connect-src 'self' https://app.superkasa.cz",
   "base-uri 'self'",
   "form-action 'self' https://app.superkasa.cz",
 ].join("; ");
-const CSP_BASE = makeCsp();
-export const CSP = makeCsp(Boolean(analyticsConnect));
 
 const P = {
   touch: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/>',
@@ -209,7 +206,7 @@ export const redirectPage = (c, to, title, text, desc = text) => {
 <html lang="${c.lang}">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="${CSP_BASE}">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="0; url=${to}">
@@ -276,13 +273,11 @@ export function page(c, { file, title, desc, current, body, noindex = false, can
   const nav = NAV_FILES.map((href, i) => (href === "index.html" ? "" : `<a href="${href}"${href === current ? ' aria-current="page"' : ""}>${L.nav[i]}</a>`)).filter(Boolean).join("\n      ");
   const graph = entityGraph(c, { file, title, desc, url: pageUrl(lang, file), jsonld, noindex });
   const ld = `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, "\\u003c")}</script>\n`;
-  const measure = Boolean(analyticsConnect && analyticsFiles.has(file));
-  const consent = measure || Boolean(analyticsConnect && file === "ochrana-osobnich-udaju.html");
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="${measure ? CSP : CSP_BASE}">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">${lang === "cs" && file === "index.html" ? `
 ${SEZNAM_WMT}` : ""}
@@ -313,7 +308,7 @@ ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternat
 ${fontPreload(lang, up)}
 <script>${INLINE_JS}</script>
 <script src="${up}js/site.js" defer></script>
-${consent ? `<script src="${up}js/navstevnost.js" data-site-id="${analyticsSiteId}" data-endpoint="${analyticsConnect}" defer></script>\n` : ""}${ld}</head>
+${ld}</head>
 <body>
 <a class="skip" href="#obsah">${L.skip}</a>
 <header class="site-header">
@@ -335,7 +330,7 @@ ${consent ? `<script src="${up}js/navstevnost.js" data-site-id="${analyticsSiteI
 <main id="obsah">
 ${body.trim()}
 </main>
-${consent ? analyticsPanel(lang, measure) + "\n" : ""}<footer class="site-footer">
+<footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
       <div>
@@ -368,7 +363,7 @@ ${consent ? analyticsPanel(lang, measure) + "\n" : ""}<footer class="site-footer
       </div>
     </div>
     <div class="foot-bottom">
-      ${analyticsConnect ? L.footBottom.replace(/ [^.]*\.$/, " " + analyticsFooter(lang)) : L.footBottom}
+      ${L.footBottom}
     </div>
   </div>
 </footer>
