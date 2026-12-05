@@ -114,3 +114,18 @@
     });
   }
 })();
+
+// Poradna pouze na prezentačním webu. Na stránce s přihlášením ji nepřidáváme.
+(function () {
+  var entry = document.currentScript;
+  if (!entry || window.self !== window.top || document.getElementById("login-form")) return;
+  var css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = new URL("../css/pomoc-chat.css", entry.src).href;
+  css.addEventListener("load", function () {
+    var widget = document.createElement("script");
+    widget.src = new URL("pomoc-chat.js", entry.src).href;
+    document.head.append(widget);
+  }, { once: true });
+  document.head.append(css);
+})();

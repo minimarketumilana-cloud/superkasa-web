@@ -4,6 +4,7 @@
 // Jen pro podnikatele (B2B); čl. 1.5 je pojistka pro případ, že by smlouvu přesto uzavřel spotřebitel.
 // Údaje provozovatele a kontaktní e-mail jsou v parts.mjs (PROVIDER, CONTACT_EMAIL). Dokud je e-mail prázdný, texty ho
 // prostě neuvádějí (kontakt je telefon a adresa místa podnikání); po doplnění se sám objeví ve všech větách níže.
+import { analyticsConnect } from "./navstevnost.mjs";
 import { pageUrl } from "./i18n.mjs";
 import { CONTACT_EMAIL, PROVIDER as P } from "./parts.mjs";
 
@@ -163,7 +164,7 @@ export const gdpr = {
 
     <h2>2. Web superkasa.cz</h2>
     <ul>
-      <li>Web nepoužívá cookies, analytické ani reklamní nástroje a nenačítá obsah z cizích serverů.</li>
+      ${analyticsConnect ? `<li>Na vybraných veřejných stránkách se souhlasem měříme návštěvnost prostřednictvím služby Matomo Cloud. Přehled zachycuje čas, navštívenou stránku bez jejích parametrů, zdroj příchodu, údaje o prohlížeči a přibližnou polohu. Účelem je zjistit, co návštěvníci na webu používají. Právním základem je souhlas. Neodesíláme jména, údaje z formulářů ani text z poradny. Nepoužíváme analytické cookies. Vaši volbu ukládáme na 90 dní do úložiště prohlížeče; kdykoli ji můžete změnit níže. IP adresa se při připojení technicky zpracuje; v záznamech návštěv se ukládá maskovaná. Zpracovatelem je InnoCraft Ltd (Nový Zéland), provozující Matomo Cloud s úložišti v EU. Jednotlivé návštěvy evidujeme pro vyhodnocení zkušebního provozu. Po ukončení účtu zpracovatel údaje podle <a href="https://matomo.org/matomo-cloud-dpa/">podmínek zpracování Matomo</a> maže do 30 dnů.</li>` : `<li>Web nepoužívá cookies, analytické ani reklamní nástroje a nenačítá obsah z cizích serverů.</li>`}
       <li>Web běží na službě GitHub Pages (GitHub, Inc., USA). Ta technicky zaznamenává přístupy (IP adresu, čas, adresu stránky, údaje o prohlížeči) kvůli provozu a zabezpečení. Předání do USA se opírá o rozhodnutí Evropské komise o odpovídající ochraně (EU-US Data Privacy Framework). Právní základ: oprávněný zájem na provozu a zabezpečení webu (čl. 6 odst. 1 písm. f) GDPR).</li>
     </ul>
 

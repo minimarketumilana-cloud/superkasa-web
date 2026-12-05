@@ -1,0 +1,68 @@
+/* Local help widget for SuperKasa. All selectors scoped to the widget. */
+.sk-help-launch {
+  position: fixed;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  z-index: 20;
+  min-height: 48px;
+  max-width: calc(100vw - 2rem);
+  padding: .65rem 1rem;
+  border: 1px solid var(--plum, #5c1a46);
+  border-radius: 999px;
+  background: var(--plum, #5c1a46);
+  color: #fff;
+  box-shadow: 0 6px 20px rgb(58 15 44 / .22);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sk-help-launch:hover { background: var(--plum-dark, #3a0f2c); }
+.sk-help-dialog {
+  box-sizing: border-box;
+  width: min(460px, calc(100% - 1.5rem));
+  max-width: none;
+  max-height: min(650px, calc(100dvh - 2rem));
+  inset: auto max(.75rem, env(safe-area-inset-right)) max(.75rem, env(safe-area-inset-bottom)) auto;
+  margin: 0;
+  padding: clamp(.85rem, 3.5vw, 1.3rem);
+  overflow: auto;
+  color: var(--ink, #261e24);
+  background: var(--white, #fff);
+  border: 1px solid var(--line, #e1d6dc);
+  border-radius: var(--radius, 18px);
+  box-shadow: 0 14px 50px rgb(58 15 44 / .26);
+}
+.sk-help-dialog::backdrop { background: rgb(29 15 24 / .40); }
+.sk-help-dialog .sk-help-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .65rem; }
+.sk-help-dialog h2 { margin: .25rem 0 0; font: inherit; font-size: 1.28rem; font-weight: 750; line-height: 1.22; color: var(--plum-dark,#3a0f2c); }
+.sk-help-dialog button, .sk-help-dialog input { font: inherit; }
+.sk-help-dialog button { min-height: 44px; cursor: pointer; }
+.sk-help-dialog .sk-help-close {
+  flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line,#e1d6dc); border-radius: 50%;
+  color: var(--plum-dark,#3a0f2c); background: transparent; font-size: 1.35rem;
+}
+.sk-help-dialog .sk-help-intro { margin: .55rem 0 1rem; font-size: .94rem; line-height: 1.44; }
+.sk-help-dialog .sk-help-topics { display: flex; flex-wrap: wrap; gap: .4rem; }
+.sk-help-dialog .sk-help-topics button {
+  padding: .28rem .65rem; border: 1px solid var(--line,#e1d6dc); border-radius: 999px;
+  color: var(--plum-dark,#3a0f2c); background: var(--plum-soft,#f6edf2); font-size: .88rem; font-weight: 650;
+}
+.sk-help-dialog .sk-help-topics button[aria-pressed="true"], .sk-help-dialog .sk-help-topics button:hover { border-color: var(--plum,#5c1a46); }
+.sk-help-dialog .sk-help-topics button[aria-pressed="true"] { background: var(--plum-dark,#3a0f2c); color: #fff; }
+.sk-help-dialog .sk-help-form { margin-top: 1rem; }
+.sk-help-dialog .sk-help-form label { display: block; margin-bottom: .35rem; font-size: .87rem; font-weight: 700; }
+.sk-help-dialog .sk-help-form-row { display: flex; flex-wrap: wrap; gap: .45rem; }
+.sk-help-dialog input {
+  flex: 1 1 11rem; min-width: 0; min-height: 44px; padding: .45rem .6rem;
+  color: var(--ink,#261e24); background: var(--white,#fff);
+  border: 1px solid var(--line,#e1d6dc); border-radius: 8px; font-size: 1rem;
+}
+.sk-help-dialog .sk-help-form button {
+  padding: .4rem .7rem; border: 1px solid var(--plum,#5c1a46); border-radius: 8px;
+  background: var(--plum,#5c1a46); color: #fff; font-size: .89rem; font-weight: 650;
+}
+.sk-help-dialog .sk-help-result:not(:empty) { margin-top: .8rem; padding: .65rem .8rem; border-left: 3px solid var(--plum,#5c1a46); background: var(--plum-soft,#f6edf2); border-radius: 0 8px 8px 0; }
+.sk-help-dialog .sk-help-result p { margin: 0; font-size: .94rem; }
+.sk-help-dialog .sk-help-result a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+@media (max-width: 365px) { .sk-help-dialog .sk-help-form button { width: 100%; } }
+@media print { .sk-help-launch, .sk-help-dialog { display: none !important; } }
