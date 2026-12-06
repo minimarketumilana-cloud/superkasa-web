@@ -3,6 +3,7 @@ import { umamiConnect, umamiEnabled, umamiFooter, umamiFooterLink, umamiPage, um
 import { createHash } from "node:crypto";
 import { LANG_INFO, LANGS, SITE, langHref, pageUrl } from "./i18n.mjs";
 import { TERMINAL } from "./terminal-texty.mjs";
+import { PERIFERIE } from "./periferie-texty.mjs";
 export { SITE };
 export const INLINE_JS = 'document.documentElement.className+=" js"';
 
@@ -213,7 +214,7 @@ export const redirectPage = (c, to, title, text, desc = text) => {
 <title>${title}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
-<link rel="stylesheet" href="${c.up}css/style.css?v=20261206k">
+<link rel="stylesheet" href="${c.up}css/style.css?v=20261207a">
 </head>
 <body>
 <main id="obsah" class="section"><div class="wrap"><p>${text} <a href="${to}">${url}</a>.</p></div></main>
@@ -261,7 +262,7 @@ const langSwitch = (c, file) => `<nav class="langs" aria-label="${c.T.common.lan
  * jinam (překlady právních stránek → závazné české znění). Stránka noindex má canonical jen s `canonicalPath`
  * (404 → úvod jazyka) nebo `canonicalUrl`.
  */
-export function page(c, { file, title, desc, current, body, noindex = false, canonicalPath, canonicalUrl, jsonld, footerObory = [], altLangs = LANGS, og = {} }) {
+export function page(c, { file, title, desc, current, body, noindex = false, canonicalPath, canonicalUrl, jsonld, footerObory = [], altLangs = LANGS, og = {}, scripts = [] }) {
   const { T, up, lang } = c;
   const L = T.common;
   const configureUmami = umamiPage(file);
@@ -305,12 +306,13 @@ ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternat
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="${up}css/style.css?v=20261206k">
+<link rel="stylesheet" href="${up}css/style.css?v=20261207a">
 ${fontPreload(lang, up)}
 <script>${INLINE_JS}</script>
 <script src="${up}js/site.js${configureUmami ? "?v=6" : ""}" defer></script>
 <script src="${up}js/chat-superkasa.js?v=5" defer></script>
-${configureUmami ? umamiScript(up) : ""}${ld}</head>
+${scripts.map((src) => `<script src="${up}${src}" defer></script>
+`).join("")}${configureUmami ? umamiScript(up) : ""}${ld}</head>
 <body>
 <a class="skip" href="#obsah">${L.skip}</a>
 <header class="site-header">
@@ -346,6 +348,7 @@ ${configureUmami ? umamiPanel(lang, file) + "\n" : ""}</main>
         <ul>
           ${NAV_FILES.map((href, i) => `<li><a href="${href}">${L.nav[i]}</a></li>`).join("\n          ")}
           <li><a href="platebni-terminal.html">${TERMINAL[lang].nav}</a></li>
+          <li><a href="prislusenstvi.html">${PERIFERIE[lang].nav}</a></li>
           <li><a href="${DEMO_URL}">${L.demoLink}</a></li>
         </ul>
       </div>
