@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 import { readFileSync } from "node:fs";
 const code = name => readFileSync(new URL("../js/" + name + ".js", import.meta.url), "utf8");
-function fixture({ path = "/", search = "", stored, login = false, passive = false } = {}) {
+function fixture({ path = "/", search = "", stored, login = false, passive = false, mobile = false } = {}) {
   const values = new Map(stored ? [["sk-chat-open-once", String(stored)]] : []);
   const sessionStorage = { getItem: k => values.get(k), setItem: (k,v) => values.set(k,v), removeItem: k => values.delete(k) };
   const nav = [], scripts = [], launchers = [], listeners = {};
   const location = { origin: "https://superkasa.cz", search, pathname: path, assign: url => nav.push(url), reload: () => nav.push("reload") };
-  const window = {skLivePresenceAllowed: passive, addEventListener: (event,fn) => {listeners[event]=fn;} }; window.top = window.self = window;
+  const window = {matchMedia: () => ({matches: mobile}), skLivePresenceAllowed: passive, addEventListener: (event,fn) => {listeners[event]=fn;} }; window.top = window.self = window;
   const document = { body: { append: l => launchers.push(l) }, querySelector: () => launchers[0], getElementById: id => id === "login-form" && login ? {} : null, createElement: () => ({ dataset:{}, setAttribute(k,v){this[k]=v;}, getAttribute(k){return this[k];}, removeAttribute(k){delete this[k];}, addEventListener(name,fn){this[name] = fn;} }), head: { append: s => scripts.push(s) } };
   const ctx=vm.createContext({window,location,document,sessionStorage,URLSearchParams,history:{replaceState(){location.search="";}},setTimeout(){},clearTimeout(){},MutationObserver:class {observe(){} disconnect(){}}});
   vm.runInContext(code("smartsupp-superkasa"),ctx);
@@ -33,4 +33,9 @@ test("known campaign is stripped before passive load; unknown data prevents it",
   assert.equal(fixture({search,passive:true}).scripts.length,1);
   assert.equal(fixture({search:search+"&email=test",passive:true}).scripts.length,0);
   assert.equal(fixture({search,passive:false}).scripts.length,0);
+});
+test("mobile chat leaves space for the site navigation", () => {
+  const f=fixture({mobile:true});
+  f.click();
+  assert.equal(f.window._smartsupp.offsetY, 80);
 });
