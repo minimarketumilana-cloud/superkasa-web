@@ -138,7 +138,7 @@ export function oborPage(c, o, footerObory) {
         ${LOGIN_LIVE ? `<a class="btn btn-gold" href="${registerUrl}">${L.registerBtn}</a>` : `<a class="btn btn-primary" href="tel:+420608886882">${L.callPhone}</a>`}
         <a class="btn btn-ghost" href="cenik.html">${t.pricing}</a>
       </div>
-      <p class="hero-note">${t.heroNote}</p>
+      <p class="hero-note">${t.heroNote.replace(REGISTER_URL, registerUrl)}</p>
     </div>
     ${mock(c, o)}
   </div>
