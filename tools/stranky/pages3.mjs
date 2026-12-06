@@ -1,6 +1,6 @@
 import { umamiEnabled, umamiPrivacy, umamiPrivacySummary } from "./umami.mjs";
 // Obchodní podmínky (včetně smlouvy o zpracování osobních údajů) a zásady ochrany osobních údajů SuperKasa.
-// Odpovídají skutečnému provozu: pokladna jen v prohlížeči (SuperKasa Cloud), pronájem 99 Kč/měsíc s DPH, 10 dní zkouška,
+// Odpovídají skutečnému provozu: pokladna jen v prohlížeči (SuperKasa Cloud), pronájem 99 Kč/měsíc s DPH, 30 dní zkouška,
 // 3 dny tolerance, server INTERNET CZ v ČR. Fakta: src/domain/license.ts, src/services/license.ts, deploy/cloud/zaloha.sh.
 // Jen pro podnikatele (B2B); čl. 1.5 je pojistka pro případ, že by smlouvu přesto uzavřel spotřebitel.
 // Údaje provozovatele a kontaktní e-mail jsou v parts.mjs (PROVIDER, CONTACT_EMAIL). Dokud je e-mail prázdný, texty ho
@@ -15,8 +15,11 @@ const PROVIDER = `${P.name}, IČO ${P.ico}, místo podnikání ${P.street}, ${P.
 const CONTACTS = `telefon ${PHONE}${EMAIL ? `, e-mail ${EMAIL}` : ""}`;
 /** Jak se poskytovateli dá něco oznámit (vady, odstoupení, ukončení). */
 const NOTICE_WAYS = `telefonicky na čísle ${PHONE}${EMAIL ? `, e-mailem na ${EMAIL}` : ""} nebo písemně na adresu místa podnikání poskytovatele`;
-const EFFECTIVE = "19. 11. 2026";
-const VERSION = "2026-11-19";
+// 6. 12. 2026: zkouška 30 dní, ostré EET i ve zkoušce, záruka vrácení peněz (čl. 5b) – změny jen ve prospěch uživatele,
+// proto platí hned (čl. 12 odst. 1). VERSION musí být stejná jako TERMS_VERSION v src/services/cloud.ts pokladny.
+// Větev aplikace-podklady (verze od 21. 12.) při sloučení musí převzít čl. 2, 4, 5b, 6 odst. 3 a 12 odst. 1 odsud.
+const EFFECTIVE = "6. 12. 2026";
+const VERSION = "2026-12-06";
 
 export const op = {
   file: "obchodni-podminky.html",
@@ -48,7 +51,7 @@ export const op = {
       <li><strong>Pokladna</strong> – pokladní systém SuperKasa provozovaný na serveru poskytovatele, který uživatel používá v internetovém prohlížeči na adrese svého obchodu (název.superkasa.cz). Na zařízení uživatele se nic neinstaluje.</li>
       <li><strong>Účet obchodu</strong> – data jednoho uživatele v pokladně (zboží, doklady, uzávěrky, prodavači, nastavení).</li>
       <li><strong>Zařízení</strong> – počítač, tablet nebo telefon, ze kterého se do pokladny pracuje.</li>
-      <li><strong>Zkušební doba</strong> – prvních 10 dní od registrace bez poplatku.</li>
+      <li><strong>Zkušební doba</strong> – prvních 30 dní od registrace bez poplatku.</li>
     </ul>
 
     <h2>3. Užívání pokladny</h2>
@@ -60,8 +63,8 @@ export const op = {
 
     <h2>4. Zkušební doba</h2>
     <ol>
-      <li>Prvních 10 dní je pokladna zdarma a nezavazuje uživatele k placení.</li>
-      <li>Evidence tržeb v systému EET 2.0 je součástí každého tarifu včetně tarifu Zdarma (čl. 5 odst. 6). Pokladna vydává platné doklady i během zkušební doby. Od 1. 1. 2027 jsou to doklady pro evidenci tržeb: během zkušební doby a lhůty podle odstavce 3 se do systému EET 2.0 zatím neodesílají a čekají v pokladně; odeslání se zapne zaplacením tarifu, jinak přechodem na tarif Zdarma (odstavec 3), a čekající doklady se pak odešlou dodatečně. Uživatel, který evidenci tržeb podléhá, má proto zaplatit tarif nebo přejít na tarif Zdarma co nejdříve. Zkušební doklady, které se do EET 2.0 nikdy neodesílají a nesmí se použít pro skutečný prodej, vystavuje pokladna jen ve volitelném zkušebním režimu pro zaškolení obsluhy. Uživatel, který evidenci tržeb nepodléhá, si evidenci v pokladně vypne.</li>
+      <li>Prvních 30 dní je pokladna zdarma a nezavazuje uživatele k placení.</li>
+      <li>Evidence tržeb v systému EET 2.0 je součástí každého tarifu včetně tarifu Zdarma (čl. 5 odst. 6) a funguje i během zkušební doby a lhůty podle odstavce 3. Pokladna vydává platné doklady i během zkušební doby; od 1. 1. 2027 je při nastaveném pokladním certifikátu a evidenční jednotce odesílá do systému EET 2.0 hned, bez ohledu na to, zda uživatel tarif už zaplatil. Zkušební doklady, které se do EET 2.0 nikdy neodesílají a nesmí se použít pro skutečný prodej, vystavuje pokladna jen ve volitelném zkušebním režimu pro zaškolení obsluhy. Uživatel, který evidenci tržeb nepodléhá, si evidenci v pokladně vypne.</li>
       <li>Po skončení zkušební doby pokladna ještě 3 dny upozorňuje na platbu. Pokud platba nepřijde, pokladna přejde na tarif Zdarma (čl. 5 odst. 6).</li>
     </ol>
 
@@ -82,14 +85,22 @@ export const op = {
       <li>Po dobu 2 let od zaplacení koupě (u uživatele se zaplaceným pronájmem od konce zaplaceného období) má uživatel v ceně nové funkce, podporu a záruku podle čl. 10. Poté pokladna funguje dál bez omezení, ale bez nových funkcí vydaných po tomto datu a bez podpory.</li>
       <li>Úpravy nutné kvůli právním předpisům (zejména evidence tržeb EET 2.0, změny sazeb a pravidel DPH a povinné náležitosti dokladů) a bezpečnostní opravy dostane koupená licence vždy zdarma, i po skončení 2 let, aby pokladna nebyla v rozporu se zákonem.</li>
       <li>Nové funkce a podporu lze ke koupené licenci kdykoli prodloužit za 490 Kč včetně DPH na rok. Prodloužení navazuje na dosavadní konec; po jeho uplynutí platí ode dne zaplacení a nové funkce se odemknou od tohoto dne.</li>
-      <li>Koupená licence zaniká jen výpovědí podle čl. 6 odst. 3 pro podstatné porušení podmínek nebo ukončením provozu SuperKasa Cloud. Ukončí-li poskytovatel provoz z jiného důvodu než pro porušení podmínek uživatelem, oznámí to nejméně 6 měsíců předem, umožní export dat a vrátí poměrnou část ceny koupě za dobu kratší než 5 let od zaplacení. Ustanovení čl. 6 o nezaplacení dalšího období se na koupenou licenci nevztahuje.</li>
+      <li>Koupená licence zaniká jen výpovědí podle čl. 6 odst. 3 pro podstatné porušení podmínek, vrácením ceny podle čl. 5b nebo ukončením provozu SuperKasa Cloud. Ukončí-li poskytovatel provoz z jiného důvodu než pro porušení podmínek uživatelem, oznámí to nejméně 6 měsíců předem, umožní export dat a vrátí poměrnou část ceny koupě za dobu kratší než 5 let od zaplacení. Ustanovení čl. 6 o nezaplacení dalšího období se na koupenou licenci nevztahuje.</li>
+    </ol>
+
+    <h2 id="zaruka">5b. Záruka vrácení peněz</h2>
+    <ol>
+      <li>Nevyhovuje-li uživateli pokladna, může do 30 dnů od připsání své první platby poskytovateli požádat o vrácení všech peněz, které do té doby poskytovateli zaplatil (měsíční nebo roční pronájem, koupě licence i placené doplňky), a to bez udání důvodu.</li>
+      <li>Žádost uživatel pošle e-mailem na ${EMAIL || "e-mail poskytovatele"}, nejlépe z e-mailu účtu majitele, a uvede adresu svého obchodu (název.superkasa.cz).</li>
+      <li>Poskytovatel vrátí celou zaplacenou částku do 14 dnů od doručení žádosti na bankovní účet, ze kterého platba přišla, a vystaví k ní opravný daňový doklad.</li>
+      <li>Vrácením peněz skončí zaplacené období pronájmu i koupená licence a pokladna přejde na tarif Zdarma (čl. 5 odst. 6); data účtu obchodu zůstávají. Pozdější platby se řídí čl. 5 a záruka se na ně již nevztahuje.</li>
     </ol>
 
     <h2>6. Doba trvání a ukončení</h2>
     <ol>
       <li>Smlouva se uzavírá na dobu neurčitou. Pronájem platí vždy do konce zaplaceného období a automaticky se neprodlužuje; pokračuje zaplacením dalšího období. Pokud uživatel další období nezaplatí, pokladna po uplynutí lhůty 3 dnů podle odstavce 2 (po zkušební době 3 dnů po jejím konci) přejde na tarif Zdarma (čl. 5 odst. 6) a smlouva pokračuje bez poplatku.</li>
       <li>Po skončení zaplaceného období pokladna ještě 3 dny umožňuje prodej i evidenci tržeb a zobrazuje upozornění. Poté pokladna přejde na tarif Zdarma (čl. 5 odst. 6); prodej, evidence tržeb, doklady, uzávěrky a export dat zůstávají dostupné.</li>
-      <li>Uživatel může pronájem kdykoli ukončit tím, že další období nezaplatí (pokladna pak přejde na tarif Zdarma); cena zaplacená za započaté období se nevrací. Poskytovatel může smlouvu vypovědět s výpovědní dobou 3 měsíce, nebo s okamžitou účinností při podstatném porušení podmínek uživatelem; vypoví-li smlouvu poskytovatel, vrátí uživateli poměrnou část ceny za nevyčerpané období. Uživatel může smlouvu ukončit také oznámením poskytovateli ${NOTICE_WAYS}. Smlouva skončí dnem, který uživatel v oznámení určí, nejpozději však uplynutím zaplaceného (nebo zkušebního) období, pokud právě běží; neurčí-li den, skončí dnem doručení oznámení. Zaplacená cena se ani v tomto případě za zbytek období nevrací. Na žádost uživatele poskytovatel data smaže dříve, než stanoví odstavec 4.</li>
+      <li>Uživatel může pronájem kdykoli ukončit tím, že další období nezaplatí (pokladna pak přejde na tarif Zdarma); cena zaplacená za započaté období se nevrací, s výjimkou záruky podle čl. 5b. Poskytovatel může smlouvu vypovědět s výpovědní dobou 3 měsíce, nebo s okamžitou účinností při podstatném porušení podmínek uživatelem; vypoví-li smlouvu poskytovatel, vrátí uživateli poměrnou část ceny za nevyčerpané období. Uživatel může smlouvu ukončit také oznámením poskytovateli ${NOTICE_WAYS}. Smlouva skončí dnem, který uživatel v oznámení určí, nejpozději však uplynutím zaplaceného (nebo zkušebního) období, pokud právě běží; neurčí-li den, skončí dnem doručení oznámení. Zaplacená cena se ani v tomto případě za zbytek období nevrací, s výjimkou záruky podle čl. 5b. Na žádost uživatele poskytovatel data smaže dříve, než stanoví odstavec 4.</li>
       <li>Po skončení smlouvy zůstávají data účtu obchodu k dispozici pro prohlížení a export po dobu 12 měsíců. Poté je poskytovatel smaže, včetně záloh nejpozději do dalších 30 dní. Uchování dokladů po dobu stanovenou zákonem (zejména 10 let podle zákona o DPH) je povinností uživatele – proto si data před koncem této lhůty exportuje.</li>
     </ol>
 
@@ -134,7 +145,7 @@ export const op = {
 
     <h2>12. Změny podmínek a závěrečná ustanovení</h2>
     <ol>
-      <li>Poskytovatel může tyto podmínky v přiměřeném rozsahu měnit, zejména kvůli změně právních předpisů nebo požadavků úřadů (například evidence tržeb), změně technického řešení pokladny nebo kvůli bezpečnosti; změny cen se řídí čl. 5 odst. 4 a podstatné funkce tarifu chrání čl. 3 odst. 3. Změnu oznámí uživateli e-mailem nejméně 30 dní před její účinností. Pokud uživatel se změnou nesouhlasí, může smlouvu ukončit ke dni účinnosti změny a obdrží poměrnou část ceny za nevyčerpané období. Neukončí-li uživatel smlouvu do dne účinnosti změny, platí, že změnu přijal.</li>
+      <li>Poskytovatel může tyto podmínky v přiměřeném rozsahu měnit, zejména kvůli změně právních předpisů nebo požadavků úřadů (například evidence tržeb), změně technického řešení pokladny nebo kvůli bezpečnosti; změny cen se řídí čl. 5 odst. 4 a podstatné funkce tarifu chrání čl. 3 odst. 3. Změnu oznámí uživateli e-mailem nejméně 30 dní před její účinností. Pokud uživatel se změnou nesouhlasí, může smlouvu ukončit ke dni účinnosti změny a obdrží poměrnou část ceny za nevyčerpané období. Neukončí-li uživatel smlouvu do dne účinnosti změny, platí, že změnu přijal. Změnu výhradně ve prospěch uživatele (například delší zkušební dobu nebo záruku vrácení peněz) může poskytovatel provést s účinností ihned; uživatele o ní informuje e-mailem.</li>
       <li>Oznámení podle těchto podmínek zasílá poskytovatel na e-mail účtu majitele (Správa → Systém → Účet majitele). Uživatel tento e-mail udržuje aktuální. Oznámení se považuje za doručené nejpozději první pracovní den po odeslání, ledaže se vrátí jako nedoručitelné.</li>
       <li>Vztahy neupravené těmito podmínkami se řídí právním řádem České republiky, zejména občanským zákoníkem.</li>
       <li>Zpracování osobních údajů uživatelů jako zákazníků poskytovatele popisuje dokument <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a>.</li>

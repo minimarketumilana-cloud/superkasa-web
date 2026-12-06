@@ -3,6 +3,7 @@ import { umamiEnabled } from "./umami.mjs";
 import { pageUrl, SITE } from "./i18n.mjs";
 import { DEMO_URL, LOGIN_LIVE, REGISTER_URL, card, googleSignupBtn, cta, faqLd, faqSection, icon, software } from "./parts.mjs";
 import { oborPicker } from "./obory-stranky.mjs";
+import { teyaBox } from "./terminal-texty.mjs";
 
 /**
  * Skutečný snímek ukázkové pokladny (img/pokladna, pořízený bez značek) v jazyce stránky: 1920×1200 a 960×600.
@@ -49,6 +50,7 @@ export const index = (c) => {
           <a class="btn btn-ghost btn-lg" href="${DEMO_URL}">${c.T.common.demoBtn}</a>
         </div>
         <p class="small hero-cta-note">${t.heroCtaNote} <a href="jak-zacit.html">${t.heroCta[1]}</a></p>
+        ${teyaBox(c.lang, "teya-hero")}
       </div>
       <div class="stage">
         ${shot(c, "prodej", t.shotAlt, { above: true, sizes: "(max-width: 900px) 100vw, 720px" })}

@@ -1,6 +1,7 @@
 // Články ve vietnamštině. Stavba odpovídá češtině (cs.mjs, cs-eet.mjs, cs-pokladna.mjs): stejné slugy, oddíly, počet otázek, zdroje.
 // České úřední názvy (EET 2.0, DIS+, MOJE daně, zákony, úřady, tlačítka DIS+) zůstávají česky s vysvětlením.
 // Názvy tlačítek a menu SuperKasy odpovídají vietnamštině v pokladně (public/js/i18n.js).
+import { teyaBox } from "../terminal-texty.mjs";
 const ZAKON = "https://eet.gov.cz/assets/cs/cmsmedia/pro-vyvojare/Uplne_zneni_Zakon_o_EET.pdf";
 const HARMONOGRAM = "https://eet.gov.cz/cs/o-eet/jaky-je-harmonogram-eet-2-0";
 const KDO = "https://eet.gov.cz/cs/koho-se-eet-tyka/kdo-musi-evidovat-trzby";
@@ -887,7 +888,7 @@ export default {
         id: "jak-zacit",
         h2: "Bắt đầu thế nào",
         html: `
-<p>SuperKasa chạy trên trình duyệt ở máy tính, máy tính bảng và điện thoại. Không cần tải hay cài gì. 10 ngày đầu miễn phí và không cần thẻ thanh toán.</p>
+<p>SuperKasa chạy trên trình duyệt ở máy tính, máy tính bảng và điện thoại. Không cần tải hay cài gì. 30 ngày đầu miễn phí và không cần thẻ thanh toán.</p>
 <ul>
 <li><strong>Dữ liệu:</strong> trên máy chủ SuperKasa tại Cộng hòa Séc, sao lưu mỗi ngày.</li>
 <li><strong>Thiết bị:</strong> tối đa 10 trong gói (máy tính, máy tính bảng, điện thoại), tất cả bán chung một ca.</li>
@@ -903,8 +904,8 @@ export default {
 <li>Nhập <strong>IČO</strong> (mã số doanh nghiệp). Máy tính tiền sẽ kiểm tra trong sổ đăng ký ARES.</li>
 <li>Điền <strong>E-mail</strong>. Số điện thoại không bắt buộc.</li>
 <li>Tích đồng ý với điều khoản.</li>
-<li>Chạm vào <strong>Tạo miễn phí</strong>. Nếu muốn trả tiền ngay, chạm vào <strong>Mua ngay</strong>. Sau khi tạo xong, máy tính tiền đưa bạn thẳng đến bước thanh toán và bạn vẫn được giữ thêm 10 ngày miễn phí.</li>
-<li>Bạn sẽ nhận được liên kết xác minh qua e-mail. Liên kết có hiệu lực 30 phút và chỉ dùng được một lần. Mở liên kết và chạm vào <strong>Xác minh email và tiếp tục</strong>. Hãy kiểm tra cả thư rác.</li>
+<li>Chạm vào <strong>Tạo miễn phí</strong>. Nếu muốn trả tiền ngay, chạm vào <strong>Mua ngay</strong>. Sau khi tạo xong, máy tính tiền đưa bạn thẳng đến bước thanh toán và bạn vẫn được giữ thêm 30 ngày miễn phí.</li>
+<li>Máy tính tiền mở ra ngay. Đồng thời bạn nhận được liên kết xác nhận địa chỉ qua e-mail – hãy xác nhận trong vòng 7 ngày; bạn sẽ dùng địa chỉ này để khôi phục quyền truy cập và nhận hóa đơn. Khi chưa xác nhận, máy hiện một thanh ở phía trên với nút gửi liên kết mới. Hãy kiểm tra cả thư rác.</li>
 </ol>
 <p>Không nhận được liên kết hoặc liên kết đã hết hạn? Hãy điền lại đăng ký với cùng địa chỉ, e-mail và IČO, chúng tôi sẽ gửi liên kết mới.</p>
 <p><strong>Không cần tải gì:</strong> máy tính tiền chạy trên trình duyệt. Trên máy tính Windows, hóa đơn in ra máy in hóa đơn không cần hộp thoại (qua lối tắt Chrome) hoặc qua cửa sổ in. Điện thoại và máy tính bảng Android in ra máy in Bluetooth hoặc USB, iPhone in ở máy in của quầy chính. Xem hướng dẫn <a href="tiskarna-ctecka-zasuvka.html">Máy in hóa đơn, máy quét mã và ngăn kéo đựng tiền</a>.</p>`,
@@ -1039,7 +1040,7 @@ export default {
         id: "licence-jazyk",
         h2: "Giấy phép, thanh toán và ngôn ngữ",
         html: `
-<p>Giấy phép có giá <strong>99 Kč/tháng hoặc 990 Kč/năm, đã gồm thuế DPH</strong>. 10 ngày đầu miễn phí. Ai trả tiền trong thời gian dùng thử thì vẫn giữ những ngày còn lại, và thời gian trả phí chỉ bắt đầu sau đó.</p>
+<p>Giấy phép có giá <strong>99 Kč/tháng hoặc 990 Kč/năm, đã gồm thuế DPH</strong>. 30 ngày đầu miễn phí. Ai trả tiền trong thời gian dùng thử thì vẫn giữ những ngày còn lại, và thời gian trả phí chỉ bắt đầu sau đó.</p>
 <ol class="steps">
 <li>Chạm vào <strong>Thanh toán</strong> ở thanh phía trên, hoặc mở <strong>Quản lý → Hệ thống → Giấy phép và gói</strong>.</li>
 <li>Chọn tiện ích trả thêm nếu bạn muốn, rồi chạm vào <strong>Tạo mã QR thanh toán</strong>.</li>
@@ -1052,9 +1053,9 @@ export default {
       },
     ],
     faq: [
-      ["Sau khi đăng ký tôi có phải trả tiền ngay không?", "Không. 10 ngày đầu miễn phí và bạn không cần nhập thẻ. Bạn cũng có thể trả tiền trong thời gian dùng thử, những ngày còn lại vẫn được giữ."],
+      ["Sau khi đăng ký tôi có phải trả tiền ngay không?", "Không. 30 ngày đầu miễn phí và bạn không cần nhập thẻ. Bạn cũng có thể trả tiền trong thời gian dùng thử, những ngày còn lại vẫn được giữ."],
       ["Tôi quên mật khẩu. Phải làm sao?", "Mở địa chỉ cửa hàng của bạn trên thiết bị chưa đăng nhập và chạm vào Quên mật khẩu. Bạn nhập e-mail, mã PIN của chủ và mật khẩu mới."],
-      ["Hóa đơn trong thời gian dùng thử có hợp lệ không?", "Máy tính tiền tạo đến hết năm 2026 xuất hóa đơn hợp lệ ngay. Máy tạo từ ngày 1 tháng 1 năm 2027 bắt đầu ở chế độ thử, trong đó hóa đơn không có giá trị. Máy chỉ chuyển sang vận hành thật khi có chứng chỉ từ DIS+, số đơn vị ghi nhận (evidenční jednotka), kết nối đã kiểm tra và gói đã trả tiền (sau khi hết dùng thử, gói Miễn phí cũng đủ). Ai không phải ghi nhận doanh thu thì chọn Tôi không phải ghi nhận doanh thu trong Quản lý → EET 2.0 và không cần chứng chỉ. Chế độ thử chỉ bật được trước hóa đơn thật đầu tiên."],
+      ["Hóa đơn trong thời gian dùng thử có hợp lệ không?", "Có. Trong 30 ngày dùng thử bạn bán hàng thật với hóa đơn hợp lệ. Để chạy EET 2.0 thật bạn cần chứng chỉ từ DIS+, số đơn vị ghi nhận (evidenční jednotka) và kết nối đã kiểm tra – không cần gói trả phí: EET thật chạy cả trong thời gian dùng thử và 3 ngày gia hạn. Ai không phải ghi nhận doanh thu thì chọn Tôi không phải ghi nhận doanh thu trong Quản lý → EET 2.0 và không cần chứng chỉ. Chế độ thử tùy chọn để đào tạo (hóa đơn trong đó không có giá trị) chỉ bật được trước hóa đơn thật đầu tiên."],
       ["Nhân viên có trả tiền lại cho khách mà không có quản lý được không?", "Không. Với hủy hóa đơn và trả hàng, nhân viên phải xác nhận bằng mã PIN của quản lý hoặc chủ. Quản lý và chủ không phải nhập lại mã PIN."],
       ["Tôi có phải chốt ca mỗi ngày không?", "Sau 20 giờ máy nhắc, và lúc 23:59 máy tự chốt ca, nên doanh thu của nhiều ngày không bị gộp lại. Nhưng tiền mặt trong ngăn kéo thì chỉ bạn đếm được, vì vậy tốt hơn là cuối ngày tự chốt ca."],
     ],
@@ -1207,7 +1208,7 @@ export default {
 <thead><tr><th>Câu hỏi</th><th>Trả lời</th></tr></thead>
 <tbody>
 <tr><td>Giá</td><td>99 Kč/tháng hoặc 990 Kč/năm, đã gồm thuế DPH</td></tr>
-<tr><td>Dùng thử</td><td>10 ngày miễn phí, không cần thẻ</td></tr>
+<tr><td>Dùng thử</td><td>30 ngày miễn phí, không cần thẻ</td></tr>
 <tr><td>Thiết bị trong giá</td><td>Tối đa 10</td></tr>
 <tr><td>Phí trên doanh thu</td><td>Không có</td></tr>
 <tr><td>Máy quẹt thẻ</td><td>Của riêng bạn. Máy tính tiền không nối với máy quẹt thẻ, bạn nhập số tiền bằng tay.</td></tr>
@@ -1224,7 +1225,7 @@ export default {
       ["Cửa hàng nhỏ có cần máy tính tiền đắt không?", "Không nhất thiết. Điều quyết định là bạn làm gì mỗi ngày. Nhưng hãy tính giá cả năm, gồm cả thiết bị thêm và tiện ích trả thêm."],
       ["Tôi dùng máy tính bảng thay máy tính có được không?", "Tùy cửa hàng. Với thợ làm tóc hoặc sạp hàng, máy tính bảng thường là đủ. Với tiệm tạp hóa có máy quét mã và ngăn kéo đựng tiền, máy tính có màn hình cảm ứng phù hợp hơn."],
       ["Vì EET tôi có bắt buộc phải có máy tính tiền không?", "Không nhất thiết. Bạn có thể ghi nhận từ máy tính bảng, máy tính hoặc điện thoại có phần mềm phù hợp, và ứng dụng nhà nước MOJE eet dự kiến đủ cho người kinh doanh nhỏ. Ai thuộc diện ghi nhận thì hãy kiểm tra với Finanční správa (Cục Thuế Séc) hoặc kế toán."],
-      ["Có thử máy tính tiền trước khi trả tiền được không?", "Với SuperKasa thì có, 10 ngày đầu miễn phí và bạn không cần nhập thẻ. Với nhà cung cấp khác, hãy hỏi việc dùng thử có cần ký hợp đồng không."],
+      ["Có thử máy tính tiền trước khi trả tiền được không?", "Với SuperKasa thì có, 30 ngày đầu miễn phí và bạn không cần nhập thẻ. Với nhà cung cấp khác, hãy hỏi việc dùng thử có cần ký hợp đồng không."],
     ],
     sources: [["Finanční správa: Ai phải ghi nhận doanh thu", "https://eet.gov.cz/cs/koho-se-eet-tyka/kdo-musi-evidovat-trzby"]],
     related: ["navod-superkasa", "tiskarna-ctecka-zasuvka", "eet-2-0-pruvodce"],
@@ -1397,7 +1398,7 @@ export default {
       },
     ],
     faq: [
-      ["SuperKasa có chạy với máy in của tôi không?", "In trực tiếp cần máy in hiểu lệnh ESC/POS. Chúng tôi chưa thử hết mọi loại, nên hãy kiểm tra bằng cách in thử trong 10 ngày miễn phí. Không có máy in hóa đơn thì bạn có thể in qua hộp thoại của trình duyệt."],
+      ["SuperKasa có chạy với máy in của tôi không?", "In trực tiếp cần máy in hiểu lệnh ESC/POS. Chúng tôi chưa thử hết mọi loại, nên hãy kiểm tra bằng cách in thử trong 30 ngày miễn phí. Không có máy in hóa đơn thì bạn có thể in qua hộp thoại của trình duyệt."],
       ["Máy quét mã có cần driver không?", "Máy quét USB thông thường không cần driver. Máy phải ở chế độ bàn phím USB (HID). Bạn thử máy trong Menu → Máy quét mã vạch."],
       ["Có mở ngăn kéo được khi không có máy in không?", "Không. Ngăn kéo mở qua máy in hóa đơn mà nó được cắm vào."],
       ["Tôi có in được từ iPhone không?", "Trong trình duyệt, iPhone không kết nối được máy in Bluetooth. Hãy dùng máy in ở quầy chính, hoặc máy tính bảng Android."],
@@ -1571,7 +1572,8 @@ export default {
 <tr><td>Nhãn giá</td><td>Luôn bằng tiếng Séc</td></tr>
 <tr><td>Tên hàng</td><td>Đúng như bạn nhập. Trong máy nên ghi tên tiếng Séc.</td></tr>
 </tbody>
-</table></div>`,
+</table></div>
+${teyaBox("vi", "teya-wide")}`,
       },
       {
         id: "nastaveni-jazyka",
@@ -1670,7 +1672,7 @@ export default {
 <li>Trong <strong>Quản lý → EET 2.0</strong>, tải tệp và mật khẩu lên rồi chạm vào <strong>Kiểm tra kết nối</strong>.</li>
 <li>Trong năm 2026, bạn có thể chọn chế độ <strong>Chạy thử</strong>. Hãy bật EET thật vào ngày 1 tháng 1 năm 2027, chậm nhất là lúc có khoản doanh thu đầu tiên của năm 2027.</li>
 </ol>
-<p>EET thật chạy khi bạn đã trả tiền gói, hoặc ở gói Miễn phí sau khi hết dùng thử. Cách làm chi tiết có trong hướng dẫn <a href="eet-2-0-krok-za-krokem.html">EET 2.0 từng bước</a>.</p>
+<p>EET thật chạy cả trong 30 ngày dùng thử, ở gói trả phí và ở gói Miễn phí. Cách làm chi tiết có trong hướng dẫn <a href="eet-2-0-krok-za-krokem.html">EET 2.0 từng bước</a>.</p>
 <p>Chúng tôi hỗ trợ qua điện thoại, cả bằng tiếng Việt: <a href="tel:+420608886882">+420&nbsp;608&nbsp;886&nbsp;882</a>. Chúng tôi sẽ cùng bạn thiết lập máy.</p>`,
       },
     ],
@@ -1769,7 +1771,7 @@ export default {
         h2: "SuperKasa",
         html: `
 <ul>
-  <li>Giá 99 Kč mỗi tháng hoặc 990 Kč mỗi năm, đã gồm thuế DPH, như nhau cho mọi ngành hàng. 10 ngày đầu miễn phí.</li>
+  <li>Giá 99 Kč mỗi tháng hoặc 990 Kč mỗi năm, đã gồm thuế DPH, như nhau cho mọi ngành hàng. 30 ngày đầu miễn phí.</li>
   <li>Mọi gói trả phí đều có kho, EET 2.0 và tối đa 10 thiết bị; nhãn giá có trong gói Cửa hàng.</li>
   <li>Nếu không trả phí, máy chuyển sang gói Miễn phí: 1 thiết bị, nhiều nhất 300 mặt hàng, không có kho.</li>
   <li>Chạy trên trình duyệt ở máy tính, máy tính bảng hoặc điện thoại của bạn.</li>
