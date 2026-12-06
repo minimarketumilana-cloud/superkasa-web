@@ -422,6 +422,7 @@ export default {
     smartscreen: "",
     doesTitle: "Cách hoạt động",
     does: [
+      "Nên cài máy tính tiền như ứng dụng ngay từ trình duyệt: trong Chrome hoặc Edge bấm biểu tượng „Cài đặt ứng dụng“ trên thanh địa chỉ, trên iPhone và iPad chọn Chia sẻ → Thêm vào MH chính. Bạn có cửa sổ riêng và biểu tượng, mở nhanh hơn và bán hàng ổn định nhất khi mất mạng. Không cần tải gì – trong máy tính tiền vào Menu → Cài SuperKasa như ứng dụng.",
       "Không có tệp tải về, không cần cài đặt",
       "Máy tính tiền mở ở địa chỉ riêng của cửa hàng",
       "Trên thiết bị khác chỉ cần đăng nhập bằng e-mail và mật khẩu",

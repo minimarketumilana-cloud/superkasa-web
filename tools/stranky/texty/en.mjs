@@ -422,6 +422,7 @@ export default {
     smartscreen: "",
     doesTitle: "How it works",
     does: [
+      "We recommend installing the till as an app straight from the browser: in Chrome or Edge click the “Install app” icon in the address bar, on iPhone and iPad tap Share → Add to Home Screen. You get your own window and icon, a faster start and the most reliable sales without internet. Nothing is downloaded – in the till it is under Menu → Install SuperKasa as an app.",
       "No file to download, nothing to install",
       "The till opens at your shop's own address",
       "On other devices, just sign in with e-mail and password",

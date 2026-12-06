@@ -426,6 +426,7 @@ export default {
     smartscreen: "",
     doesTitle: "Jak to funguje",
     does: [
+      "Doporučujeme kasu nainstalovat jako aplikaci přímo z prohlížeče: v Chromu nebo Edgi ikona „Nainstalovat aplikaci“ v adresním řádku, na iPhonu a iPadu Sdílet → Přidat na plochu. Dostanete vlastní okno a ikonu, rychlejší start a nejspolehlivější prodej bez internetu. Nic se nestahuje – v pokladně to najdete v Menu → Nainstalovat SuperKasu jako aplikaci.",
       "Žádný soubor ke stažení, žádná instalace",
       "Pokladna se otevře na adrese vašeho obchodu",
       "Na dalších zařízeních stačí přihlášení e-mailem a heslem",
