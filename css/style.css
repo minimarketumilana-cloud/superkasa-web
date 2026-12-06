@@ -894,3 +894,57 @@ body { padding-block-end: var(--sk-umami-space, 0px); }
   .bnav a.bnav-hi[aria-current="page"] svg { background: var(--plum-dark); }
   body:has(.bnav) .site-footer { padding-bottom: calc(64px + 24px + env(safe-area-inset-bottom)); }
 }
+
+/* Chat SuperKasy (js/chat-superkasa.js): vlastní bublina a okno na stránce, uvnitř chat Smartsupp (chat-okno.html). */
+.skc-bubble {
+  position: fixed; z-index: 40; right: 20px; bottom: 20px;
+  display: grid; place-items: center; width: 60px; height: 60px; padding: 0;
+  border: 0; border-radius: 50%; background: var(--plum); color: var(--gold);
+  box-shadow: 0 6px 18px rgba(58, 15, 44, .32); cursor: pointer;
+  transition: transform .15s, background-color .15s;
+}
+.skc-bubble:hover { background: var(--plum-mid); transform: translateY(-1px); }
+.skc-bubble:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.skc-count {
+  position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px;
+  display: grid; place-items: center; border: 2px solid #fff; border-radius: 11px;
+  background: #e0412f; color: #fff; font: 700 .78rem/1 var(--font);
+}
+.skc-count[hidden] { display: none; }
+.skc-panel {
+  position: fixed; z-index: 50; right: 20px; bottom: 92px;
+  display: flex; flex-direction: column; width: 380px; height: min(640px, calc(100vh - 120px));
+  border-radius: 18px; overflow: hidden; background: var(--white);
+  box-shadow: 0 18px 48px rgba(58, 15, 44, .30), 0 0 0 1px rgba(58, 15, 44, .08);
+}
+.skc-panel[hidden] { display: none; }
+.skc-note { margin: 0; padding: 8px 14px; background: var(--plum); color: var(--gold-soft); font-size: .82rem; line-height: 1.35; }
+.skc-body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.skc-frame { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: transparent; }
+.skc-status {
+  position: absolute; inset: 0; z-index: 1; margin: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: var(--white); color: var(--muted); font-size: .92rem;
+}
+.skc-status[hidden], .skc-ready .skc-status { display: none; }
+.skc-spin { width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--plum); border-radius: 50%; animation: skc-spin .8s linear infinite; }
+@keyframes skc-spin { to { transform: rotate(360deg); } }
+.skc-failed .skc-frame { display: none; }
+.skc-fallback { margin: auto; padding: 22px; display: grid; gap: 12px; justify-items: center; text-align: center; }
+.skc-fallback[hidden] { display: none; }
+.skc-fallback p { margin: 0; }
+.skc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 12px; background: var(--plum); color: #fff; font-weight: 650; text-decoration: none; }
+.skc-x { border: 0; background: none; color: var(--plum); text-decoration: underline; cursor: pointer; font: inherit; }
+html.skc-open .skc-bubble { background: var(--plum-dark); }
+@media (max-width: 767px) {
+  /* Bublina nad spodní navigací; okno přes celou obrazovku jako aplikace chatu (bez posunu stránky do strany). */
+  .skc-bubble { right: 14px; bottom: 14px; width: 56px; height: 56px; }
+  body:has(.bnav) .skc-bubble { bottom: calc(64px + 12px + env(safe-area-inset-bottom)); }
+  .skc-panel {
+    inset: 0; z-index: 60; width: auto; height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  html.skc-lock, html.skc-lock body { overflow: hidden; }
+  html.skc-open .skc-bubble { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .skc-bubble { transition: none; } .skc-spin { animation: none; } }
