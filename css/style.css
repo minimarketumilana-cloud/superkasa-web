@@ -781,7 +781,7 @@ h2 { line-height: 1.14; }
 .section.dark .flist > div { border-color: rgba(255, 255, 255, .16); }
 .section.dark .flist p { color: #e6d3dd; }
 .section.dark .flist .ico { background: transparent; color: var(--gold); border-color: rgba(226, 180, 138, .4); }
-.section.dark a { color: var(--gold); }
+.section.dark a:not(.btn) { color: var(--gold); }
 .section.dark .small { color: #d9c3cf; }
 @media (max-width: 960px) { .flist-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .flist, .flist-3 { grid-template-columns: 1fr; } }
@@ -865,4 +865,33 @@ body { padding-block-end: var(--sk-umami-space, 0px); }
 @media print {
   .sk-umami-banner { display: none; }
   body { padding-block-end: 0; }
+}
+
+/* Spodní lišta na telefonu jako v e-shopech: Domů, Ceník, Platební terminál (zvýrazněný), Kontakt, Účet. */
+.bnav { display: none; }
+@media (max-width: 767px) {
+  .bnav {
+    position: fixed; z-index: 30; left: 0; right: 0; bottom: 0;
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+    height: calc(64px + env(safe-area-inset-bottom)); padding: 0 4px env(safe-area-inset-bottom);
+    border-top: 1px solid rgba(92, 26, 70, .14);
+    background: rgba(255, 255, 255, .94);
+    -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px);
+  }
+  .bnav a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0;
+    font-size: 11px; font-weight: 600; line-height: 1.1; color: #6b5563; text-decoration: none; text-align: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bnav a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; }
+  .bnav a svg { box-sizing: content-box; padding: 4px 16px; border-radius: 999px; transition: background-color .2s, transform .12s; }
+  .bnav a[aria-current="page"] { color: var(--plum-dark); font-weight: 700; }
+  .bnav a[aria-current="page"] svg { background: rgba(226, 180, 138, .35); }
+  .bnav a:active svg { transform: scale(.9); }
+  /* Platební terminál: vždy dobře vidět – plná švestková tabletka se zlatou ikonou. */
+  .bnav a.bnav-hi { color: var(--plum-dark); font-weight: 800; }
+  .bnav a.bnav-hi svg { background: var(--plum); color: var(--gold); box-shadow: 0 4px 12px rgba(92, 26, 70, .28); }
+  .bnav a.bnav-hi[aria-current="page"] svg { background: var(--plum-dark); }
+  body:has(.bnav) .site-footer { padding-bottom: calc(64px + 24px + env(safe-area-inset-bottom)); }
+  body:has(.bnav) .sk-help-launch { inset-block-end: calc(64px + 12px + env(safe-area-inset-bottom)); }
 }

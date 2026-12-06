@@ -77,6 +77,8 @@
     const queue = function () { queue._.push(arguments); };
     queue._ = [];
     window._smartsupp = { key: "4080a04cbc6942a425522120153d56673462c62e" };
+    // Na telefonu nad spodní lištou webu (64 px + okraj).
+    if (window.matchMedia("(max-width: 767px)").matches) window._smartsupp.offsetY = 80;
     window.smartsupp = queue;
     queue("language", "cs");
     queue("analyticsConsent", false);

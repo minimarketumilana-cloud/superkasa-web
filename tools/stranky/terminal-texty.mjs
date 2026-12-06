@@ -11,6 +11,7 @@ const who = (named, generic) => (ACQUIRER ? named(ACQUIRER) : generic);
 export const TERMINAL = {
   cs: {
     nav: "Platební terminál",
+    bnav: "Terminál",
     title: "Platební terminál i bez pokladny SuperKasa",
     desc: "Zařídíme vám platební terminál na karty. Funguje samostatně nebo s jakoukoli pokladnou, SuperKasu mít nemusíte. Nabídku připravíme podle obratu.",
     h1: "Platební terminál, i když nemáte SuperKasu",
@@ -47,6 +48,7 @@ export const TERMINAL = {
   },
   vi: {
     nav: "Máy quẹt thẻ",
+    bnav: "Máy quẹt thẻ",
     title: "Máy quẹt thẻ, không cần máy tính tiền SuperKasa",
     desc: "Chúng tôi giúp bạn có máy quẹt thẻ. Máy chạy riêng hoặc cùng bất kỳ máy tính tiền nào, không cần SuperKasa. Báo giá theo doanh thu thẻ của bạn.",
     h1: "Máy quẹt thẻ, kể cả khi bạn không dùng SuperKasa",
@@ -83,6 +85,7 @@ export const TERMINAL = {
   },
   en: {
     nav: "Card terminal",
+    bnav: "Terminal",
     title: "A card terminal, with or without SuperKasa",
     desc: "We help you get a card payment terminal. It works on its own or next to any POS, so you do not need SuperKasa. You get a quote based on your card turnover.",
     h1: "A card terminal, even if you do not use SuperKasa",

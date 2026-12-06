@@ -320,7 +320,7 @@ ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternat
 ${fontPreload(lang, up)}
 <script>${INLINE_JS}</script>
 <script src="${up}js/site.js${configureChat ? "?v=3" : ""}" defer></script>
-${configureUmami ? umamiScript(up) : ""}${configureChat ? `<script src="${up}js/smartsupp-superkasa.js?v=3" defer></script>\n` : ""}${ld}</head>
+${configureUmami ? umamiScript(up) : ""}${configureChat ? `<script src="${up}js/smartsupp-superkasa.js?v=4" defer></script>\n` : ""}${ld}</head>
 <body>
 <a class="skip" href="#obsah">${L.skip}</a>
 <header class="site-header">
@@ -379,7 +379,29 @@ ${configureUmami ? umamiPanel(lang, file) + "\n" : ""}</main>
     </div>
   </div>
 </footer>
+${bottomNav(c, current ?? file)}
 </body>
 </html>
 `;
+}
+
+// Spodní lišta na telefonu jako v e-shopech (na počítači skrytá): Domů, Ceník, Platební terminál, Kontakt, Účet.
+const BNAV_ICONS = {
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+  price: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  card: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+};
+const bnavLink = (href, ico, label, current, cls = "") =>
+  `<a href="${href}"${cls ? ` class="${cls}"` : ""}${href === current ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BNAV_ICONS[ico]}</svg><span>${label}</span></a>`;
+function bottomNav(c, current) {
+  const L = c.T.common;
+  return `<nav class="bnav" aria-label="${esc(L.navAria)}">
+  ${bnavLink("index.html", "home", L.nav[0], current)}
+  ${bnavLink("cenik.html", "price", L.nav[3], current)}
+  ${bnavLink("platebni-terminal.html", "card", TERMINAL[c.lang].bnav, current, "bnav-hi")}
+  ${bnavLink("kontakt.html", "phone", L.nav[7], current)}
+  ${bnavLink("prihlaseni.html", "user", L.loginBtn, current)}
+</nav>`;
 }
