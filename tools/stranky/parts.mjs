@@ -310,7 +310,7 @@ ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternat
 ${fontPreload(lang, up)}
 <script>${INLINE_JS}</script>
 <script src="${up}js/site.js${configureUmami ? "?v=6" : ""}" defer></script>
-<script src="${up}js/chat-superkasa.js?v=1" defer></script>
+<script src="${up}js/chat-superkasa.js?v=2" defer></script>
 ${configureUmami ? umamiScript(up) : ""}${ld}</head>
 <body>
 <a class="skip" href="#obsah">${L.skip}</a>

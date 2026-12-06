@@ -18,8 +18,10 @@
   "use strict";
   if (window.top !== window.self || document.getElementById("login-form")) return;
   const KEY = "3f9af5514dbbc4a5fbe932bd4b997c218fcabc9b";
-  const CHAT = "https://widget-page.smartsupp.com/widget/" + KEY;
   const lang = /^\/(en|vi)\//.exec(location.pathname)?.[1] || "cs";
+  // Jazyk okna podle verze webu (stránka chatu ho bere z ?language=). Vietnamštinu Smartsupp nemá: okno pak anglicky,
+  // vietnamské uvítání a vysvětlení ukáže naše okno předem.
+  const CHAT = "https://widget-page.smartsupp.com/widget/" + KEY + "?language=" + (lang === "cs" ? "cs" : "en");
   const home = lang === "cs" ? "/" : "/" + lang + "/";
   const T = {
     cs: {
