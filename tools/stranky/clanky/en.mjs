@@ -1,5 +1,6 @@
 // Articles in English. Translation of cs.mjs, cs-eet.mjs and cs-pokladna.mjs: same slugs, same sections (id), same number of questions.
 // Button and menu names of the POS come from the English column of pokladna/public/js/i18n.js.
+import { teyaBox } from "../terminal-texty.mjs";
 const ZAKON = "https://eet.gov.cz/assets/cs/cmsmedia/pro-vyvojare/Uplne_zneni_Zakon_o_EET.pdf";
 const HARMONOGRAM = "https://eet.gov.cz/cs/o-eet/jaky-je-harmonogram-eet-2-0";
 const KDO = "https://eet.gov.cz/cs/koho-se-eet-tyka/kdo-musi-evidovat-trzby";
@@ -1575,7 +1576,8 @@ export default {
 <tr><td>Price labels</td><td>Always Czech</td></tr>
 <tr><td>Item names</td><td>As you write them. In the POS they should be in Czech.</td></tr>
 </tbody>
-</table></div>`,
+</table></div>
+${teyaBox("en", "teya-wide")}`,
       },
       {
         id: "nastaveni-jazyka",

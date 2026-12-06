@@ -1,6 +1,7 @@
 // Návody k pokladně SuperKasa (skupina „pokladna“). Texty popisují pokladnu v prohlížeči (SuperKasa Cloud) – jinou
 // verzi zákazníkům nenabízíme, nic se nestahuje ani neinstaluje.
 // Názvy tlačítek a menu odpovídají češtině v pokladně (public/js/i18n.js).
+import { teyaBox } from "../terminal-texty.mjs";
 
 export default [
   // ------------------------------------------------------------------------------------------------
@@ -709,7 +710,8 @@ export default [
 <tr><td>Cenovky</td><td>Vždy česky</td></tr>
 <tr><td>Názvy zboží</td><td>Tak, jak je napíšete. Do pokladny patří česky.</td></tr>
 </tbody>
-</table></div>`,
+</table></div>
+${teyaBox("cs", "teya-wide")}`,
       },
       {
         id: "nastaveni-jazyka",

@@ -1,6 +1,7 @@
 // Články ve vietnamštině. Stavba odpovídá češtině (cs.mjs, cs-eet.mjs, cs-pokladna.mjs): stejné slugy, oddíly, počet otázek, zdroje.
 // České úřední názvy (EET 2.0, DIS+, MOJE daně, zákony, úřady, tlačítka DIS+) zůstávají česky s vysvětlením.
 // Názvy tlačítek a menu SuperKasy odpovídají vietnamštině v pokladně (public/js/i18n.js).
+import { teyaBox } from "../terminal-texty.mjs";
 const ZAKON = "https://eet.gov.cz/assets/cs/cmsmedia/pro-vyvojare/Uplne_zneni_Zakon_o_EET.pdf";
 const HARMONOGRAM = "https://eet.gov.cz/cs/o-eet/jaky-je-harmonogram-eet-2-0";
 const KDO = "https://eet.gov.cz/cs/koho-se-eet-tyka/kdo-musi-evidovat-trzby";
@@ -1571,7 +1572,8 @@ export default {
 <tr><td>Nhãn giá</td><td>Luôn bằng tiếng Séc</td></tr>
 <tr><td>Tên hàng</td><td>Đúng như bạn nhập. Trong máy nên ghi tên tiếng Séc.</td></tr>
 </tbody>
-</table></div>`,
+</table></div>
+${teyaBox("vi", "teya-wide")}`,
       },
       {
         id: "nastaveni-jazyka",
