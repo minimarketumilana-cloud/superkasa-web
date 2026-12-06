@@ -141,12 +141,17 @@ export const CSP = [
 ].join("; ");
 
 const addOrigins = (csp, rule, origins) => csp.replace(new RegExp(`(${rule} [^;]+)`), "$1 " + origins);
-// Smartsupp vkládá pevný styl za běhu do rámců bubliny i konverzace.
-// Povolen je jen ověřený SHA-256 tohoto stylu, nikoli libovolné vložené CSS.
+// Smartsupp skládá CSS z odlišných pravidel Chrome a mobilního WebKitu.
+// Povolené jsou jen přesné otisky z ověřených rámců a mobilního obalu.
+export const CHAT_STYLE_HASHES = [
+  "Iuh2e54XFT46wYhCBusztRWeEelfdgS8615HxMHA1mk=",
+  "uOJb4c/0lZEFVmigTYzNuZgYdnJcdV5CEUQ9ge94A/0=",
+  "5zOdPe5IzXr0ZTrC54ZQ0qNdEiRvRUKz65yjgCzp0bw=",
+].map(hash => "'sha256-" + hash + "'");
 export const CHAT_CSP = addOrigins(addOrigins(addOrigins(addOrigins(CSP,
   "script-src", "https://www.smartsuppchat.com https://widget-v3.smartsuppcdn.com https://*.smartsuppchat.com https://*.smartsuppcdn.com"),
   "connect-src", "https://*.smartsuppchat.com https://*.smartsuppcdn.com https://*.smartsupp.com wss://*.smartsupp.com wss://*.smartsuppchat.com"),
-  "style-src", "https://*.smartsuppcdn.com 'sha256-Iuh2e54XFT46wYhCBusztRWeEelfdgS8615HxMHA1mk='"),
+  "style-src", "https://*.smartsuppcdn.com " + CHAT_STYLE_HASHES.join(" ")),
   "img-src", "https://*.smartsuppcdn.com https://*.smartsuppchat.com") +
   "; frame-src https://*.smartsuppchat.com https://*.smartsuppcdn.com https://*.smartsupp.com; font-src 'self' https://*.smartsuppcdn.com; media-src 'self' https://*.smartsuppcdn.com";
 

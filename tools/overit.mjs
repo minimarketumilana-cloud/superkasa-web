@@ -1,3 +1,4 @@
+import { CHAT_STYLE_HASHES } from "./stranky/parts.mjs";
 // Offline kontrola skutečně vygenerovaného webu, bez závislostí a bez přihlášení zákazníků.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -147,7 +148,7 @@ for (const [file, html] of pages) {
   check(!rules.some(rule => rule.includes("unsafe-inline")), `${file}: CSP nesmí povolit libovolný inline obsah`);
   const chat = html.includes('js/smartsupp-superkasa.js?');
   const styleRule = rules.find(rule => rule.startsWith("style-src "));
-  check(Boolean(styleRule?.includes("'sha256-Iuh2e54XFT46wYhCBusztRWeEelfdgS8615HxMHA1mk='")) === chat,
+  check(CHAT_STYLE_HASHES.every(hash => Boolean(styleRule?.includes(hash)) === chat),
     `${file}: otisk CSS musí být pouze na stránkách s chatem`);
 }
 // CSS: přebytečná nebo chybějící složená závorka potichu zahodí pravidlo za ní (6. 11. 2026 tak zmizely mezery oddílů).
