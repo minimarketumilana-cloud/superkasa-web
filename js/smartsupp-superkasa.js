@@ -6,10 +6,38 @@
   const lang = /^\/(en|vi)\//.exec(location.pathname)?.[1] || "cs";
   const home = lang === "cs" ? "/" : "/" + lang + "/";
   const contact = home + "kontakt.html";
-  let failed = false;
+  let failed = false, opened = false, observer, timeout;
+  const loading = {cs: "Otevírám chat…", en: "Opening chat…", vi: "Đang mở chat…"}[lang];
+  const fallback = {cs: "Chat se nepřipojil · Kontakt", en: "Chat unavailable · Contact", vi: "Không mở được chat · Liên hệ"}[lang];
+  const update = () => {
+    const launcher = document.querySelector("[data-sk-chat-launch]");
+    const visible = id => {
+      const frame = document.getElementById(id);
+      const box = frame?.getBoundingClientRect();
+      return box && box.width > 0 && box.height > 0 && getComputedStyle(frame).visibility !== "hidden";
+    };
+    if (["widgetMessengerFrame", "messenger-application-iframe"].some(visible)) {
+      opened = true;
+      clearTimeout(timeout);
+    }
+    if (!launcher) return;
+    if (failed && !opened) {
+      if (launcher.textContent !== fallback) launcher.textContent = fallback;
+      launcher.dataset.skChatFallback = "1";
+      launcher.removeAttribute("aria-busy");
+    } else if (opened) {
+      const hide = ["widgetMessengerFrame", "messenger-application-iframe", "widgetButtonFrame", "button-application-iframe"].some(visible);
+      if (launcher.hidden !== hide) launcher.hidden = hide;
+      if (!hide && launcher.dataset.skChatLabel && launcher.textContent !== launcher.dataset.skChatLabel) launcher.textContent = launcher.dataset.skChatLabel;
+      launcher.removeAttribute("aria-busy");
+    } else if (window.smartsupp) {
+      if (launcher.textContent !== loading) launcher.textContent = loading;
+      launcher.setAttribute("aria-busy", "true");
+    }
+  };
   window.skOpenChat = () => {
-    if (failed) { location.assign(contact); return; }
-    if (window.smartsupp) { window.smartsupp("chat:open"); return; }
+    if (failed && !opened) { location.assign(contact); return; }
+    if (window.smartsupp) { if (opened) window.smartsupp("chat:open"); return; }
     const queue = function () { queue._.push(arguments); };
     queue._ = [];
     window._smartsupp = { key: "4080a04cbc6942a425522120153d56673462c62e" };
@@ -19,23 +47,17 @@
     queue("marketingConsent", false);
     queue("chat:open");
 
-    const update = () => {
-      const launcher = document.querySelector("[data-sk-chat-launch]");
-      const active = ["widgetButtonFrame","widgetMessengerFrame","button-application-iframe","messenger-application-iframe"].some(id => {
-        const frame = document.getElementById(id);
-        const box = frame?.getBoundingClientRect();
-        return box && box.width > 0 && box.height > 0 && getComputedStyle(frame).visibility !== "hidden";
-      });
-      if (launcher) launcher.hidden = active;
-      return active;
-    };
-    new MutationObserver(update).observe(document.body, {
+    update();
+    observer = new MutationObserver(update);
+    observer.observe(document.body, {
       childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"]
     });
     const handleError = () => {
-      if (update() || failed) return;
+      update();
+      if (opened || failed) return;
       failed = true;
-      location.assign(contact);
+      observer.disconnect();
+      update();
     };
     const script = document.createElement("script");
     script.async = true;
@@ -43,7 +65,7 @@
     script.src = "https://www.smartsuppchat.com/loader.js";
     script.addEventListener("error", handleError);
     document.head.append(script);
-    setTimeout(handleError, 10000);
+    timeout = setTimeout(handleError, 10000);
   };
   // Only an explicit click on another public page can request this one-time open.
   try {

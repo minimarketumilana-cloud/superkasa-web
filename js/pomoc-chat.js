@@ -4,7 +4,7 @@
   if (location.origin !== "https://superkasa.cz" || window.top !== window.self ||
       document.getElementById("login-form") || document.querySelector("[data-sk-chat-launch]")) return;
   const lang = /^\/(en|vi)\//.exec(location.pathname)?.[1] || "cs";
-  const label = {cs: "Napsat nám", en: "Chat with us", vi: "Nhắn cho chúng tôi"}[lang];
+  const label = {cs: "Otevřít chat", en: "Open chat", vi: "Mở chat"}[lang];
   const home = lang === "cs" ? "/" : "/" + lang + "/";
   const chatPages = new Set(["", "index.html", "obory.html", "cenik.html", "funkce.html", "navody.html", "jak-zacit.html"]);
   const onChatPage = chatPages.has(location.pathname.replace(/^\/(?:en\/|vi\/)?/, ""));
@@ -12,10 +12,13 @@
   launcher.dataset.skChatLaunch = "";
   launcher.className = "sk-help-launch";
   launcher.textContent = label;
+  launcher.dataset.skChatLabel = label;
+  launcher.setAttribute("aria-live", "polite");
   launcher.href = home + "kontakt.html";
   document.body.append(launcher);
   launcher.addEventListener("click", event => {
     if (!event.isTrusted || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (launcher.dataset.skChatFallback === "1") return;
     if (onChatPage && !location.search && typeof window.skOpenChat === "function") {
       event.preventDefault();
       window.skOpenChat();
