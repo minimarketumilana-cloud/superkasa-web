@@ -159,5 +159,18 @@ for (const [file, html] of pages) {
   check(depth === 0, 'css/style.css: neuzavřená {');
   check(/^\.section \{ padding: 64px 0; \}$/m.test(css), 'css/style.css: chybí základní mezery oddílů (.section)');
 }
+// Chat (chat/okno.html, js/chat-superkasa.js): jediná stránka s výjimkou – Smartsupp potřebuje vložené styly, bez nich se
+// okno na iPhonu nevykreslí. Výjimka platí jen pro styly na této izolované stránce bez dalšího obsahu; skripty bez výjimky.
+{
+  const okno = readFileSync(path.join(root, 'chat', 'okno.html'), 'utf8');
+  const csp = okno.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1] || '';
+  const rule = name => csp.split(';').map(r => r.trim()).find(r => r.startsWith(name + ' ')) || '';
+  check(/name="robots" content="noindex/.test(okno), 'chat/okno.html: musí být noindex');
+  check(!rule('script-src').includes('unsafe'), 'chat/okno.html: skripty bez unsafe-inline/eval');
+  check(!/<script>/.test(okno) && !/\son[a-z]+=/.test(okno), 'chat/okno.html: žádný vložený skript');
+  check(rule('default-src') === "default-src 'none'", "chat/okno.html: default-src 'none'");
+  for (const [file, html] of pages) check(!html.includes('smartsuppchat.com'), `${file}: skript Smartsupp patří jen do chat/okno.html`);
+}
 console.log(JSON.stringify({ pages: pages.size, indexable, graphs, localLinks: links, errors }, null, 2));
 assert.equal(errors.length, 0, 'Kontrola webu neprošla');
+

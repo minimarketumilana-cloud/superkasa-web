@@ -1,69 +1,30 @@
-/* Chat SuperKasy: vlastní bublina; chat samotný je stránka chatu Smartsupp na jejich vlastní adrese.
+/* Chat SuperKasy: vlastní bublina a okno přímo na stránce, uvnitř chat Smartsupp (stránka chat/okno.html).
  *
- * Příčina dřívějšího „bílého okna bez stylů“ na iPhonu (6. 12. 2026): skript Smartsupp vložený do našich stránek
- * kreslí okno do rámců bez vlastní adresy. Ty dědí naši Content-Security-Policy (style-src 'self'), a na WebKitu
- * (Safari i Chrome na iPhonu) se jeho proměnlivé vložené styly zablokovaly. Povolit je by znamenalo oslabit ochranu
- * celého webu. Vložit stránku chatu do rámce na našem webu také nejde: Smartsupp v ní čte adresu nadřazené stránky
- * a v cizím rámci se nevykreslí (ověřeno v Chromiu i WebKitu).
+ * Příčina dřívějšího „bílého okna bez stylů“ na iPhonu (6. 12. 2026): skript Smartsupp vložený přímo do našich stránek
+ * kreslí okno do vnořených rámců, které přebírají Content-Security-Policy stránky (style-src 'self'); na WebKitu
+ * (Safari i Chrome na iPhonu) se jeho proměnlivé vložené styly zablokovaly. Samostatnou stránku chatu Smartsupp do
+ * rámce vložit nejde (čte adresu nadřazené stránky a v cizím rámci se nevykreslí).
  *
- * Proto: bublina otevře stránku chatu https://widget-page.smartsupp.com/widget/<klíč> jako samostatné okno – na
- * počítači malé okno vpravo dole, na mobilu přes celou obrazovku (nová karta). Běží pod adresou Smartsupp a jejich
- * pravidly: hlavička, zavření, pole pro zprávu, zvuk upozornění i Inbox fungují; v náš web se žádný cizí skript ani
- * styl nedostane a CSP zůstává beze změny.
- * - Nic se nenačítá, dokud návštěvník neklepne (žádné cookies ani sledování; na měření nezávisí).
- * - Vietnamská verze: Smartsupp vietnamštinu nemá, proto nejdřív krátké vietnamské okno s uvítáním a vysvětlením.
- * - Když okno nejde otevřít (blokované okno, offline), ukáže se náhradní okno s odkazem na chat a Kontakt.
+ * Řešení: Smartsupp běží v samostatné stránce chat/okno.html na stejné adrese, vložené do okna na stránce. Volnější
+ * pravidla (Smartsupp a jeho vložené styly) má jen tato jedna stránka bez dalšího obsahu; všechny ostatní stránky webu
+ * zůstávají s přísnou CSP beze změny (rámec ze stejné adresy povoluje už default-src 'self').
+ * - Web zůstává vidět v pozadí (na počítači okno vpravo dole), šipka „minimalizovat“ ve Smartsuppu okno schová.
+ * - Nic se nenačítá, dokud zákazník neklepne (bez cookies a sledování; na měření nezávisí).
+ * - Nová zpráva při schovaném okně = tečka na bublině; zvuk přehraje Smartsupp.
+ * - Když se chat nenačte (výpadek, blokování, offline), okno nabídne Kontakt; web zůstává použitelný.
  */
 (() => {
   "use strict";
   if (window.top !== window.self || document.getElementById("login-form")) return;
-  const KEY = "3f9af5514dbbc4a5fbe932bd4b997c218fcabc9b";
   const lang = /^\/(en|vi)\//.exec(location.pathname)?.[1] || "cs";
-  // Jazyk okna podle verze webu (stránka chatu ho bere z ?language=). Vietnamštinu Smartsupp nemá: okno pak anglicky,
-  // vietnamské uvítání a vysvětlení ukáže naše okno předem.
-  const CHAT = "https://widget-page.smartsupp.com/widget/" + KEY + "?language=" + (lang === "cs" ? "cs" : "en");
   const home = lang === "cs" ? "/" : "/" + lang + "/";
   const T = {
-    cs: {
-      open: "Napište nám do chatu",
-      title: "Chat se SuperKasou",
-      who: "Odpovídají lidé z týmu SuperKasa, ne umělá inteligence.",
-      helloTag: "Předem napsané uvítání",
-      hello: "Dobrý den! Napište, s čím poradit – pokladna, EET 2.0, terminál nebo ceník.",
-      note: "",
-      start: "Otevřít chat",
-      blocked: "Okno chatu se neotevřelo. Klepněte na tlačítko níže, nebo nám zavolejte či napište.",
-      offline: "Jste offline. Chat půjde otevřít po připojení k internetu.",
-      close: "Zavřít",
-      contact: "Kontakt – telefon a e-mail",
-    },
-    vi: {
-      open: "Nhắn tin cho chúng tôi",
-      title: "Chat với SuperKasa",
-      who: "Người của đội SuperKasa trả lời, không phải trí tuệ nhân tạo.",
-      helloTag: "Lời chào soạn sẵn",
-      hello: "Xin chào! Bạn cần hỗ trợ gì – máy bán hàng, EET 2.0, máy POS hay bảng giá? Bạn cứ viết bằng tiếng Việt.",
-      note: "Cửa sổ chat mở ra chưa có giao diện tiếng Việt, nhưng chúng tôi đọc và trả lời bằng tiếng Việt.",
-      start: "Mở chat",
-      blocked: "Không mở được cửa sổ chat. Hãy bấm nút bên dưới, hoặc gọi điện hay viết cho chúng tôi.",
-      offline: "Bạn đang offline. Chat sẽ mở được khi có kết nối internet.",
-      close: "Đóng",
-      contact: "Liên hệ – điện thoại và e-mail",
-    },
-    en: {
-      open: "Chat with us",
-      title: "Chat with SuperKasa",
-      who: "Real people from the SuperKasa team reply, not AI.",
-      helloTag: "Pre-written greeting",
-      hello: "Hello! How can we help – the till, EET 2.0, card terminal or pricing?",
-      note: "",
-      start: "Open chat",
-      blocked: "The chat window did not open. Tap the button below, or call or e-mail us.",
-      offline: "You are offline. The chat can be opened once you are back online.",
-      close: "Close",
-      contact: "Contact – phone and e-mail",
-    },
+    cs: { open: "Napište nám do chatu", close: "Zavřít chat", loading: "Načítám chat…", failed: "Chat se teď nepodařilo načíst.", contact: "Kontakt – telefon a e-mail", frame: "Chat se SuperKasou", note: "", unread: "Nová zpráva v chatu" },
+    vi: { open: "Nhắn tin cho chúng tôi", close: "Đóng chat", loading: "Đang mở chat…", failed: "Hiện không mở được chat.", contact: "Liên hệ – điện thoại và e-mail", frame: "Chat với SuperKasa", note: "Bạn cứ viết bằng tiếng Việt – chúng tôi trả lời bằng tiếng Việt.", unread: "Tin nhắn mới trong chat" },
+    en: { open: "Chat with us", close: "Close chat", loading: "Opening chat…", failed: "The chat could not be loaded right now.", contact: "Contact – phone and e-mail", frame: "Chat with SuperKasa", note: "", unread: "New chat message" },
   }[lang];
+  // Smartsupp vietnamštinu nemá: vietnamská verze dostane okno anglicky a vietnamský proužek nahoře.
+  const SRC = "/chat/okno.html?lang=" + (lang === "cs" ? "cs" : "en");
 
   const el = (tag, props = {}, ...kids) => {
     const n = document.createElement(tag);
@@ -77,94 +38,80 @@
   };
   const ICON =
     '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>';
-  const X =
-    '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
-  const bubble = el("button", { type: "button", class: "skc-bubble", "aria-label": T.open, title: T.open, "aria-haspopup": "dialog" });
+  const bubble = el("button", { type: "button", class: "skc-bubble", "aria-label": T.open, title: T.open, "aria-expanded": "false", "aria-controls": "skc-panel" });
   bubble.innerHTML = ICON;
-  const closeBtn = el("button", { type: "button", class: "skc-close", "aria-label": T.close, title: T.close });
-  closeBtn.innerHTML = X;
-  const msg = el("p", { class: "skc-msg", role: "status", hidden: true });
-  // Skutečný odkaz (ne jen skript): funguje i tam, kde prohlížeč okno otevřené skriptem zablokuje.
-  const startLink = el("a", { class: "btn skc-start", href: CHAT, target: "skc-chat", rel: "noopener" }, T.start);
+  const status = el("p", { class: "skc-status", role: "status" }, el("span", { class: "skc-spin", "aria-hidden": "true" }), T.loading);
+  const closeFail = el("button", { type: "button", class: "skc-x" }, T.close);
+  const fallback = el("div", { class: "skc-fallback", hidden: true }, el("p", {}, T.failed), el("a", { class: "skc-btn", href: home + "kontakt.html" }, T.contact), closeFail);
   const panel = el(
     "section",
-    { id: "skc-panel", class: "skc-panel", role: "dialog", "aria-labelledby": "skc-title", hidden: true },
-    el("header", { class: "skc-head" }, el("div", { class: "skc-head-text" }, el("h2", { id: "skc-title" }, T.title), el("p", {}, T.who)), closeBtn),
-    el(
-      "div",
-      { class: "skc-hello" },
-      el("span", { class: "skc-tag" }, T.helloTag),
-      el("p", {}, T.hello),
-      T.note ? el("p", { class: "skc-note" }, T.note) : null,
-    ),
-    el("div", { class: "skc-actions" }, msg, startLink, el("a", { class: "skc-contact", href: home + "kontakt.html" }, T.contact)),
+    { id: "skc-panel", class: "skc-panel", role: "dialog", "aria-label": T.frame, hidden: true },
+    T.note ? el("p", { class: "skc-note" }, T.note) : null,
+    el("div", { class: "skc-body" }, status, fallback),
   );
 
-  const mobile = () => matchMedia("(max-width: 767px)").matches;
-  let win = null;
-  // Otevře stránku chatu: na počítači malé okno vpravo dole, na mobilu nová karta. Vrací, zda se okno otevřelo.
-  const openChat = () => {
-    if (navigator.onLine === false) return false;
-    if (win && !win.closed) {
-      win.focus();
-      return true;
-    }
-    let features = "";
-    if (!mobile()) {
-      const w = 400, h = Math.min(660, screen.availHeight - 80);
-      const left = (screen.availLeft || 0) + screen.availWidth - w - 24;
-      const top = (screen.availTop || 0) + screen.availHeight - h - 48;
-      features = `popup,width=${w},height=${h},left=${left},top=${top}`;
-    }
-    try {
-      win = window.open(CHAT, "skc-chat", features);
-    } catch {
-      win = null;
-    }
-    // „noopener“ nejde u okna, které chceme znovu zaměřit; stránka chatu ale na náš web nesahá (jiná adresa).
-    return !!win;
+  let frame = null, timer = 0, loaded = false;
+  const fail = () => {
+    if (loaded) return;
+    status.hidden = true;
+    fallback.hidden = false;
+    panel.classList.add("skc-failed");
   };
-  const showPanel = (problem) => {
-    msg.hidden = !problem;
-    msg.textContent = problem || "";
+  const load = () => {
+    if (frame) return frame.contentWindow?.postMessage({ skChatCmd: "open" }, location.origin);
+    if (navigator.onLine === false) return fail();
+    frame = el("iframe", { class: "skc-frame", title: T.frame, src: SRC, allow: "autoplay; clipboard-write" });
+    panel.querySelector(".skc-body").append(frame);
+    timer = setTimeout(fail, 15000);
+  };
+  const mobile = () => matchMedia("(max-width: 767px)").matches;
+  const open = () => {
     panel.hidden = false;
+    bubble.setAttribute("aria-expanded", "true");
+    bubble.classList.remove("skc-unread");
+    bubble.setAttribute("aria-label", T.open);
     document.documentElement.classList.add("skc-open");
-    closeBtn.focus({ preventScroll: true });
+    if (mobile()) document.documentElement.classList.add("skc-lock");
+    load();
   };
   const close = () => {
     panel.hidden = true;
-    document.documentElement.classList.remove("skc-open");
+    bubble.setAttribute("aria-expanded", "false");
+    document.documentElement.classList.remove("skc-open", "skc-lock");
     bubble.focus({ preventScroll: true });
   };
-  const launch = () => {
-    // Vietnamsky nejdřív vlastní okno s uvítáním a vysvětlením (okno Smartsupp vietnamštinu nemá).
-    if (T.note && panel.hidden) return showPanel("");
-    if (navigator.onLine === false) return showPanel(T.offline);
-    if (!openChat()) showPanel(T.blocked);
-    else close();
-  };
-  bubble.addEventListener("click", () => (panel.hidden ? launch() : close()));
-  closeBtn.addEventListener("click", close);
-  startLink.addEventListener("click", (e) => {
-    if (navigator.onLine === false) {
-      e.preventDefault();
-      return showPanel(T.offline);
-    }
-    if (openChat()) {
-      e.preventDefault();
-      close();
-    }
-  });
+  bubble.addEventListener("click", () => (panel.hidden ? open() : close()));
+  closeFail.addEventListener("click", close);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !panel.hidden) close();
   });
-  // Odkazy na webu „otevřít chat“ (data-sk-chat-open) dělají totéž co bublina.
+  window.addEventListener("message", (e) => {
+    // Zprávy jen z vlastní adresy (rám chatu je chat/okno.html); WebKit nemusí e.source spolehlivě porovnat s contentWindow.
+    if (e.origin !== location.origin || !frame || !e.data || typeof e.data.skChat !== "string") return;
+    const t = e.data.skChat;
+    if (t === "loaded") {
+      // Smartsupp se ještě chvíli vykresluje; stav „Načítám“ zmizí, jakmile je okno připravené.
+      setTimeout(() => {
+        loaded = true;
+        clearTimeout(timer);
+        panel.classList.add("skc-ready");
+        status.hidden = true;
+      }, 600);
+    } else if (t === "error") fail();
+    else if (t === "close") close();
+    else if (t === "message" && panel.hidden) {
+      bubble.classList.add("skc-unread");
+      bubble.setAttribute("aria-label", T.unread);
+    }
+  });
+  // Odkazy na webu „otevřít chat“ (data-sk-chat-open) otevřou stejné okno.
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("[data-sk-chat-open]");
     if (!a) return;
     e.preventDefault();
-    launch();
+    open();
   });
+  window.addEventListener("offline", () => !loaded && frame && fail());
   document.body.append(panel, bubble);
 })();

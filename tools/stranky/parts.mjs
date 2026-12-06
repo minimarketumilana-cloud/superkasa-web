@@ -214,7 +214,7 @@ export const redirectPage = (c, to, title, text, desc = text) => {
 <title>${title}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
-<link rel="stylesheet" href="${c.up}css/style.css?v=20261206c">
+<link rel="stylesheet" href="${c.up}css/style.css?v=20261206d">
 </head>
 <body>
 <main id="obsah" class="section"><div class="wrap"><p>${text} <a href="${to}">${url}</a>.</p></div></main>
@@ -306,11 +306,11 @@ ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternat
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="${up}css/style.css?v=20261206c">
+<link rel="stylesheet" href="${up}css/style.css?v=20261206d">
 ${fontPreload(lang, up)}
 <script>${INLINE_JS}</script>
 <script src="${up}js/site.js${configureUmami ? "?v=6" : ""}" defer></script>
-<script src="${up}js/chat-superkasa.js?v=2" defer></script>
+<script src="${up}js/chat-superkasa.js?v=3" defer></script>
 ${configureUmami ? umamiScript(up) : ""}${ld}</head>
 <body>
 <a class="skip" href="#obsah">${L.skip}</a>
