@@ -69,8 +69,55 @@ function mock(c, o) {
 
 const checks = (arr) => `<ul class="checks">${arr.map((x) => `<li>${x}</li>`).join("")}</ul>`;
 
+// Konkrétní průchod pro prodejny potravin. Snímky jsou z existující ukázky pokladny.
+const PRODEJ_VECERKA = {
+  cs: {
+    title: "Od čárového kódu k účtence",
+    steps: ["Načtěte čárový kód nebo vyberte položku na obrazovce.", "Zkontrolujte nákup a zvolte způsob platby.", "Vytiskněte účtenku na připojené pokladní tiskárně."],
+    alt: "Prodejní obrazovka SuperKasy v češtině s rozpracovaným nákupem",
+    equipment: "Na zkoušku stačí počítač, tablet nebo telefon s prohlížečem. Čtečku a tiskárnu připojíte podle potřeby.",
+    pricing: "Ceník pokladny", hardware: "Co budete potřebovat",
+  },
+  vi: {
+    title: "Từ mã vạch đến hóa đơn",
+    steps: ["Quét mã vạch hoặc chọn mặt hàng trên màn hình.", "Kiểm tra giỏ hàng và chọn cách thanh toán.", "In hóa đơn bằng máy in hóa đơn đã kết nối."],
+    alt: "Màn hình bán hàng SuperKasa bằng tiếng Việt với giỏ hàng đang mở",
+    equipment: "Để dùng thử, bạn chỉ cần máy tính, máy tính bảng hoặc điện thoại có trình duyệt. Có thể kết nối máy quét và máy in khi cần.",
+    pricing: "Bảng giá máy tính tiền", hardware: "Thiết bị cần dùng",
+  },
+  en: {
+    title: "From barcode to receipt",
+    steps: ["Scan a barcode or select an item on screen.", "Review the basket and choose a payment method.", "Print the receipt on a connected receipt printer."],
+    alt: "SuperKasa sales screen in English with an open basket",
+    equipment: "You can try it on a computer, tablet or phone with a browser. Connect a barcode scanner and receipt printer as needed.",
+    pricing: "See POS pricing", hardware: "Check equipment requirements",
+  },
+};
+
+function prodejVecerka(c) {
+  const x = PRODEJ_VECERKA[c.lang];
+  const img = `${c.up}img/pokladna/prodej${c.lang === "cs" ? "" : `-${c.lang}`}-960.webp`;
+  return `<section class="section" id="od-kodu-k-uctence">
+    <div class="wrap">
+      <div class="section-head"><h2>${x.title}</h2></div>
+      <div class="grid grid-2">
+        <div><ol>${x.steps.map((step) => `<li>${step}</li>`).join("")}</ol>
+          <p>${x.equipment}</p>
+          <p><a href="cenik.html">${x.pricing}</a> · <a href="jak-zacit.html">${x.hardware}</a></p>
+        </div>
+        <img src="${img}" alt="${x.alt}" width="960" height="600" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>`;
+}
+
 export function oborPage(c, o, footerObory) {
+  const registerUrl = o.key === "vecerka" && c.lang !== "cs" ? `${REGISTER_URL}?lang=${c.lang}` : REGISTER_URL;
   const t = c.T.obor;
+  // Na stránce večerky odkazujeme na ceník; neopakujeme délku zkoušky v anglickém textu.
+  const enGrocery = o.key === "vecerka" && c.lang === "en";
+  const heroNote = enGrocery ? `<a href="${registerUrl}">Create your till in the browser</a>, with nothing to download or install.` : t.heroNote.replace(REGISTER_URL, registerUrl);
+  const addonsNote = enGrocery ? 'Add-ons are paid separately on top of the plan. <a href="cenik.html#doplnky">All add-ons in the price list</a>' : t.addonsNote;
   const L = c.T.common;
   const { TARIFFS, FEATURES, GROUPS, ADDONS, OBORY, SERVICE_HIGHLIGHTS, SERVICE_NOTES } = c.D;
   const tar = TARIFFS[o.tariff];
@@ -92,14 +139,14 @@ export function oborPage(c, o, footerObory) {
       <h1>${o.title}</h1>
       <p class="lead">${o.desc}</p>
       <div class="actions">
-        ${LOGIN_LIVE ? `<a class="btn btn-gold" href="${REGISTER_URL}">${L.registerBtn}</a>` : `<a class="btn btn-primary" href="tel:+420608886882">${L.callPhone}</a>`}
+        ${LOGIN_LIVE ? `<a class="btn btn-gold" href="${registerUrl}">${L.registerBtn}</a>` : `<a class="btn btn-primary" href="tel:+420608886882">${L.callPhone}</a>`}
         <a class="btn btn-ghost" href="cenik.html">${t.pricing}</a>
       </div>
-      <p class="hero-note">${t.heroNote}</p>
+      <p class="hero-note">${heroNote}</p>
     </div>
     ${mock(c, o)}
   </div>
-</section>
+</section>${o.key === "vecerka" ? "\n" + prodejVecerka(c) : ""}
 
 <section class="section">
   <div class="wrap">
@@ -146,7 +193,7 @@ export function oborPage(c, o, footerObory) {
     <div class="note mt-1">
       <p><strong>${addons.length > 1 ? t.addonsTitleMany : t.addonsTitleOne}</strong></p>
       ${checks(addons.map((a) => t.addonLine(a.name, a.priceMonth, a.text)))}
-      <p class="small">${t.addonsNote}</p>
+      <p class="small">${addonsNote}</p>
     </div>` : ""}
   </div>
 </section>
@@ -172,7 +219,7 @@ ${notes.length ? `
     <h2>${t.ctaTitle}</h2>
     <p>${t.ctaText(o.features.includes("scale"))}</p>
     <div class="actions">
-      ${LOGIN_LIVE ? `<a class="btn btn-gold" href="${REGISTER_URL}">${L.registerBtn}</a>` : ""}
+      ${LOGIN_LIVE ? `<a class="btn btn-gold" href="${registerUrl}">${L.registerBtn}</a>` : ""}
       <a class="btn ${LOGIN_LIVE ? "btn-light" : "btn-gold"}" href="tel:+420608886882">${L.callPhone}</a>
       <a class="btn btn-light" href="obory.html">${t.backToPicker}</a>
     </div>
