@@ -47,7 +47,7 @@ export default {
     callPhone: `Call&nbsp;${PHONE}`,
     showPricing: "See pricing",
     ctaTitle: "Would you like to try SuperKasa?",
-    ctaText: "The first 30 days are free, with no card and no commitment. If it is not right for you, we refund all your money within 30 days of your first payment. Create your till in the browser in a few minutes – and if you like, we'll advise on the plan and equipment by phone.",
+    ctaText: "The first 10 days are free, with no card and no commitment. If it is not right for you, we refund all your money within 30 days of your first payment. Create your till in the browser in a few minutes – and if you like, we'll advise on the plan and equipment by phone.",
     crumbsAria: "Breadcrumb",
     /** Cena v textu (částky v Kč, s DPH). */
     money: (n) => `CZK ${num(n)}`,
@@ -55,7 +55,7 @@ export default {
     /** Doplněk titulku stránky oboru (jen když se celý titulek vejde do 60 znaků). */
     oborTitleEet: " with EET 2.0",
     /** Konec popisku stránky oboru: cena a zkouška (hasEet = popisek už EET 2.0 zmiňuje). */
-    oborDescTail: (hasEet) => (hasEet ? "CZK 99 a month incl. VAT, 30 days free." : "POS with EET 2.0, CZK 99 a month incl. VAT, 30 days free."),
+    oborDescTail: (hasEet) => (hasEet ? "CZK 99 a month incl. VAT, 10 days free." : "POS with EET 2.0, CZK 99 a month incl. VAT, 10 days free."),
   },
 
   picker: {
@@ -79,7 +79,7 @@ export default {
     alwaysOn: "Sales, EET 2.0, receipts, cash and closing always work.",
     usefulTitle: "What you'll find useful",
     tariffTitle: (name) => `${name} plan`,
-    tariffLead: "CZK 99 a month or CZK 990 a year, always incl. VAT. The first 30 days are free.",
+    tariffLead: "CZK 99 a month or CZK 990 a year, always incl. VAT. The first 10 days are free.",
     onTitle: "Switched on from the start",
     moreTitle: "You can switch these on any time",
     otherTitle: "Other features",
@@ -94,7 +94,7 @@ export default {
     goodToKnow: "Good to know:",
     othersTitle: "Other business types",
     ctaTitle: "Try SuperKasa in your business",
-    ctaText: (scale) => `The first 30 days are free, with no card and no commitment. Create your till in the browser right away – and if you like, we'll advise by phone on setup and equipment: computer, printer, barcode scanner${scale ? ", scales" : ""}.`,
+    ctaText: (scale) => `The first 10 days are free, with no card and no commitment. Create your till in the browser right away – and if you like, we'll advise by phone on setup and equipment: computer, printer, barcode scanner${scale ? ", scales" : ""}.`,
     backToPicker: "Back to business types",
     // Ilustrační náhled pokladny (názvy položek zůstávají česky – v pokladně jsou česky kvůli dokladu)
     mockSearch: "Search item or scan code…",
@@ -124,14 +124,14 @@ export default {
 
   index: {
     title: "SuperKasa – POS with EET 2.0 for your type of business",
-    desc: "Touchscreen POS in the browser for shops, food service and services. EET 2.0, stock, price labels, Vietnamese for staff. CZK 99 a month incl. VAT, 30 days free",
+    desc: "Touchscreen POS in the browser for shops, food service and services. EET 2.0, stock, price labels, Vietnamese for staff. CZK 99 a month incl. VAT, 10 days free",
     ldDesc: "SuperKasa is a browser-based POS system for shops, hospitality and services. The interface is available in Czech, Vietnamese and English.",
-    ldOffer: "Per month incl. VAT, first 30 days free",
+    ldOffer: "Per month incl. VAT, first 10 days free",
     ldOfferBuy: "Licence purchase: no time limit, 2 years of updates and support",
     faq: [
       ["What is SuperKasa?", "SuperKasa is a browser-based POS system for shops, hospitality and services. It covers touchscreen selling, stock, price labels and EET 2.0 sales recording. Staff can switch it to Czech, Vietnamese or English."],
       ["Do I need to install anything?", 'No. SuperKasa runs in the browser on a computer, tablet or phone – nothing to download or install. Every paid plan includes up to 10 devices. <a href="jak-zacit.html">Get started</a>'],
-      ["How much does SuperKasa cost?", 'CZK 99 a month or CZK 990 a year including VAT, the same for any type of business. You can also buy the till for CZK 2,990 once, with 2 years of new features and support. The first 30 days are free, with no card and no commitment. We take nothing from your sales. <a href="cenik.html">Pricing</a>'],
+      ["How much does SuperKasa cost?", 'CZK 99 a month or CZK 990 a year including VAT, the same for any type of business. You can also buy the till for CZK 2,990 once, with 2 years of new features and support. The first 10 days are free, with no card and no commitment. We take nothing from your sales. <a href="cenik.html">Pricing</a>'],
       ["What if SuperKasa is not right for me?", "If SuperKasa is not right for you, we will refund all your money within 30 days of your first payment – for a month, a year or the CZK 2,990 licence, no reason needed. Just write to <a href=\"mailto:info@superkasa.cz\">info@superkasa.cz</a>. <a href=\"obchodni-podminky.html\">Guarantee terms</a>"],
       ["Is SuperKasa ready for EET 2.0?", 'Yes. EET 2.0 sales recording starts on 1 January 2027. With a POS certificate from DIS+, you switch on live sales reporting in Admin → EET 2.0. <a href="eet.html">Getting started with EET 2.0</a>'],
       ["What happens if the internet goes down?", "You keep selling for cash and card. Receipts upload by themselves once you're back online and go to EET with their original time."],
@@ -157,15 +157,15 @@ export default {
     whyTitle: "Why SuperKasa",
     whyLead: "A full POS with stock and price labels at one low price – no hidden fees and no expensive hardware.",
     whyCards: [
-      ["CZK 99 a month incl. VAT", 'The final price for any type of business, or CZK 990 a year. <strong>Unlimited items</strong> – stock, promotions and the customer display are included in every paid plan. First 30 days free. <a href="cenik.html">Pricing</a>'],
+      ["CZK 99 a month incl. VAT", 'The final price for any type of business, or CZK 990 a year. <strong>Unlimited items</strong> – stock, promotions and the customer display are included in every paid plan. First 10 days free. <a href="cenik.html">Pricing</a>'],
       ["No transaction fees", "We take nothing from your sales, and you don't need a terminal from us. Card payments go through your own card terminal from any bank; customers can also pay in cash or by QR code."],
       ["Computer, tablet and phone", "The main till on a computer with a touchscreen, more tills on tablets and phones – all in the browser. <strong>Up to 10 devices</strong> included in the plan, all selling into one shared shift. For example the till, a tablet for receiving goods and the owner's phone."],
       ["Works without internet too", "If the internet goes down, you keep selling for cash and card. Receipts upload by themselves once you're back online and go to EET with their original time. Data is backed up every day on the server and off it."],
       ["Staff can use Vietnamese", 'Czech, <span lang="vi">tiếng Việt</span> and English – each cashier has their own language and switches it with one button. The customer receipt is always in Czech.'],
       ["Stock included in the plan", 'Receiving goods by scanning, stock counts and order suggestions in every paid plan; for shops also expiry dates and price labels on the receipt printer. Add attendance, a loyalty programme or reservations only if you want them. <a href="cenik.html#doplnky">Add-ons</a>'],
     ],
-    heroCta: ["Try it free for 30 days", "Get started"],
-    heroFacts: ["Ready for EET 2.0 from 1 Jan 2027", "CZK 99 a month incl. VAT, 30 days free", "Up to 10 devices: computer, tablet, phone", "Staff UI in Czech, Vietnamese and English", "Receipts from your phone print at the main till", "Money-back guarantee within 30 days"],
+    heroCta: ["Try it free for 10 days", "Get started"],
+    heroFacts: ["Ready for EET 2.0 from 1 Jan 2027", "CZK 99 a month incl. VAT, 10 days free", "Up to 10 devices: computer, tablet, phone", "Staff UI in Czech, Vietnamese and English", "Receipts from your phone print at the main till", "Money-back guarantee within 30 days"],
     heroCtaNote: "No card, no commitment. In the browser on a computer, tablet or phone – nothing to download or install.",
     newTitle: "What's new",
     newLead: "SuperKasa improves every week. Here is the latest – included in the plan.",
@@ -190,7 +190,7 @@ export default {
     steps: [
       ["Create your till in the browser", '<a href="https://app.superkasa.cz/">Create your till in the browser</a> – on a computer, tablet or phone.'],
       ["Choose your type of business and add your cashiers", "The POS sets up groups, VAT rates, tiles and features. Or describe in your own words what you sell, and the POS will suggest groups with VAT rates, pictures and first items – free and offline, in Czech, Vietnamese or English. You'll see everything and can edit it; check the VAT rates with your accountant. Cashiers log in with their own PIN."],
-      ["Try it free for 30 days", "During the trial you sell for real with valid receipts. You can switch on live EET 2.0 during the trial and its 3-day grace period too – if you start in January 2027, you sell legally straight away without paying first. Training mode is optional, for training staff."],
+      ["Try it free for 10 days", "During the trial you sell for real with valid receipts. You can switch on live EET 2.0 during the trial and its 3-day grace period too – if you start in January 2027, you sell legally straight away without paying first. Training mode is optional, for training staff."],
       ["Switch on live EET 2.0", 'With a POS certificate from DIS+, you switch on live sales reporting in Admin → EET 2.0, from 1 January 2027 at the latest. If you do not have to record sales, choose “I do not have to record sales” there. <a href="eet.html">Getting started with EET 2.0</a>'],
     ],
   },
@@ -274,8 +274,8 @@ export default {
   },
 
   cenik: {
-    title: "SuperKasa pricing – CZK 99 a month incl. VAT, 30 days free",
-    desc: "Shop, Food service and Services plans for CZK 99 a month or CZK 990 a year incl. VAT. 30 days free, runs in the browser. Add-ons from CZK 69.",
+    title: "SuperKasa pricing – CZK 99 a month incl. VAT, 10 days free",
+    desc: "Shop, Food service and Services plans for CZK 99 a month or CZK 990 a year incl. VAT. 10 days free, runs in the browser. Add-ons from CZK 69.",
     planText: {
       obchod: "Groceries, newsagent, drugstore, clothing and every other shop – including scales and deposits.",
       gastro: "Café, bistro, stand, patisserie, pub, bar and restaurant.",
@@ -304,11 +304,11 @@ export default {
     everyTitle: "In every paid plan",
     pay: {
       title: "Choose how you want to pay",
-      lead: "All three options give you the same till with every feature for your business type – only the way you pay differs. The first 30 days are free, no card, no commitment.",
+      lead: "All three options give you the same till with every feature for your business type – only the way you pay differs. The first 10 days are free, no card, no commitment.",
       cards: [
-        { name: "Monthly rental", price: "CZK 99", per: "/ month", note: "Pay month by month. No commitment, stop any time.", cta: "Try 30 days free", items: ["All features for your business type", "New features and support all the time", "Paid add-ons when you need them", "Cloud, backups and updates included", "Up to 10 till devices"] },
-        { name: "Yearly rental", badge: "Save CZK 198 a year", price: "CZK 990", per: "/ year", note: "Works out at CZK 82.50 a month – 2 months free.", cta: "Try 30 days free", items: ["Everything in the monthly rental", "2 months free compared with monthly", "New features and support all year", "Paid add-ons for 10 months a year", "One payment for the whole year"] },
-        { name: "Buy a licence", badge: "For years to come", price: "CZK 2,990", per: "one-off", note: "The till is yours with no time limit. From year 4 it costs less than renting.", cta: "Try 30 days free", items: ["Use it with no time limit", "2 years of new features, support and warranty included", "After that, updates only if you want: CZK 490 / year", "Legal changes (EET 2.0, VAT) and security always free", "Cloud and backups included"] },
+        { name: "Monthly rental", price: "CZK 99", per: "/ month", note: "Pay month by month. No commitment, stop any time.", cta: "Try 10 days free", items: ["All features for your business type", "New features and support all the time", "Paid add-ons when you need them", "Cloud, backups and updates included", "Up to 10 till devices"] },
+        { name: "Yearly rental", badge: "Save CZK 198 a year", price: "CZK 990", per: "/ year", note: "Works out at CZK 82.50 a month – 2 months free.", cta: "Try 10 days free", items: ["Everything in the monthly rental", "2 months free compared with monthly", "New features and support all year", "Paid add-ons for 10 months a year", "One payment for the whole year"] },
+        { name: "Buy a licence", badge: "For years to come", price: "CZK 2,990", per: "one-off", note: "The till is yours with no time limit. From year 4 it costs less than renting.", cta: "Try 10 days free", items: ["Use it with no time limit", "2 years of new features, support and warranty included", "After that, updates only if you want: CZK 490 / year", "Legal changes (EET 2.0, VAT) and security always free", "Cloud and backups included"] },
       ],
       foot: "All prices include VAT. You can change how you pay any time in the till (Management → System → Licence and plan). Paid add-ons are for rentals only.",
     },
@@ -335,7 +335,7 @@ export default {
     purchase: ["Buy a licence", "CZK 2,990 once, incl. VAT. You can use the licence with no time limit. It includes <strong>2 years</strong> of new features, support and warranty. After that it keeps working without limits, just without new features and support. Legal updates (EET 2.0, VAT changes) and security fixes are always free. A bought licence is the plan without paid add-ons; add-ons can only be used with rental. Compared with yearly rental it pays off if you want the till for more than 3 years and do not need new features after two years.", 'A purchased till runs only in SuperKasa Cloud, just like a rented one; nothing is installed on your device. Operation and backups are included in the purchase price. The licence ends if SuperKasa Cloud is shut down, or if the contract is terminated for a material breach of the terms. If the service is shut down for another reason, we give at least 6 months of notice, let you export your data and refund a proportionate part of the purchase price for the time short of 5 years from payment. Details are in Article 5a of the <a href="obchodni-podminky.html">Terms and Conditions</a>; the binding version is in Czech.'],
     renew: ["Extending updates", "For a bought licence you can extend new features and support for <strong>CZK 490 a year</strong> incl. VAT, at any time, even after they end. New features unlock from the day of payment."],
     guarantee: ["Money-back guarantee", "If SuperKasa is not right for you, we will refund all your money within 30 days of your first payment – for a month, a year or the CZK 2,990 licence, no reason needed. Just write to <a href=\"mailto:info@superkasa.cz\">info@superkasa.cz</a>.", "<a href=\"obchodni-podminky.html\">Guarantee terms</a>"],
-    trial: ["30-day free trial","A new POS runs free for 30 days with all features and add-ons. You can sell, print and set up everything you need. Receipts are valid during the trial too, and you can switch on live EET 2.0 without paying. Training mode is there for training staff.","After the trial ends, the plan's features keep working for 3 more days (add-ons end with the trial); then, without payment, the POS switches to the Free plan. Your data stays in your shop's account."],
+    trial: ["30-day free trial","A new POS runs free for 10 days with all features and add-ons. You can sell, print and set up everything you need. Receipts are valid during the trial too, and you can switch on live EET 2.0 without paying. Training mode is there for training staff.","After the trial ends, the plan's features keep working for 3 more days (add-ons end with the trial); then, without payment, the POS switches to the Free plan. Your data stays in your shop's account."],
     ends: ["When payment ends – the Free plan","All features keep running for another <strong>3 days</strong> with a clear warning. Then the POS switches to the <strong>Free plan</strong>: sales, EET 2.0, receipts, closings, refunds and data export keep working with limits – 1 device, at most 300 products, no stock, expiry dates, scale and weighed barcodes, promotions, customer display, tables, tips, cash control or add-ons. Paying unlocks everything at once. Your data stays in your shop's account."],
     faqTitle: "Frequently asked questions",
     faq: [
@@ -350,7 +350,7 @@ export default {
       ["Does the rental renew automatically?", "No. The rental is valid until the paid-up date and nothing is charged automatically. You pay the next period the same way, with a QR code in the POS. If you don't pay, all features keep running for another 3 days with a warning; then the POS switches to the Free plan with limited features."],
       ["What happens if I stop paying?","The POS switches to the Free plan: you can keep selling, sending sales to EET 2.0 and printing receipts on 1 device with at most 300 products. Stock, expiry dates, the scale, promotions, customer display, tables, tips and add-ons unlock once you pay. Data and export always stay."],
     ],
-    cta: ["Try SuperKasa free for 30 days", "Create your till in the browser in a few minutes. If you like, we'll set it up with you by phone."],
+    cta: ["Try SuperKasa free for 10 days", "Create your till in the browser in a few minutes. If you like, we'll set it up with you by phone."],
   },
 
   eet: {
@@ -413,9 +413,9 @@ export default {
 
   stazeni: {
     title: "Get started – the SuperKasa POS in your browser",
-    desc: "Create your SuperKasa till in the browser on a computer, tablet or phone. Nothing to download or install, the first 30 days free. What equipment you will need.",
+    desc: "Create your SuperKasa till in the browser on a computer, tablet or phone. Nothing to download or install, the first 10 days free. What equipment you will need.",
     h1: "Get started with the POS",
-    lead: "SuperKasa runs in the browser. Nothing to download or install, the first 30 days are free, with no card and no commitment.",
+    lead: "SuperKasa runs in the browser. Nothing to download or install, the first 10 days are free, with no card and no commitment.",
     appTitle: "Till in the browser",
     appMeta: "Works in Google Chrome and Microsoft Edge on a Windows computer, a tablet or a phone. You create your shop in a few minutes and sign in with the owner's e-mail and password.",
     download: "Create your till",
@@ -458,7 +458,7 @@ export default {
     noscript: "Signing in on this page needs JavaScript. Without it, open your shop's own address (name.superkasa.cz).",
     offline: "The sign-in server isn't responding right now. Please try again in a moment, or open your shop's own address (name.superkasa.cz).",
     forgot: `Forgot your password? Open your shop's address (name.superkasa.cz) on a device that is not signed in yet and tap Forgot password. Enter the account e-mail, the owner PIN and a new password. Or call us: <a href="tel:+420608886882">${PHONE}</a>.`,
-    register: "No till yet? Create one free (30 days)",
+    register: "No till yet? Create one free (10 days)",
     google: "Sign in with Google",
     orEmail: "or with email and password",
     pcTitle: "More devices and staff",
@@ -506,7 +506,7 @@ export default {
     summaryTitle: "Main points (for guidance only, not binding)",
     opSummary: [
       "The POS is for businesses (with an IČO, company ID number). The contract starts when you complete registration at app.superkasa.cz and agree to the terms.",
-      "Trial and rental: 30 days free, then CZK 99 a month or CZK 990 a year incl. VAT. You pay in advance by bank transfer using the QR code in the POS. The rental does not renew automatically, and not paying for the next period creates no debt.",
+      "Trial and rental: 10 days free, then CZK 99 a month or CZK 990 a year incl. VAT. You pay in advance by bank transfer using the QR code in the POS. The rental does not renew automatically, and not paying for the next period creates no debt.",
       "Money-back guarantee: within 30 days of your first payment you can ask for a full refund (rental or licence) without giving a reason, by e-mail to info@superkasa.cz. We return the money within 14 days to the account it came from; the paid period or licence then ends and the POS switches to the Free plan.",
       "Free plan: without a paid plan, after 3 days of reminders the POS switches to the Free plan. Sales, receipts, EET 2.0 sales registration, closings, refunds and data export keep working, but on 1 device only, with at most 300 products, without the other plan features and without paid add-ons. Paying unlocks the features again.",
       "Buying a licence: CZK 2,990 once, incl. VAT, for use with no time limit, without paid add-ons (these come with rental only). New features, support and warranty are included for 2 years; new features and support can then be extended for CZK 490 a year incl. VAT. Changes required by law (EET 2.0, VAT) and security fixes are always free.",

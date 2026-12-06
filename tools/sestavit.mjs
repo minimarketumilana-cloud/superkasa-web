@@ -179,7 +179,7 @@ console.log(`✓ sitemap.xml (${urls.length} adres), robots.txt`);
   const list = (files) => files.map(line).filter(Boolean).join("\n");
   writeFileSync(path.join(ROOT, "llms.txt"), `# SuperKasa
 
-> ${text(llms.lead)} Cena je 99 Kč měsíčně nebo 990 Kč ročně včetně DPH (případně koupě licence za 2 990 Kč s 2 roky aktualizací), prvních 30 dní je zdarma. K placené SuperKase je e-shop E-shop super (https://eshopsuper.cz/) do 100 položek zdarma a kdo platí E-shop super, má SuperKasu zdarma. Pokladna běží v prohlížeči, nic se neinstaluje. Je připravená na evidenci tržeb EET 2.0, která začíná 1. 1. 2027.
+> ${text(llms.lead)} Cena je 99 Kč měsíčně nebo 990 Kč ročně včetně DPH (případně koupě licence za 2 990 Kč s 2 roky aktualizací), prvních 10 dní je zdarma. K placené SuperKase je e-shop E-shop super (https://eshopsuper.cz/) do 100 položek zdarma a kdo platí E-shop super, má SuperKasu zdarma. Pokladna běží v prohlížeči, nic se neinstaluje. Je připravená na evidenci tržeb EET 2.0, která začíná 1. 1. 2027.
 
 Web je česky (${SITE}/), vietnamsky (${SITE}/vi/) a anglicky (${SITE}/en/); stránky mají ve všech jazycích stejné názvy souborů. Informace o EET 2.0 nejsou právní ani daňové poradenství, závazné jsou údaje Finanční správy na https://eet.gov.cz/.
 

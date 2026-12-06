@@ -888,7 +888,7 @@ export default {
         id: "jak-zacit",
         h2: "How to start",
         html: `
-<p>SuperKasa runs in the browser on a computer, tablet or phone. Nothing to download or install. The first 30 days are free and you do not need a payment card.</p>
+<p>SuperKasa runs in the browser on a computer, tablet or phone. Nothing to download or install. The first 10 days are free and you do not need a payment card.</p>
 <ul>
 <li><strong>Data:</strong> on the SuperKasa server in the Czech Republic, backed up every day.</li>
 <li><strong>Devices:</strong> up to 10 in the plan (computer, tablet, phone), all selling into one shared shift.</li>
@@ -1040,7 +1040,7 @@ export default {
         id: "licence-jazyk",
         h2: "Licence, payment and language",
         html: `
-<p>The licence costs <strong>CZK 99 a month or CZK 990 a year, including VAT</strong>. The first 30 days are free. If you pay during the trial, you keep the remaining days and the paid period starts only after them.</p>
+<p>The licence costs <strong>CZK 99 a month or CZK 990 a year, including VAT</strong>. The first 10 days are free. If you pay during the trial, you keep the remaining days and the paid period starts only after them.</p>
 <ol class="steps">
 <li>Tap <strong>Pay</strong> in the top bar, or open <strong>Admin → System → Licence and plan</strong>.</li>
 <li>Select add-ons if you want them, and tap <strong>Create QR payment</strong>.</li>
@@ -1053,7 +1053,7 @@ export default {
       },
     ],
     faq: [
-      ["Must I pay straight after signing up?", "No. The first 30 days are free and you do not enter a card. You can also pay during the trial, and you keep the remaining days."],
+      ["Must I pay straight after signing up?", "No. The first 10 days are free and you do not enter a card. You can also pay during the trial, and you keep the remaining days."],
       ["I forgot my password. What now?", "Open your shop's address on a device that is not signed in and tap Forgot password. You enter your e-mail, the owner's PIN and a new password."],
       ["Are receipts valid during the trial period?", "Yes. During the 30-day trial you sell for real with valid receipts. For live EET 2.0 you need a certificate from DIS+, a recording unit number (číslo evidenční jednotky) and a verified connection – not a paid plan: live EET runs during the trial and its 3-day grace period too. If you do not have to register sales, choose “I do not have to record sales” in Admin → EET 2.0 and you do not need a certificate. Optional training mode (receipts are not valid in it) can be switched on only before the first live receipt."],
       ["Can a cashier refund money without a manager?", "No. A cashier must confirm a void or a refund with a manager's or owner's PIN. Managers and owners do not enter a PIN again."],
@@ -1209,7 +1209,7 @@ export default {
 <thead><tr><th>Question</th><th>Answer</th></tr></thead>
 <tbody>
 <tr><td>Price</td><td>CZK 99 a month or CZK 990 a year incl. VAT</td></tr>
-<tr><td>Trial</td><td>30 days free, no card</td></tr>
+<tr><td>Trial</td><td>10 days free, no card</td></tr>
 <tr><td>Devices included</td><td>Up to 10</td></tr>
 <tr><td>Fee on sales</td><td>None</td></tr>
 <tr><td>Card terminal</td><td>Your own. The POS is not connected to it, you enter the amount by hand.</td></tr>
@@ -1226,7 +1226,7 @@ export default {
       ["Do I need an expensive POS for a small shop?", "Not necessarily. What counts is what you do every day. But work out the price for a whole year, including extra devices and add-ons."],
       ["Is a tablet enough instead of a computer?", "It depends on your business. For a hairdresser or a stall, a tablet is often enough. In a convenience store with a barcode scanner and a cash drawer, a computer with a touchscreen monitor is more suitable."],
       ["Must I have a POS because of EET?", "Not necessarily. You can register sales from a tablet, computer or phone with suitable software, and the state app MOJE eet is meant to be enough for small businesses. To find out who registration applies to, check with Finanční správa (the Financial Administration, the Czech tax authority) or your accountant."],
-      ["Can I try a POS before paying?", "With SuperKasa, yes. The first 30 days are free and you do not enter a card. With other suppliers, ask whether the trial requires a contract."],
+      ["Can I try a POS before paying?", "With SuperKasa, yes. The first 10 days are free and you do not enter a card. With other suppliers, ask whether the trial requires a contract."],
     ],
     sources: [["Finanční správa: Who must register sales", "https://eet.gov.cz/cs/koho-se-eet-tyka/kdo-musi-evidovat-trzby"]],
     related: ["navod-superkasa", "tiskarna-ctecka-zasuvka", "eet-2-0-pruvodce"],
@@ -1775,7 +1775,7 @@ ${teyaBox("en", "teya-wide")}`,
         h2: "SuperKasa",
         html: `
 <ul>
-  <li>It costs CZK 99 a month or CZK 990 a year including VAT, the same for any type of business. The first 30 days are free.</li>
+  <li>It costs CZK 99 a month or CZK 990 a year including VAT, the same for any type of business. The first 10 days are free.</li>
   <li>Every paid plan includes stock, EET 2.0 and up to 10 devices; price labels are in the Shop plan.</li>
   <li>Without payment the POS switches to the Free plan: 1 device, no more than 300 items, no stock.</li>
   <li>It runs in the browser on your own computer, tablet or phone.</li>

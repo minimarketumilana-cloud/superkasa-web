@@ -21,7 +21,7 @@ export default [
         id: "jak-zacit",
         h2: "Jak začít",
         html: `
-<p>SuperKasa běží v prohlížeči na počítači, tabletu i mobilu. Nic se nestahuje ani neinstaluje. Prvních 30 dní je zdarma a nepotřebujete platební kartu.</p>
+<p>SuperKasa běží v prohlížeči na počítači, tabletu i mobilu. Nic se nestahuje ani neinstaluje. Prvních 10 dní je zdarma a nepotřebujete platební kartu.</p>
 <ul>
 <li><strong>Data:</strong> na serveru SuperKasa v ČR, každý den zálohovaná.</li>
 <li><strong>Zařízení:</strong> až 10 v tarifu (počítač, tablet, mobil), všechna prodávají do jedné společné směny.</li>
@@ -37,7 +37,7 @@ export default [
 <li>Napište <strong>IČO</strong>. Pokladna ho ověří v rejstříku ARES.</li>
 <li>Vyplňte <strong>E-mail</strong>. Telefon je nepovinný.</li>
 <li>Zaškrtněte souhlas s podmínkami.</li>
-<li>Klepněte na <strong>Založit pokladnu zdarma</strong>. Chcete-li platit hned, klepněte na <strong>Koupit rovnou</strong>. Po zřízení vás pokladna pošle rovnou k placení a 30 dní zdarma vám zůstane navíc.</li>
+<li>Klepněte na <strong>Založit pokladnu zdarma</strong>. Chcete-li platit hned, klepněte na <strong>Koupit rovnou</strong>. Po zřízení vás pokladna pošle rovnou k placení a 10 dní zdarma vám zůstane navíc.</li>
 <li>Pokladna se otevře hned. Na e-mail vám zároveň přijde odkaz k potvrzení adresy – potvrďte ho do 7 dní, budete přes ni obnovovat přístup a dostávat faktury. Dokud e-mail nepotvrdíte, ukazuje pokladna nahoře pruh s tlačítkem pro nový odkaz. Podívejte se i do spamu.</li>
 </ol>
 <p>Odkaz nepřišel nebo vypršel? Vyplňte registraci znovu se stejnou adresou, e-mailem a IČO a pošleme vám nový.</p>
@@ -173,7 +173,7 @@ export default [
         id: "licence-jazyk",
         h2: "Pronájem, placení a jazyk",
         html: `
-<p>Pronájem stojí <strong>99 Kč měsíčně nebo 990 Kč ročně, včetně DPH</strong>. Prvních 30 dní je zdarma. Kdo zaplatí během zkoušky, tomu zbylé dny zůstanou a placené období začne až po nich.</p>
+<p>Pronájem stojí <strong>99 Kč měsíčně nebo 990 Kč ročně, včetně DPH</strong>. Prvních 10 dní je zdarma. Kdo zaplatí během zkoušky, tomu zbylé dny zůstanou a placené období začne až po nich.</p>
 <ol class="steps">
 <li>Klepněte na <strong>Zaplatit</strong> v liště nahoře, nebo otevřete <strong>Správa → Systém → Licence a tarif</strong>.</li>
 <li>Vyberte doplňky, pokud je chcete, a klepněte na <strong>Vystavit QR platbu</strong>.</li>
@@ -187,7 +187,7 @@ export default [
       },
     ],
     faq: [
-      ["Musím hned po registraci platit?", "Ne. Prvních 30 dní je zdarma a kartu nezadáváte. Platit můžete i během zkoušky, zbylé dny vám zůstanou."],
+      ["Musím hned po registraci platit?", "Ne. Prvních 10 dní je zdarma a kartu nezadáváte. Platit můžete i během zkoušky, zbylé dny vám zůstanou."],
       ["Zapomněl jsem heslo. Co teď?", "Otevřete adresu svého obchodu na zařízení, které není přihlášené, a klepněte na Zapomenuté heslo. Zadáte e-mail, PIN majitele a nové heslo."],
       ["Jsou doklady ve zkušební době platné?", "Ano. I ve 30denní zkoušce prodáváte naostro s platnými doklady. Pro ostré EET 2.0 potřebujete certifikát z DIS+, číslo evidenční jednotky a ověřené spojení – zaplacený tarif ne: ostré EET běží i ve zkoušce a v jejích 3 dnech tolerance. Kdo evidovat nemusí, zvolí ve Správě → EET 2.0 volbu „Tržby evidovat nemusím“ a certifikát nepotřebuje. Volitelný zkušební režim pro zaškolení (doklady v něm neplatí) lze zapnout jen před prvním ostrým dokladem."],
       ["Může prodavač vrátit peníze bez vedoucího?", "Ne. Storno i vratku musí prodavač potvrdit PINem vedoucího nebo majitele. Vedoucí a majitel PIN znovu nezadávají."],
@@ -343,7 +343,7 @@ export default [
 <thead><tr><th>Otázka</th><th>Odpověď</th></tr></thead>
 <tbody>
 <tr><td>Cena</td><td>99 Kč měsíčně nebo 990 Kč ročně s DPH</td></tr>
-<tr><td>Zkouška</td><td>30 dní zdarma, bez karty</td></tr>
+<tr><td>Zkouška</td><td>10 dní zdarma, bez karty</td></tr>
 <tr><td>Zařízení v ceně</td><td>Až 10</td></tr>
 <tr><td>Poplatek z tržeb</td><td>Žádný</td></tr>
 <tr><td>Platební terminál</td><td>Váš vlastní. Pokladna s ním není propojená, částku zadáváte ručně.</td></tr>
@@ -360,7 +360,7 @@ export default [
       ["Potřebuji pro malý obchod drahou pokladnu?", "Ne nutně. Rozhoduje, co každý den děláte. Spočítejte si ale cenu za celý rok, včetně dalších zařízení a doplňků."],
       ["Stačí mi tablet místo počítače?", "Záleží na provozu. U kadeřnice nebo stánku tablet často stačí. Ve večerce se čtečkou a zásuvkou se víc hodí počítač s dotykovým monitorem."],
       ["Musím mít pokladnu kvůli EET?", "Ne nutně. Evidovat jde i z tabletu, počítače nebo mobilu s vhodným programem a malým podnikatelům má stačit státní aplikace MOJE eet. Kdo se evidence týká, ověřte u Finanční správy nebo s účetní."],
-      ["Jde pokladnu vyzkoušet před placením?", "U SuperKasy ano, prvních 30 dní je zdarma a kartu nezadáváte. U jiných dodavatelů se zeptejte, jestli zkouška nevyžaduje smlouvu."],
+      ["Jde pokladnu vyzkoušet před placením?", "U SuperKasy ano, prvních 10 dní je zdarma a kartu nezadáváte. U jiných dodavatelů se zeptejte, jestli zkouška nevyžaduje smlouvu."],
     ],
     sources: [["Finanční správa: Kdo musí evidovat tržby", "https://eet.gov.cz/cs/koho-se-eet-tyka/kdo-musi-evidovat-trzby"]],
     related: ["navod-superkasa", "tiskarna-ctecka-zasuvka", "eet-2-0-pruvodce"],
@@ -534,7 +534,7 @@ export default [
       },
     ],
     faq: [
-      ["Funguje SuperKasa s mojí tiskárnou?", "Přímý tisk potřebuje tiskárnu, která rozumí příkazům ESC/POS. Všechny typy jsme nezkoušeli, proto si to ověřte zkušebním tiskem během 30 dní zdarma. Bez pokladní tiskárny můžete tisknout oknem prohlížeče."],
+      ["Funguje SuperKasa s mojí tiskárnou?", "Přímý tisk potřebuje tiskárnu, která rozumí příkazům ESC/POS. Všechny typy jsme nezkoušeli, proto si to ověřte zkušebním tiskem během 10 dní zdarma. Bez pokladní tiskárny můžete tisknout oknem prohlížeče."],
       ["Potřebuji ke čtečce ovladač?", "Běžná USB čtečka ovladač nepotřebuje. Musí být v režimu USB klávesnice (HID). Vyzkoušíte ji v Menu → Čtečka čárových kódů."],
       ["Otevře se zásuvka i bez tiskárny?", "Ne. Zásuvka se otevírá přes pokladní tiskárnu, ke které je zapojená."],
       ["Mohu tisknout z iPhonu?", "Bluetooth tiskárnu iPhone v prohlížeči nepřipojí. Použijte tiskárnu u hlavní kasy, nebo tablet s Androidem."],
@@ -909,7 +909,7 @@ ${teyaBox("cs", "teya-wide")}`,
         h2: "SuperKasa",
         html: `
 <ul>
-  <li>Stojí 99 Kč měsíčně nebo 990 Kč ročně včetně DPH, stejně pro kterýkoli obor. Prvních 30 dní je zdarma.</li>
+  <li>Stojí 99 Kč měsíčně nebo 990 Kč ročně včetně DPH, stejně pro kterýkoli obor. Prvních 10 dní je zdarma.</li>
   <li>V každém placeném tarifu je sklad, EET 2.0 a až 10 zařízení; cenovky jsou v tarifu Obchod.</li>
   <li>Bez zaplacení pokladna přejde na tarif Zdarma: 1 zařízení, nejvýš 300 položek zboží, bez skladu.</li>
   <li>Běží v prohlížeči na vašem počítači, tabletu nebo mobilu.</li>
