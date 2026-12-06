@@ -887,7 +887,7 @@ export default {
         id: "jak-zacit",
         h2: "How to start",
         html: `
-<p>SuperKasa runs in the browser on a computer, tablet or phone. Nothing to download or install. The first 10 days are free and you do not need a payment card.</p>
+<p>SuperKasa runs in the browser on a computer, tablet or phone. Nothing to download or install. The first 30 days are free and you do not need a payment card.</p>
 <ul>
 <li><strong>Data:</strong> on the SuperKasa server in the Czech Republic, backed up every day.</li>
 <li><strong>Devices:</strong> up to 10 in the plan (computer, tablet, phone), all selling into one shared shift.</li>
@@ -903,8 +903,8 @@ export default {
 <li>Type your <strong>Company ID (IČO)</strong>. The POS checks it in the ARES register.</li>
 <li>Fill in your <strong>E-mail</strong>. A phone number is optional.</li>
 <li>Tick the box to accept the terms.</li>
-<li>Tap <strong>Create for free</strong>. If you want to pay straight away, tap <strong>Buy now</strong>. After setup the POS sends you straight to payment, and you keep the 10 free days on top.</li>
-<li>A verification link arrives by e-mail. It is valid for 30 minutes and works once. Open it and tap <strong>Verify email and continue</strong>. Check your spam folder too.</li>
+<li>Tap <strong>Create for free</strong>. If you want to pay straight away, tap <strong>Buy now</strong>. After setup the POS sends you straight to payment, and you keep the 30 free days on top.</li>
+<li>The POS opens straight away. At the same time a link to confirm your address arrives by e-mail – confirm it within 7 days; you will use the address to restore access and receive invoices. Until you confirm, the POS shows a bar at the top with a button to send a new link. Check your spam folder too.</li>
 </ol>
 <p>The link did not arrive or has expired? Fill in the sign-up again with the same address, e-mail and company ID (IČO) and we will send a new one.</p>
 <p><strong>Nothing to download:</strong> the till runs in the browser. On a Windows computer it prints to the receipt printer without a dialog (through a Chrome shortcut) or through the print window. Android phones and tablets print to a Bluetooth or USB printer, an iPhone prints on the main till's printer. See the guide <a href="tiskarna-ctecka-zasuvka.html">Receipt printer, barcode scanner and cash drawer</a>.</p>`,
@@ -1039,7 +1039,7 @@ export default {
         id: "licence-jazyk",
         h2: "Licence, payment and language",
         html: `
-<p>The licence costs <strong>CZK 99 a month or CZK 990 a year, including VAT</strong>. The first 10 days are free. If you pay during the trial, you keep the remaining days and the paid period starts only after them.</p>
+<p>The licence costs <strong>CZK 99 a month or CZK 990 a year, including VAT</strong>. The first 30 days are free. If you pay during the trial, you keep the remaining days and the paid period starts only after them.</p>
 <ol class="steps">
 <li>Tap <strong>Pay</strong> in the top bar, or open <strong>Admin → System → Licence and plan</strong>.</li>
 <li>Select add-ons if you want them, and tap <strong>Create QR payment</strong>.</li>
@@ -1052,9 +1052,9 @@ export default {
       },
     ],
     faq: [
-      ["Must I pay straight after signing up?", "No. The first 10 days are free and you do not enter a card. You can also pay during the trial, and you keep the remaining days."],
+      ["Must I pay straight after signing up?", "No. The first 30 days are free and you do not enter a card. You can also pay during the trial, and you keep the remaining days."],
       ["I forgot my password. What now?", "Open your shop's address on a device that is not signed in and tap Forgot password. You enter your e-mail, the owner's PIN and a new password."],
-      ["Are receipts valid during the trial period?", "A POS created by the end of 2026 issues valid receipts straight away. A POS created from 1 January 2027 starts in training mode, in which receipts are not valid. It goes into live mode only with a certificate from DIS+, a recording unit number (číslo evidenční jednotky), a verified connection and a paid plan (after the trial, the Free plan is enough). If you do not have to register sales, choose “I do not have to record sales” in Admin → EET 2.0 and you do not need a certificate. Training mode can be switched on only before the first live receipt."],
+      ["Are receipts valid during the trial period?", "Yes. During the 30-day trial you sell for real with valid receipts. For live EET 2.0 you need a certificate from DIS+, a recording unit number (číslo evidenční jednotky) and a verified connection – not a paid plan: live EET runs during the trial and its 3-day grace period too. If you do not have to register sales, choose “I do not have to record sales” in Admin → EET 2.0 and you do not need a certificate. Optional training mode (receipts are not valid in it) can be switched on only before the first live receipt."],
       ["Can a cashier refund money without a manager?", "No. A cashier must confirm a void or a refund with a manager's or owner's PIN. Managers and owners do not enter a PIN again."],
       ["Must I do a closing every day?", "After 20 hours the POS reminds you, and at 23:59 it closes by itself, so sales from several days do not run together. Only you can count the cash in the drawer, though, so it is better to close by hand at the end of the day."],
     ],
@@ -1208,7 +1208,7 @@ export default {
 <thead><tr><th>Question</th><th>Answer</th></tr></thead>
 <tbody>
 <tr><td>Price</td><td>CZK 99 a month or CZK 990 a year incl. VAT</td></tr>
-<tr><td>Trial</td><td>10 days free, no card</td></tr>
+<tr><td>Trial</td><td>30 days free, no card</td></tr>
 <tr><td>Devices included</td><td>Up to 10</td></tr>
 <tr><td>Fee on sales</td><td>None</td></tr>
 <tr><td>Card terminal</td><td>Your own. The POS is not connected to it, you enter the amount by hand.</td></tr>
@@ -1225,7 +1225,7 @@ export default {
       ["Do I need an expensive POS for a small shop?", "Not necessarily. What counts is what you do every day. But work out the price for a whole year, including extra devices and add-ons."],
       ["Is a tablet enough instead of a computer?", "It depends on your business. For a hairdresser or a stall, a tablet is often enough. In a convenience store with a barcode scanner and a cash drawer, a computer with a touchscreen monitor is more suitable."],
       ["Must I have a POS because of EET?", "Not necessarily. You can register sales from a tablet, computer or phone with suitable software, and the state app MOJE eet is meant to be enough for small businesses. To find out who registration applies to, check with Finanční správa (the Financial Administration, the Czech tax authority) or your accountant."],
-      ["Can I try a POS before paying?", "With SuperKasa, yes. The first 10 days are free and you do not enter a card. With other suppliers, ask whether the trial requires a contract."],
+      ["Can I try a POS before paying?", "With SuperKasa, yes. The first 30 days are free and you do not enter a card. With other suppliers, ask whether the trial requires a contract."],
     ],
     sources: [["Finanční správa: Who must register sales", "https://eet.gov.cz/cs/koho-se-eet-tyka/kdo-musi-evidovat-trzby"]],
     related: ["navod-superkasa", "tiskarna-ctecka-zasuvka", "eet-2-0-pruvodce"],
@@ -1399,7 +1399,7 @@ export default {
       },
     ],
     faq: [
-      ["Does SuperKasa work with my printer?", "Direct printing needs a printer that understands ESC/POS commands. We have not tested all types, so check with a test print during the 10 free days. Without a receipt printer you can print through the browser window."],
+      ["Does SuperKasa work with my printer?", "Direct printing needs a printer that understands ESC/POS commands. We have not tested all types, so check with a test print during the 30 free days. Without a receipt printer you can print through the browser window."],
       ["Do I need a driver for the scanner?", "An ordinary USB scanner does not need a driver. It must be in USB keyboard (HID) mode. You can try it in Menu → Barcode scanner."],
       ["Can the drawer open without a printer?", "No. The drawer opens through the receipt printer it is connected to."],
       ["Can I print from an iPhone?", "An iPhone does not connect a Bluetooth printer in the browser. Use the printer at the main till, or an Android tablet."],
@@ -1674,7 +1674,7 @@ export default {
 <li>In <strong>Admin → EET 2.0</strong>, upload the file and password and tap <strong>Verify connection</strong>.</li>
 <li>In 2026 you can choose <strong>Dry run</strong> mode. Switch on live EET on 1 January 2027, at the latest for the first sale in 2027.</li>
 </ol>
-<p>Live EET runs once you pay for a plan, or on the Free plan after the trial. The detailed procedure is in the guide <a href="eet-2-0-krok-za-krokem.html">EET 2.0 step by step</a>. The SuperKasa website is also available <a href="../vi/index.html">in Vietnamese</a>.</p>
+<p>Live EET runs during the 30-day trial, on a paid plan and on the Free plan. The detailed procedure is in the guide <a href="eet-2-0-krok-za-krokem.html">EET 2.0 step by step</a>. The SuperKasa website is also available <a href="../vi/index.html">in Vietnamese</a>.</p>
 <p>We can help you by phone, in Vietnamese too: <a href="tel:+420608886882">+420&nbsp;608&nbsp;886&nbsp;882</a>. We will go through the setup with you.</p>`,
       },
     ],
@@ -1773,7 +1773,7 @@ export default {
         h2: "SuperKasa",
         html: `
 <ul>
-  <li>It costs CZK 99 a month or CZK 990 a year including VAT, the same for any type of business. The first 10 days are free.</li>
+  <li>It costs CZK 99 a month or CZK 990 a year including VAT, the same for any type of business. The first 30 days are free.</li>
   <li>Every paid plan includes stock, EET 2.0 and up to 10 devices; price labels are in the Shop plan.</li>
   <li>Without payment the POS switches to the Free plan: 1 device, no more than 300 items, no stock.</li>
   <li>It runs in the browser on your own computer, tablet or phone.</li>

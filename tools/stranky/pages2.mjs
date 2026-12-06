@@ -188,13 +188,19 @@ export const cenik = (c) => {
 
 <section class="section">
   <div class="wrap">
-    <div class="grid grid-2">
+    <div class="grid grid-3">
       <article class="card">
         ${icon("clock")}
         <h3>${t.trial[0]}</h3>
         <p>${t.trial[1]}</p>
         <p>${t.trial[2]}</p>
         <div class="actions u-mt-8">${LOGIN_LIVE ? `<a class="btn btn-gold" href="${REGISTER_URL}">${c.T.common.registerBtn}</a>` : ""}<a class="btn btn-ghost" href="jak-zacit.html">${c.T.login.pcBtn}</a></div>
+      </article>
+      <article class="card" id="zaruka">
+        ${icon("undo")}
+        <h3>${t.guarantee[0]}</h3>
+        <p>${t.guarantee[1]}</p>
+        <p class="small">${t.guarantee[2]}</p>
       </article>
       <article class="card">
         ${icon("shield")}
