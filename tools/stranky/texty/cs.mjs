@@ -49,7 +49,7 @@ export default {
     callPhone: `Zavolat&nbsp;${PHONE}`,
     showPricing: "Zobrazit ceník",
     ctaTitle: "Chcete SuperKasu vyzkoušet?",
-    ctaText: "Prvních 30 dní je zdarma, bez karty a bez závazku. Když vám nesedne, do 30 dnů od první platby vrátíme všechny peníze. Pokladnu založíte v prohlížeči za pár minut – a když budete chtít, poradíme s tarifem i vybavením po telefonu.",
+    ctaText: "Prvních 10 dní je zdarma, bez karty a bez závazku. Když vám nesedne, do 30 dnů od první platby vrátíme všechny peníze. Pokladnu založíte v prohlížeči za pár minut – a když budete chtít, poradíme s tarifem i vybavením po telefonu.",
     crumbsAria: "Drobečková navigace",
     /** Cena v textu (částky v Kč, s DPH). */
     money: (n) => `${kc(n)} Kč`,
@@ -57,7 +57,7 @@ export default {
     /** Doplněk titulku stránky oboru (jen když se celý titulek vejde do 60 znaků). */
     oborTitleEet: " s EET 2.0",
     /** Konec popisku stránky oboru: cena a zkouška (hasEet = popisek už EET 2.0 zmiňuje). */
-    oborDescTail: (hasEet) => (hasEet ? "99 Kč měsíčně s DPH, 30 dní zdarma." : "Pokladna s EET 2.0 za 99 Kč měsíčně s DPH, 30 dní zdarma."),
+    oborDescTail: (hasEet) => (hasEet ? "99 Kč měsíčně s DPH, 10 dní zdarma." : "Pokladna s EET 2.0 za 99 Kč měsíčně s DPH, 10 dní zdarma."),
   },
 
   picker: {
@@ -68,7 +68,7 @@ export default {
   obor: {
     tariffBadge: (name) => `Tarif <strong>${name}</strong> · 99 Kč měsíčně s DPH`,
     pricing: "Ceník",
-    heroNote: '30 dní zkouška zdarma. Pokladnu <a href="https://app.superkasa.cz/">založíte v prohlížeči</a>, nic se nestahuje ani neinstaluje.',
+    heroNote: '10 dní zkouška zdarma. Pokladnu <a href="https://app.superkasa.cz/">založíte v prohlížeči</a>, nic se nestahuje ani neinstaluje.',
     readyTitle: "Co bude připravené hned po spuštění",
     readyLead: (preset) => `Při prvním spuštění vyberete typ provozu „${preset}“ a pokladna si sama připraví tohle. Všechno můžete později změnit ve Správě.`,
     groupsTitle: "Skupiny zboží",
@@ -81,7 +81,7 @@ export default {
     alwaysOn: "Prodej, EET 2.0, účtenky, hotovost a uzávěrka fungují vždy.",
     usefulTitle: "Co se vám bude hodit",
     tariffTitle: (name) => `Tarif ${name}`,
-    tariffLead: "99 Kč měsíčně nebo 990 Kč ročně, vždy včetně DPH. Prvních 30 dní zdarma.",
+    tariffLead: "99 Kč měsíčně nebo 990 Kč ročně, vždy včetně DPH. Prvních 10 dní zdarma.",
     onTitle: "Zapnuto hned po spuštění",
     moreTitle: "Můžete kdykoli zapnout",
     otherTitle: "Další funkce",
@@ -96,7 +96,7 @@ export default {
     goodToKnow: "Dobré vědět:",
     othersTitle: "Další obory",
     ctaTitle: "Vyzkoušejte SuperKasu ve svém provozu",
-    ctaText: (scale) => `Prvních 30 dní zdarma, bez karty a bez závazku. Pokladnu založíte v prohlížeči hned – a když chcete, poradíme po telefonu s nastavením i vybavením: počítač, tiskárna, čtečka${scale ? ", váha" : ""}.`,
+    ctaText: (scale) => `Prvních 10 dní zdarma, bez karty a bez závazku. Pokladnu založíte v prohlížeči hned – a když chcete, poradíme po telefonu s nastavením i vybavením: počítač, tiskárna, čtečka${scale ? ", váha" : ""}.`,
     backToPicker: "Zpět na výběr oboru",
     // Ilustrační náhled pokladny (názvy položek zůstávají česky – v pokladně jsou česky kvůli dokladu)
     mockSearch: "Hledat nebo naskenovat…",
@@ -127,15 +127,15 @@ export default {
 
   index: {
     title: "SuperKasa – pokladna s EET 2.0 nastavená pro váš obor",
-    desc: "Dotyková pokladna v prohlížeči pro obchody, gastro a služby. EET 2.0, sklad, cenovky, obsluha vietnamsky. 99 Kč měsíčně s DPH, 30 dní zdarma.",
+    desc: "Dotyková pokladna v prohlížeči pro obchody, gastro a služby. EET 2.0, sklad, cenovky, obsluha vietnamsky. 99 Kč měsíčně s DPH, 10 dní zdarma.",
     ldDesc: "SuperKasa je pokladní systém v prohlížeči pro obchody, gastro a služby. Obsluha je dostupná česky, vietnamsky a anglicky.",
-    ldOffer: "Měsíčně včetně DPH, prvních 30 dní zdarma",
+    ldOffer: "Měsíčně včetně DPH, prvních 10 dní zdarma",
     ldOfferBuy: "Koupě licence: bez časového omezení, 2 roky aktualizací a podpory",
     // Časté otázky na úvodu (vidět na stránce i ve strukturovaných datech FAQPage). Odpovědi jen z toho, co web tvrdí jinde.
     faq: [
       ["Co je SuperKasa?", "SuperKasa je pokladní systém v prohlížeči pro obchody, gastro a služby. Umí prodej na dotyk, sklad, cenovky a evidenci tržeb EET 2.0. Obsluha si ji přepne do češtiny, vietnamštiny nebo angličtiny."],
       ["Musím něco instalovat?", 'Ne. SuperKasa běží v prohlížeči na počítači, tabletu i mobilu – nic se nestahuje ani neinstaluje. V každém placeném tarifu je až 10 zařízení. <a href="jak-zacit.html">Jak začít</a>'],
-      ["Kolik SuperKasa stojí?", '99 Kč měsíčně nebo 990 Kč ročně včetně DPH, stejně pro kterýkoli obor. Kasu můžete také koupit za 2 990 Kč jednorázově, se 2 roky nových funkcí a podpory. Prvních 30 dní je zdarma, bez karty a bez závazku. Z vašich tržeb si nic nebereme. <a href="cenik.html">Ceník</a>'],
+      ["Kolik SuperKasa stojí?", '99 Kč měsíčně nebo 990 Kč ročně včetně DPH, stejně pro kterýkoli obor. Kasu můžete také koupit za 2 990 Kč jednorázově, se 2 roky nových funkcí a podpory. Prvních 10 dní je zdarma, bez karty a bez závazku. Z vašich tržeb si nic nebereme. <a href="cenik.html">Ceník</a>'],
       ["Co když mi SuperKasa nebude vyhovovat?", "Když vám SuperKasa nesedne, do 30 dnů od první platby vám vrátíme všechny peníze – za měsíc, za rok i za licenci 2 990 Kč, bez udání důvodu. Stačí napsat na <a href=\"mailto:info@superkasa.cz\">info@superkasa.cz</a>. <a href=\"obchodni-podminky.html#zaruka\">Podmínky záruky</a>"],
       ["Je SuperKasa připravená na EET 2.0?", 'Ano. Evidence tržeb EET 2.0 začíná 1. 1. 2027. S pokladním certifikátem z DIS+ zapnete ostré odesílání tržeb ve Správě → EET 2.0. <a href="eet.html">Jak na EET 2.0</a>'],
       ["Co když vypadne internet?", "Prodáváte dál hotově i kartou. Účtenky se po připojení nahrají samy a do EET jdou s původním časem."],
@@ -161,15 +161,15 @@ export default {
     whyTitle: "Proč SuperKasa",
     whyLead: "Plná pokladna se skladem a cenovkami za jednu nízkou cenu – bez skrytých poplatků a bez drahého hardwaru.",
     whyCards: [
-      ["99 Kč měsíčně včetně DPH", 'Konečná cena pro kterýkoli obor, ročně 990 Kč. <strong>Neomezeně položek</strong> – sklad, akce i zákaznický displej jsou v ceně každého placeného tarifu. Prvních 30 dní zdarma. <a href="cenik.html">Ceník</a>'],
+      ["99 Kč měsíčně včetně DPH", 'Konečná cena pro kterýkoli obor, ročně 990 Kč. <strong>Neomezeně položek</strong> – sklad, akce i zákaznický displej jsou v ceně každého placeného tarifu. Prvních 10 dní zdarma. <a href="cenik.html">Ceník</a>'],
       ["Bez transakčních poplatků", "Z vašich tržeb si nic nebereme a terminál od nás mít nemusíte. Kartou se platí přes váš vlastní platební terminál od kterékoli banky. Zákazník může zaplatit i hotově nebo QR kódem."],
       ["Počítač, tablet i mobil", "Hlavní pokladna na počítači s dotykovým monitorem, další na tabletu a mobilu – všechno v prohlížeči. <strong>Až 10 zařízení</strong> v ceně tarifu a všechna prodávají do jedné společné směny. Třeba pokladna, tablet na příjem zboží a mobil majitele."],
       ["Funguje i bez internetu", "Při výpadku internetu prodáváte dál hotově i kartou. Účtenky se po připojení nahrají samy a do EET jdou s původním časem. Data se každý den zálohují na serveru i mimo něj."],
       ["Obsluha i ve vietnamštině", 'Čeština, <span lang="vi">tiếng Việt</span> i angličtina – každý prodavač má svůj jazyk a přepne ho jedním tlačítkem. Doklad pro zákazníka je vždy česky.'],
       ["Sklad v ceně tarifu", 'Příjem zboží skenováním, inventura a návrh objednávky v každém placeném tarifu, pro obchody i expirace a cenovky na pokladní tiskárně. Docházku, věrnostní program nebo rezervace si přidáte, jen když je chcete. <a href="cenik.html#doplnky">Doplňky</a>'],
     ],
-    heroCta: ["Vyzkoušet 30 dní zdarma", "Jak začít"],
-    heroFacts: ["Připraveno na EET 2.0 od 1. 1. 2027", "99 Kč měsíčně s DPH, 30 dní zdarma", "Až 10 zařízení: počítač, tablet, mobil", "Obsluha česky, vietnamsky i anglicky", "Účtenka z mobilu vyjede u hlavní kasy", "Záruka vrácení peněz do 30 dnů"],
+    heroCta: ["Vyzkoušet 10 dní zdarma", "Jak začít"],
+    heroFacts: ["Připraveno na EET 2.0 od 1. 1. 2027", "99 Kč měsíčně s DPH, 10 dní zdarma", "Až 10 zařízení: počítač, tablet, mobil", "Obsluha česky, vietnamsky i anglicky", "Účtenka z mobilu vyjede u hlavní kasy", "Záruka vrácení peněz do 30 dnů"],
     heroCtaNote: "Bez karty a bez závazku. V prohlížeči na počítači, tabletu i mobilu – nic se nestahuje ani neinstaluje.",
     newTitle: "Novinky v pokladně",
     newLead: "SuperKasu vyvíjíme každý týden. Tyto novinky přibyly v poslední době – všechny v ceně tarifu.",
@@ -194,7 +194,7 @@ export default {
     steps: [
       ["Založíte pokladnu v prohlížeči", 'Pokladnu <a href="https://app.superkasa.cz/">založíte v prohlížeči</a> – na počítači, tabletu i mobilu.'],
       ["Vyberete svůj obor a založíte prodavače", "Pokladna připraví skupiny, sazby DPH, dlaždice a funkce. Nebo popíšete vlastními slovy, co prodáváte, a pokladna navrhne skupiny s DPH, obrázky a první položky – zdarma a bez internetu, česky, vietnamsky i anglicky. Všechno uvidíte a upravíte, sazby DPH ověřte s účetní. Prodavači se přihlašují svým PINem."],
-      ["30 dní zkoušíte zdarma", "Ve zkoušce prodáváte naostro s platnými doklady. Ostré EET 2.0 zapnete i ve zkoušce a v jejích 3 dnech tolerance – kdo začne v lednu 2027, prodává hned legálně a nemusí nejdřív platit. Zkušební režim je volitelný, pro zaškolení prodavačů."],
+      ["10 dní zkoušíte zdarma", "Ve zkoušce prodáváte naostro s platnými doklady. Ostré EET 2.0 zapnete i ve zkoušce a v jejích 3 dnech tolerance – kdo začne v lednu 2027, prodává hned legálně a nemusí nejdřív platit. Zkušební režim je volitelný, pro zaškolení prodavačů."],
       ["Zapnete ostré EET 2.0", 'S pokladním certifikátem z DIS+ zapnete ve Správě → EET 2.0 ostré odesílání tržeb, nejpozději od 1. 1. 2027. Kdo tržby evidovat nemusí, zvolí tam „Tržby evidovat nemusím“. <a href="eet.html">Jak na EET 2.0</a>'],
     ],
   },
@@ -278,8 +278,8 @@ export default {
   },
 
   cenik: {
-    title: "Ceník SuperKasa – 99 Kč měsíčně s DPH, 30 dní zdarma",
-    desc: "Tarify Obchod, Gastro a Služby za 99 Kč měsíčně nebo 990 Kč ročně včetně DPH. 30 dní zdarma, pokladna běží v prohlížeči. Doplňky od 69 Kč.",
+    title: "Ceník SuperKasa – 99 Kč měsíčně s DPH, 10 dní zdarma",
+    desc: "Tarify Obchod, Gastro a Služby za 99 Kč měsíčně nebo 990 Kč ročně včetně DPH. 10 dní zdarma, pokladna běží v prohlížeči. Doplňky od 69 Kč.",
     planText: {
       obchod: "Potraviny, večerka, trafika, drogerie, oblečení a všechny další obchody – včetně váhy a záloh.",
       gastro: "Kavárna, bistro, stánek, cukrárna, hospoda, bar a restaurace.",
@@ -303,16 +303,16 @@ export default {
     lead: "Jedna cena pro všechny obory. Tarif se řídí typem provozu a liší se jen funkcemi, které váš obor potřebuje. SuperKasa je určená podnikatelům (s IČO), ne spotřebitelům.",
     boxAmount: "99 Kč <span>měsíčně včetně DPH</span>",
     boxYear: "nebo <strong>990 Kč ročně</strong> – 2 měsíce zdarma",
-    boxTag: "30 dní zkouška zdarma",
+    boxTag: "10 dní zkouška zdarma",
     boxText: "Platí pro všechny tarify: Obchod, Gastro a Služby.",
     everyTitle: "V každém placeném tarifu",
     pay: {
       title: "Vyberte si, jak chcete platit",
-      lead: "Ve všech třech možnostech dostanete stejnou pokladnu se všemi funkcemi vašeho oboru. Liší se jen způsob platby. Prvních 30 dní je zdarma, bez karty a bez závazku.",
+      lead: "Ve všech třech možnostech dostanete stejnou pokladnu se všemi funkcemi vašeho oboru. Liší se jen způsob platby. Prvních 10 dní je zdarma, bez karty a bez závazku.",
       cards: [
-        { name: "Měsíční pronájem", price: "99 Kč", per: "/ měsíc", note: "Platíte měsíc po měsíci. Bez závazku, kdykoli přestanete.", cta: "Vyzkoušet 30 dní zdarma", items: ["Všechny funkce vašeho oboru", "Nové funkce a podpora po celou dobu", "Placené doplňky podle potřeby", "Cloud, zálohy a aktualizace v ceně", "Až 10 pokladních zařízení"] },
-        { name: "Roční pronájem", badge: "Ušetříte 198 Kč ročně", price: "990 Kč", per: "/ rok", note: "Vychází na 82,50 Kč měsíčně – 2 měsíce máte zdarma.", cta: "Vyzkoušet 30 dní zdarma", items: ["Všechno jako v měsíčním pronájmu", "2 měsíce zdarma oproti měsíčnímu", "Nové funkce a podpora po celý rok", "Placené doplňky za 10 měsíců ročně", "Jedna platba za celý rok"] },
-        { name: "Koupě licence", badge: "Na dlouhá léta", price: "2 990 Kč", per: "jednorázově", note: "Pokladna je vaše bez časového omezení. Od 4. roku vychází levněji než pronájem.", cta: "Vyzkoušet 30 dní zdarma", items: ["Používáte bez časového omezení", "2 roky nových funkcí, podpory a záruky v ceně", "Potom aktualizace jen když chcete: 490 Kč / rok", "Zákonné úpravy (EET 2.0, DPH) a bezpečnost vždy zdarma", "Cloud a zálohy v ceně"] },
+        { name: "Měsíční pronájem", price: "99 Kč", per: "/ měsíc", note: "Platíte měsíc po měsíci. Bez závazku, kdykoli přestanete.", cta: "Vyzkoušet 10 dní zdarma", items: ["Všechny funkce vašeho oboru", "Nové funkce a podpora po celou dobu", "Placené doplňky podle potřeby", "Cloud, zálohy a aktualizace v ceně", "Až 10 pokladních zařízení"] },
+        { name: "Roční pronájem", badge: "Ušetříte 198 Kč ročně", price: "990 Kč", per: "/ rok", note: "Vychází na 82,50 Kč měsíčně – 2 měsíce máte zdarma.", cta: "Vyzkoušet 10 dní zdarma", items: ["Všechno jako v měsíčním pronájmu", "2 měsíce zdarma oproti měsíčnímu", "Nové funkce a podpora po celý rok", "Placené doplňky za 10 měsíců ročně", "Jedna platba za celý rok"] },
+        { name: "Koupě licence", badge: "Na dlouhá léta", price: "2 990 Kč", per: "jednorázově", note: "Pokladna je vaše bez časového omezení. Od 4. roku vychází levněji než pronájem.", cta: "Vyzkoušet 10 dní zdarma", items: ["Používáte bez časového omezení", "2 roky nových funkcí, podpory a záruky v ceně", "Potom aktualizace jen když chcete: 490 Kč / rok", "Zákonné úpravy (EET 2.0, DPH) a bezpečnost vždy zdarma", "Cloud a zálohy v ceně"] },
       ],
       foot: "Všechny ceny jsou včetně DPH. Způsob platby změníte kdykoli v pokladně (Správa → Systém → Licence a tarif). Placené doplňky jsou jen k pronájmu.",
     },
@@ -339,7 +339,7 @@ export default {
     purchase: ["Koupě licence", "2 990 Kč jednorázově včetně DPH. Licenci můžete používat bez časového omezení. V ceně jsou <strong>2 roky</strong> nových funkcí, podpory a záruky. Potom kasa dál funguje bez omezení, jen bez nových funkcí a podpory. Zákonné úpravy (EET 2.0, změny DPH) a bezpečnostní opravy dostane vždy zdarma. Koupená licence je tarif bez placených doplňků; doplňky lze používat jen v pronájmu. Proti ročnímu pronájmu se vyplatí, když chcete kasu na víc než 3 roky a nové funkce po dvou letech nepotřebujete.", 'Koupená kasa běží stejně jako pronajatá jen v SuperKasa Cloud, na vaše zařízení se nic neinstaluje. Provoz a zálohy jsou v ceně koupě. Licence zaniká ukončením provozu SuperKasa Cloud, nebo výpovědí při podstatném porušení podmínek. Ukončení provozu z jiného důvodu oznámíme nejméně 6 měsíců předem, umožníme export dat a vrátíme poměrnou část ceny koupě za dobu kratší než 5 let od zaplacení. Podrobnosti jsou v článku 5a <a href="obchodni-podminky.html">obchodních podmínek</a>.'],
     renew: ["Prodloužení aktualizací", "Ke koupené licenci si nové funkce a podporu prodloužíte za <strong>490 Kč na rok</strong> včetně DPH, kdykoli i po skončení. Nové funkce se odemknou ode dne zaplacení."],
     guarantee: ["Záruka vrácení peněz", "Když vám SuperKasa nesedne, do 30 dnů od první platby vám vrátíme všechny peníze – za měsíc, za rok i za licenci 2 990 Kč, bez udání důvodu. Stačí napsat na <a href=\"mailto:info@superkasa.cz\">info@superkasa.cz</a>.", "<a href=\"obchodni-podminky.html#zaruka\">Podmínky záruky</a>"],
-    trial: ["30 dní zkouška zdarma","Nová pokladna běží 30 dní zdarma se všemi funkcemi a doplňky. Můžete prodávat, tisknout a nastavit si všechno potřebné. Doklady jsou platné i ve zkoušce a ostré EET 2.0 zapnete i bez zaplacení. Pro zaškolení prodavačů je k dispozici zkušební režim.","Po skončení zkoušky běží funkce tarifu ještě 3 dny (doplňky končí se zkouškou), potom pokladna bez zaplacení přejde na tarif Zdarma. Data zůstávají v účtu obchodu."],
+    trial: ["10 dní zkouška zdarma","Nová pokladna běží 10 dní zdarma se všemi funkcemi a doplňky. Můžete prodávat, tisknout a nastavit si všechno potřebné. Doklady jsou platné i ve zkoušce a ostré EET 2.0 zapnete i bez zaplacení. Pro zaškolení prodavačů je k dispozici zkušební režim.","Po skončení zkoušky běží funkce tarifu ještě 3 dny (doplňky končí se zkouškou), potom pokladna bez zaplacení přejde na tarif Zdarma. Data zůstávají v účtu obchodu."],
     ends: ["Když platba skončí – tarif Zdarma","Všechny funkce běží ještě <strong>3 dny</strong> s výrazným upozorněním. Potom pokladna přejde na <strong>tarif Zdarma</strong>: prodej, EET 2.0, účtenky, uzávěrky, vratky a export dál fungují, jen s omezením – 1 zařízení, nejvýš 300 položek zboží, bez skladu, expirací, váhy a vážených kódů, akcí, zákaznického displeje, stolů, spropitného, kontroly hotovosti a doplňků. Po zaplacení se vše hned odemkne. Data zůstávají v účtu obchodu."],
     faqTitle: "Časté otázky",
     faq: [
@@ -354,7 +354,7 @@ export default {
       ["Prodlužuje se pronájem automaticky?", "Ne. Pronájem platí do zaplaceného data a nic se samo nestrhává. Další období zaplatíte stejně, QR kódem v pokladně. Když nezaplatíte, všechny funkce běží ještě 3 dny s upozorněním, potom pokladna přejde na tarif Zdarma s omezenými funkcemi."],
       ["Co se stane, když přestanu platit?", "Pokladna přejde na tarif Zdarma: prodávat, posílat tržby do EET 2.0 a tisknout účtenky můžete dál na 1 zařízení s nejvýš 300 položkami zboží. Sklad, expirace, váha, akce, zákaznický displej, stoly, spropitné a doplňky se odemknou zaplacením. Data i export zůstávají."],
     ],
-    cta: ["Vyzkoušejte SuperKasu 30 dní zdarma", "Pokladnu založíte v prohlížeči za pár minut. Když budete chtít, nastavíme ji s vámi po telefonu."],
+    cta: ["Vyzkoušejte SuperKasu 10 dní zdarma", "Pokladnu založíte v prohlížeči za pár minut. Když budete chtít, nastavíme ji s vámi po telefonu."],
   },
 
   eet: {
@@ -417,15 +417,16 @@ export default {
 
   stazeni: {
     title: "Jak začít – pokladna SuperKasa v prohlížeči bez instalace",
-    desc: "Pokladnu SuperKasa založíte v prohlížeči na počítači, tabletu i mobilu. Nic se neinstaluje, 30 dní zdarma. Jaké vybavení budete potřebovat.",
+    desc: "Pokladnu SuperKasa založíte v prohlížeči na počítači, tabletu i mobilu. Nic se neinstaluje, 10 dní zdarma. Jaké vybavení budete potřebovat.",
     h1: "Jak začít s pokladnou",
-    lead: "SuperKasa běží v prohlížeči. Nic se nestahuje ani neinstaluje, prvních 30 dní je zdarma, bez karty a bez závazku.",
+    lead: "SuperKasa běží v prohlížeči. Nic se nestahuje ani neinstaluje, prvních 10 dní je zdarma, bez karty a bez závazku.",
     appTitle: "Pokladna v prohlížeči",
     appMeta: "Funguje v Google Chrome a Microsoft Edge na počítači s Windows, na tabletu i v mobilu. Obchod založíte za pár minut a přihlásíte se e-mailem a heslem majitele.",
     download: "Založit pokladnu",
     smartscreen: "",
     doesTitle: "Jak to funguje",
     does: [
+      "Doporučujeme kasu nainstalovat jako aplikaci přímo z prohlížeče: v Chromu nebo Edgi ikona „Nainstalovat aplikaci“ v adresním řádku, na iPhonu a iPadu Sdílet → Přidat na plochu. Dostanete vlastní okno a ikonu, rychlejší start a nejspolehlivější prodej bez internetu. Nic se nestahuje – v pokladně to najdete v Menu → Nainstalovat SuperKasu jako aplikaci.",
       "Žádný soubor ke stažení, žádná instalace",
       "Pokladna se otevře na adrese vašeho obchodu",
       "Na dalších zařízeních stačí přihlášení e-mailem a heslem",
@@ -463,7 +464,7 @@ export default {
     noscript: "Přihlášení na této stránce potřebuje zapnutý JavaScript. Bez něj otevřete přímo adresu svého obchodu (název.superkasa.cz).",
     offline: "Server přihlášení teď neodpovídá. Zkuste to prosím za chvíli, nebo otevřete přímo adresu svého obchodu (název.superkasa.cz).",
     forgot: `Zapomenuté heslo? Otevřete adresu svého obchodu (název.superkasa.cz) na zařízení, které ještě není přihlášené, a klepněte na Zapomenuté heslo. Zadáte e-mail účtu, PIN majitele a nové heslo. Jinak zavolejte: <a href="tel:+420608886882">${PHONE}</a>.`,
-    register: "Nemáte pokladnu? Založit zdarma (30 dní)",
+    register: "Nemáte pokladnu? Založit zdarma (10 dní)",
     google: "Přihlásit se přes Google",
     orEmail: "nebo e-mailem a&nbsp;heslem",
     pcTitle: "Další zařízení a prodavači",
@@ -513,7 +514,7 @@ export default {
     summaryTitle: "Hlavní body (jen pro orientaci, nezávazně)",
     opSummary: [
       "Pokladna je pro podnikatele (s IČO). Smlouva vzniká dokončením registrace na app.superkasa.cz, při které souhlasíte s podmínkami.",
-      "Zkouška a pronájem: 30 dní zdarma, potom 99 Kč měsíčně nebo 990 Kč ročně včetně DPH. Platí se předem převodem podle QR kódu v pokladně. Pronájem se automaticky neprodlužuje a nezaplacením dalšího období nevzniká dluh.",
+      "Zkouška a pronájem: 10 dní zdarma, potom 99 Kč měsíčně nebo 990 Kč ročně včetně DPH. Platí se předem převodem podle QR kódu v pokladně. Pronájem se automaticky neprodlužuje a nezaplacením dalšího období nevzniká dluh.",
       "Záruka vrácení peněz: do 30 dnů od první platby můžete bez udání důvodu požádat o vrácení celé částky (pronájem i licence), e-mailem na info@superkasa.cz. Peníze vrátíme do 14 dnů na účet, ze kterého přišly; zaplacené období nebo licence tím skončí a pokladna přejde na tarif Zdarma.",
       "Tarif Zdarma: bez zaplaceného tarifu pokladna po 3 dnech upozorňování přejde na tarif Zdarma. Prodej, doklady, evidence tržeb EET 2.0, uzávěrky, vratky a export dat fungují dál, ale jen na 1 zařízení, s nejvýše 300 položkami zboží, bez dalších funkcí tarifu a bez placených doplňků. Zaplacením se funkce znovu odemknou.",
       "Koupě licence: 2 990 Kč včetně DPH jednorázově, k užívání bez časového omezení, bez placených doplňků (ty jsou jen v pronájmu). Nové funkce, podpora a záruka jsou v ceně 2 roky; nové funkce a podporu lze potom prodloužit za 490 Kč včetně DPH na rok. Úpravy nutné kvůli zákonům (EET 2.0, DPH) a bezpečnostní opravy jsou vždy zdarma.",

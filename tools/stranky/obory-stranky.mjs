@@ -114,6 +114,10 @@ function prodejVecerka(c) {
 export function oborPage(c, o, footerObory) {
   const registerUrl = o.key === "vecerka" && c.lang !== "cs" ? `${REGISTER_URL}?lang=${c.lang}` : REGISTER_URL;
   const t = c.T.obor;
+  // Na stránce večerky odkazujeme na ceník; neopakujeme délku zkoušky v anglickém textu.
+  const enGrocery = o.key === "vecerka" && c.lang === "en";
+  const heroNote = enGrocery ? `<a href="${registerUrl}">Create your till in the browser</a>, with nothing to download or install.` : t.heroNote.replace(REGISTER_URL, registerUrl);
+  const addonsNote = enGrocery ? 'Add-ons are paid separately on top of the plan. <a href="cenik.html#doplnky">All add-ons in the price list</a>' : t.addonsNote;
   const L = c.T.common;
   const { TARIFFS, FEATURES, GROUPS, ADDONS, OBORY, SERVICE_HIGHLIGHTS, SERVICE_NOTES } = c.D;
   const tar = TARIFFS[o.tariff];
@@ -138,7 +142,7 @@ export function oborPage(c, o, footerObory) {
         ${LOGIN_LIVE ? `<a class="btn btn-gold" href="${registerUrl}">${L.registerBtn}</a>` : `<a class="btn btn-primary" href="tel:+420608886882">${L.callPhone}</a>`}
         <a class="btn btn-ghost" href="cenik.html">${t.pricing}</a>
       </div>
-      <p class="hero-note">${t.heroNote.replace(REGISTER_URL, registerUrl)}</p>
+      <p class="hero-note">${heroNote}</p>
     </div>
     ${mock(c, o)}
   </div>
@@ -189,7 +193,7 @@ export function oborPage(c, o, footerObory) {
     <div class="note mt-1">
       <p><strong>${addons.length > 1 ? t.addonsTitleMany : t.addonsTitleOne}</strong></p>
       ${checks(addons.map((a) => t.addonLine(a.name, a.priceMonth, a.text)))}
-      <p class="small">${t.addonsNote}</p>
+      <p class="small">${addonsNote}</p>
     </div>` : ""}
   </div>
 </section>

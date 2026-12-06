@@ -1,6 +1,6 @@
 import { umamiEnabled, umamiPrivacy, umamiPrivacySummary } from "./umami.mjs";
 // Obchodní podmínky (včetně smlouvy o zpracování osobních údajů) a zásady ochrany osobních údajů SuperKasa.
-// Odpovídají skutečnému provozu: pokladna jen v prohlížeči (SuperKasa Cloud), pronájem 99 Kč/měsíc s DPH, 30 dní zkouška,
+// Odpovídají skutečnému provozu: pokladna jen v prohlížeči (SuperKasa Cloud), pronájem 99 Kč/měsíc s DPH, 10 dní zkouška,
 // 3 dny tolerance, server INTERNET CZ v ČR. Fakta: src/domain/license.ts, src/services/license.ts, deploy/cloud/zaloha.sh.
 // Jen pro podnikatele (B2B); čl. 1.5 je pojistka pro případ, že by smlouvu přesto uzavřel spotřebitel.
 // Údaje provozovatele a kontaktní e-mail jsou v parts.mjs (PROVIDER, CONTACT_EMAIL). Dokud je e-mail prázdný, texty ho
@@ -15,11 +15,11 @@ const PROVIDER = `${P.name}, IČO ${P.ico}, místo podnikání ${P.street}, ${P.
 const CONTACTS = `telefon ${PHONE}${EMAIL ? `, e-mail ${EMAIL}` : ""}`;
 /** Jak se poskytovateli dá něco oznámit (vady, odstoupení, ukončení). */
 const NOTICE_WAYS = `telefonicky na čísle ${PHONE}${EMAIL ? `, e-mailem na ${EMAIL}` : ""} nebo písemně na adresu místa podnikání poskytovatele`;
-// 6. 12. 2026: zkouška 30 dní, ostré EET i ve zkoušce, záruka vrácení peněz (čl. 5b) – změny jen ve prospěch uživatele,
+// 6. 12. 2026: zkouška 10 dní (30 dní platilo jen dopoledne 6. 12.), ostré EET i ve zkoušce, záruka vrácení peněz (čl. 5b) – změny jen ve prospěch uživatele,
 // proto platí hned (čl. 12 odst. 1). VERSION musí být stejná jako TERMS_VERSION v src/services/cloud.ts pokladny.
 // Větev aplikace-podklady (verze od 21. 12.) při sloučení musí převzít čl. 2, 4, 5b, 6 odst. 3 a 12 odst. 1 odsud.
 const EFFECTIVE = "6. 12. 2026";
-const VERSION = "2026-12-06";
+const VERSION = "2026-12-06b";
 
 export const op = {
   file: "obchodni-podminky.html",
@@ -51,7 +51,7 @@ export const op = {
       <li><strong>Pokladna</strong> – pokladní systém SuperKasa provozovaný na serveru poskytovatele, který uživatel používá v internetovém prohlížeči na adrese svého obchodu (název.superkasa.cz). Na zařízení uživatele se nic neinstaluje.</li>
       <li><strong>Účet obchodu</strong> – data jednoho uživatele v pokladně (zboží, doklady, uzávěrky, prodavači, nastavení).</li>
       <li><strong>Zařízení</strong> – počítač, tablet nebo telefon, ze kterého se do pokladny pracuje.</li>
-      <li><strong>Zkušební doba</strong> – prvních 30 dní od registrace bez poplatku.</li>
+      <li><strong>Zkušební doba</strong> – prvních 10 dní od registrace bez poplatku.</li>
     </ul>
 
     <h2>3. Užívání pokladny</h2>
@@ -63,7 +63,7 @@ export const op = {
 
     <h2>4. Zkušební doba</h2>
     <ol>
-      <li>Prvních 30 dní je pokladna zdarma a nezavazuje uživatele k placení.</li>
+      <li>Prvních 10 dní je pokladna zdarma a nezavazuje uživatele k placení.</li>
       <li>Evidence tržeb v systému EET 2.0 je součástí každého tarifu včetně tarifu Zdarma (čl. 5 odst. 6) a funguje i během zkušební doby a lhůty podle odstavce 3. Pokladna vydává platné doklady i během zkušební doby; od 1. 1. 2027 je při nastaveném pokladním certifikátu a evidenční jednotce odesílá do systému EET 2.0 hned, bez ohledu na to, zda uživatel tarif už zaplatil. Zkušební doklady, které se do EET 2.0 nikdy neodesílají a nesmí se použít pro skutečný prodej, vystavuje pokladna jen ve volitelném zkušebním režimu pro zaškolení obsluhy. Uživatel, který evidenci tržeb nepodléhá, si evidenci v pokladně vypne.</li>
       <li>Po skončení zkušební doby pokladna ještě 3 dny upozorňuje na platbu. Pokud platba nepřijde, pokladna přejde na tarif Zdarma (čl. 5 odst. 6).</li>
     </ol>
