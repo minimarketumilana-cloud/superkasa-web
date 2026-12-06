@@ -121,9 +121,9 @@
   if (!entry || window.self !== window.top || document.getElementById("login-form")) return;
   var css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = new URL("../css/pomoc-chat.css?v=3", entry.src).href;
+  css.href = new URL("../css/pomoc-chat.css?v=5", entry.src).href;
   document.head.append(css);
   var widget = document.createElement("script");
-  widget.src = new URL("pomoc-chat.js?v=3", entry.src).href;
+  widget.src = new URL("pomoc-chat.js?v=5", entry.src).href;
   document.head.append(widget);
 })();

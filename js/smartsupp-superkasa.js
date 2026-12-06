@@ -6,36 +6,63 @@
   const lang = /^\/(en|vi)\//.exec(location.pathname)?.[1] || "cs";
   const home = lang === "cs" ? "/" : "/" + lang + "/";
   const contact = home + "kontakt.html";
-  let failed = false, opened = false, requested = false, presence = false, observer, timeout;
+  const root = document.documentElement;
+  root?.classList.add("sk-managed-chat");
+  const frameIds = ["widgetMessengerFrame", "messenger-application-iframe"];
+  let failed = false, opened = false, requested = false, presence = false, observer, timeout, styleProbe;
   const loading = {cs: "Otevírám chat…", en: "Opening chat…", vi: "Đang mở chat…"}[lang];
   const fallback = {cs: "Chat se nepřipojil · Kontakt", en: "Chat unavailable · Contact", vi: "Không mở được chat · Liên hệ"}[lang];
-  const update = () => {
-    const launcher = document.querySelector("[data-sk-chat-launch]");
-    const visible = id => {
-      const frame = document.getElementById(id);
+  function messenger() {
+    return frameIds.map(id => document.getElementById(id)).find(frame => {
       const box = frame?.getBoundingClientRect();
       return box && box.width > 0 && box.height > 0 && getComputedStyle(frame).visibility !== "hidden";
-    };
-    if (["widgetMessengerFrame", "messenger-application-iframe"].some(visible)) {
+    });
+  }
+  function hasStyles(frame) {
+    try {
+      const doc = frame.contentDocument;
+      if (doc) return !!(doc.styleSheets.length || doc.adoptedStyleSheets?.length);
+      // A genuine external vendor document cannot inherit this page's inline-style restrictions.
+      const url = new URL(frame.src);
+      return url.protocol === "https:" && /^(?:[a-z0-9-]+\.)+smartsuppcdn\.com$/i.test(url.hostname);
+    } catch { return false; }
+  }
+  function update() {
+    const launcher = document.querySelector("[data-sk-chat-launch]");
+    const frame = !failed && messenger();
+    const ready = requested && !!frame && hasStyles(frame);
+    root?.classList.toggle("sk-chat-ready", ready);
+    if (ready) {
       opened = true;
       clearTimeout(timeout);
+    } else if (frame && requested && !styleProbe) {
+      styleProbe = setTimeout(() => {
+        styleProbe = undefined;
+        const current = messenger();
+        if (current && !hasStyles(current)) handleError(true);
+        else update();
+      }, 2400);
     }
     if (!launcher) return;
-    const label = text => { if (!launcher.getAttribute || launcher.getAttribute("aria-label") !== text) { launcher.setAttribute("aria-label", text); launcher.title = text; } };
-    if (failed && !opened) {
+    const label = text => {
+      if (!launcher.getAttribute || launcher.getAttribute("aria-label") !== text) {
+        launcher.setAttribute("aria-label", text);
+        launcher.title = text;
+      }
+    };
+    if (launcher.hidden !== ready) launcher.hidden = ready;
+    if (failed) {
       label(fallback);
       launcher.dataset.skChatFallback = "1";
       launcher.removeAttribute("aria-busy");
-    } else if (opened || presence) {
-      const hide = ["widgetMessengerFrame", "messenger-application-iframe", "widgetButtonFrame", "button-application-iframe"].some(visible);
-      if (launcher.hidden !== hide) launcher.hidden = hide;
-      if (launcher.dataset.skChatLabel) label(launcher.dataset.skChatLabel);
-      launcher.removeAttribute("aria-busy");
-    } else if (requested) {
+    } else if (requested && !opened) {
       label(loading);
       launcher.setAttribute("aria-busy", "true");
+    } else {
+      if (launcher.dataset.skChatLabel) label(launcher.dataset.skChatLabel);
+      launcher.removeAttribute("aria-busy");
     }
-  };
+  }
   window.skSyncChatLauncher = update;
   const knownCampaign = () => {
     const query = new URLSearchParams(location.search);
@@ -56,19 +83,24 @@
     if (window.smartsupp) window.smartsupp("chat:open");
     update();
     clearTimeout(timeout);
-    if (!opened) timeout = setTimeout(handleError, 10000);
+    if (!opened) timeout = setTimeout(handleError, 22000);
   }
   window.skOpenChat = () => {
-    if (failed && !opened) { location.assign(contact); return; }
+    if (failed) { location.assign(contact); return; }
     if (!clean() || location.search) { location.assign(contact); return; }
     if (requested && !opened) return;
     if (window.smartsupp) { openRequested(); return; }
     load(false);
   };
-  function handleError() {
-    update();
-    if (opened || failed) return;
+  function handleError(force = false) {
+    if (failed || (!force && opened)) return;
     failed = true;
+    root?.classList.remove("sk-chat-ready");
+    root?.classList.add("sk-chat-unavailable");
+    root?.classList.remove("smartsupp-mobile-messenger-active");
+    if (force && typeof window.smartsupp === "function") window.smartsupp("chat:close");
+    clearTimeout(timeout);
+    clearTimeout(styleProbe);
     observer?.disconnect();
     update();
   }
@@ -93,7 +125,7 @@
     script.async = true;
     script.referrerPolicy = "no-referrer";
     script.src = "https://www.smartsuppchat.com/loader.js";
-    script.addEventListener("error", handleError);
+    script.addEventListener("error", () => handleError());
     document.head.append(script);
   }
   function syncPresence() {
