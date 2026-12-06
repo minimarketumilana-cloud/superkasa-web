@@ -33,7 +33,7 @@ export const TERMINAL = {
     nav: "Platební terminál",
     bnav: "Terminál",
     title: "Platební terminál i bez pokladny SuperKasa",
-    desc: "Zařídíme vám platební terminál na karty. Funguje samostatně nebo s jakoukoli pokladnou, SuperKasu mít nemusíte. Nabídku připravíme podle obratu.",
+    desc: "Zařídíme vám platební terminál na karty. Funguje samostatně nebo s jakoukoli pokladnou, SuperKasu mít nemusíte. Platby kartou od 0,7 %, přesný poplatek v nabídce podle obratu.",
     h1: "Platební terminál, i když nemáte SuperKasu",
     lead: "Chcete přijímat karty? Pomůžeme vám zařídit platební terminál. Funguje samostatně i vedle pokladny, kterou už máte. SuperKasu k němu mít nemusíte.",
     cards: [
@@ -56,7 +56,7 @@ export const TERMINAL = {
     faqTitle: "Časté otázky",
     faq: [
       ["Musím mít pokladnu SuperKasa?", "Ne. Terminál funguje samostatně i vedle jiné pokladny. Propojení, při kterém se částka pošle na terminál sama, je jen se SuperKasou."],
-      ["Kolik to stojí?", "Platíte procento z plateb kartou. Jeho výše závisí hlavně na tržbách kartou, proto ji dostanete v nabídce a ne v ceníku. Nabídka je zdarma a k ničemu vás nezavazuje."],
+      ["Kolik to stojí?", "Platby kartou stojí od 0,7 % z částky. Přesný poplatek závisí hlavně na tržbách kartou, proto ho dostanete v nabídce. Nabídka je zdarma a k ničemu vás nezavazuje."],
       ["Jak dlouho to trvá?", "Nabídku máte obvykle do druhého pracovního dne. Pak záleží na ověření totožnosti u poskytovatele a na doručení terminálu."],
       ["S kým budu mít smlouvu?", "S poskytovatelem platebních služeb. Peníze z plateb kartou vám posílá on, přímo na váš účet. SuperKasa k nim nemá přístup."],
       ["Potřebuji k terminálu internet?", "Ano. Terminál se připojuje přes Wi-Fi nebo mobilní data."],
@@ -72,7 +72,7 @@ export const TERMINAL = {
     nav: "Máy quẹt thẻ",
     bnav: "Máy quẹt thẻ",
     title: "Máy quẹt thẻ, không cần máy tính tiền SuperKasa",
-    desc: "Chúng tôi giúp bạn có máy quẹt thẻ. Máy chạy riêng hoặc cùng bất kỳ máy tính tiền nào, không cần SuperKasa. Báo giá theo doanh thu thẻ của bạn.",
+    desc: "Chúng tôi giúp bạn có máy quẹt thẻ. Máy chạy riêng hoặc cùng bất kỳ máy tính tiền nào, không cần SuperKasa. Thanh toán thẻ từ 0,7 %, phí chính xác trong báo giá theo doanh thu.",
     h1: "Máy quẹt thẻ, kể cả khi bạn không dùng SuperKasa",
     lead: "Bạn muốn nhận thanh toán bằng thẻ? Chúng tôi giúp bạn có máy quẹt thẻ. Máy chạy riêng hoặc bên cạnh máy tính tiền bạn đang có. Không cần SuperKasa.",
     cards: [
@@ -95,7 +95,7 @@ export const TERMINAL = {
     faqTitle: "Câu hỏi thường gặp",
     faq: [
       ["Tôi có phải dùng máy tính tiền SuperKasa không?", "Không. Máy quẹt thẻ chạy riêng hoặc bên cạnh máy tính tiền khác. Chỉ SuperKasa mới tự gửi số tiền sang máy quẹt thẻ."],
-      ["Chi phí bao nhiêu?", "Bạn trả một tỷ lệ phần trăm trên thanh toán thẻ. Mức phí phụ thuộc chủ yếu vào doanh thu thẻ, nên bạn nhận nó trong báo giá chứ không phải trong bảng giá. Báo giá miễn phí và không ràng buộc."],
+      ["Chi phí bao nhiêu?", "Thanh toán thẻ từ 0,7 % số tiền. Phí chính xác phụ thuộc chủ yếu vào doanh thu thẻ, nên bạn nhận nó trong báo giá. Báo giá miễn phí và không ràng buộc."],
       ["Mất bao lâu?", "Báo giá thường có trong ngày làm việc tiếp theo. Sau đó tùy vào việc xác minh danh tính ở nhà cung cấp và thời gian giao máy."],
       ["Tôi ký hợp đồng với ai?", "Với nhà cung cấp dịch vụ thanh toán. Họ chuyển tiền thanh toán thẻ thẳng vào tài khoản của bạn. SuperKasa không chạm vào số tiền đó."],
       ["Máy quẹt thẻ có cần internet không?", "Có. Máy kết nối qua Wi-Fi hoặc dữ liệu di động."],
@@ -111,7 +111,7 @@ export const TERMINAL = {
     nav: "Card terminal",
     bnav: "Terminal",
     title: "A card terminal, with or without SuperKasa",
-    desc: "We help you get a card payment terminal. It works on its own or next to any POS, so you do not need SuperKasa. You get a quote based on your card turnover.",
+    desc: "We help you get a card payment terminal. It works on its own or next to any POS, so you do not need SuperKasa. Card payments from 0.7%, the exact fee in a quote based on your turnover.",
     h1: "A card terminal, even if you do not use SuperKasa",
     lead: "Want to accept cards? We help you get a payment terminal. It works on its own or next to the POS you already have. You do not need SuperKasa.",
     cards: [
@@ -134,7 +134,7 @@ export const TERMINAL = {
     faqTitle: "Frequent questions",
     faq: [
       ["Do I need the SuperKasa POS?", "No. The terminal works on its own or next to another POS. Only SuperKasa sends the amount to the terminal by itself."],
-      ["How much does it cost?", "You pay a percentage of card payments. It depends mostly on your card turnover, so you get it in a quote and not in a price list. The quote is free and does not bind you."],
+      ["How much does it cost?", "Card payments cost from 0.7% of the amount. The exact fee depends mostly on your card turnover, so you get it in a quote. The quote is free and does not bind you."],
       ["How long does it take?", "You usually have the quote by the next working day. After that it depends on the identity check at the provider and on delivery of the terminal."],
       ["Who is my contract with?", "With the payment service provider. They pay the money from card payments straight to your account. SuperKasa has no access to it."],
       ["Does the terminal need internet?", "Yes. It connects over Wi-Fi or mobile data."],

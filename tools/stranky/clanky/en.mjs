@@ -1055,7 +1055,7 @@ export default {
     faq: [
       ["Must I pay straight after signing up?", "No. The first 10 days are free and you do not enter a card. You can also pay during the trial, and you keep the remaining days."],
       ["I forgot my password. What now?", "Open your shop's address on a device that is not signed in and tap Forgot password. You enter your e-mail, the owner's PIN and a new password."],
-      ["Are receipts valid during the trial period?", "Yes. During the 30-day trial you sell for real with valid receipts. For live EET 2.0 you need a certificate from DIS+, a recording unit number (číslo evidenční jednotky) and a verified connection – not a paid plan: live EET runs during the trial and its 3-day grace period too. If you do not have to register sales, choose “I do not have to record sales” in Admin → EET 2.0 and you do not need a certificate. Optional training mode (receipts are not valid in it) can be switched on only before the first live receipt."],
+      ["Are receipts valid during the trial period?", "Yes. During the 10-day trial you sell for real with valid receipts. For live EET 2.0 you need a certificate from DIS+, a recording unit number (číslo evidenční jednotky) and a verified connection – not a paid plan: live EET runs during the trial and its 3-day grace period too. If you do not have to register sales, choose “I do not have to record sales” in Admin → EET 2.0 and you do not need a certificate. Optional training mode (receipts are not valid in it) can be switched on only before the first live receipt."],
       ["Can a cashier refund money without a manager?", "No. A cashier must confirm a void or a refund with a manager's or owner's PIN. Managers and owners do not enter a PIN again."],
       ["Must I do a closing every day?", "After 20 hours the POS reminds you, and at 23:59 it closes by itself, so sales from several days do not run together. Only you can count the cash in the drawer, though, so it is better to close by hand at the end of the day."],
     ],
@@ -1676,7 +1676,7 @@ ${teyaBox("en", "teya-wide")}`,
 <li>In <strong>Admin → EET 2.0</strong>, upload the file and password and tap <strong>Verify connection</strong>.</li>
 <li>In 2026 you can choose <strong>Dry run</strong> mode. Switch on live EET on 1 January 2027, at the latest for the first sale in 2027.</li>
 </ol>
-<p>Live EET runs during the 30-day trial, on a paid plan and on the Free plan. The detailed procedure is in the guide <a href="eet-2-0-krok-za-krokem.html">EET 2.0 step by step</a>. The SuperKasa website is also available <a href="../vi/index.html">in Vietnamese</a>.</p>
+<p>Live EET runs during the 10-day trial, on a paid plan and on the Free plan. The detailed procedure is in the guide <a href="eet-2-0-krok-za-krokem.html">EET 2.0 step by step</a>. The SuperKasa website is also available <a href="../vi/index.html">in Vietnamese</a>.</p>
 <p>We can help you by phone, in Vietnamese too: <a href="tel:+420608886882">+420&nbsp;608&nbsp;886&nbsp;882</a>. We will go through the setup with you.</p>`,
       },
     ],

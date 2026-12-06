@@ -1,6 +1,6 @@
 // Stránka „Platební terminál“ – nabídka terminálu i pro obchody bez SuperKasy. Texty jsou v terminal-texty.mjs.
 import { CONTACT_EMAIL, card, faqLd, faqSection } from "./parts.mjs";
-import { TERMINAL } from "./terminal-texty.mjs";
+import { TEYA, TERMINAL } from "./terminal-texty.mjs";
 
 export const TERMINAL_FILE = "platebni-terminal.html";
 
@@ -17,6 +17,7 @@ export const terminal = (c) => {
   <div class="wrap">
     <h1>${t.h1}</h1>
     <p class="lead">${t.lead}</p>
+    <p class="terminal-rate"><span class="terminal-rate-num"><small>${TEYA[c.lang].rateLabel}</small> ${TEYA[c.lang].rate}</span><span class="terminal-rate-note">${TEYA[c.lang].note}</span></p>
     <p class="terminal-reach">${t.reach}</p>
     <div class="actions">
       <a class="btn btn-primary" href="tel:+420608886882">${c.T.common.callPhone}</a>${CONTACT_EMAIL ? `

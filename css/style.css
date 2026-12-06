@@ -226,6 +226,10 @@ small, .small { font-size: .9rem; color: var(--muted); }
 .page-head { background: linear-gradient(180deg, var(--cream), var(--white)); padding: 48px 0 24px; }
 .page-head .lead { font-size: 1.15rem; color: var(--muted); max-width: 44em; margin: 0; }
 .terminal-reach { margin: 14px 0 0; max-width: 44em; font-weight: 600; }
+.terminal-rate { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 18px 0 0; }
+.terminal-rate-num { font-family: var(--display); font-weight: 600; font-size: clamp(1.7rem, 1.4rem + 1vw, 2.2rem); line-height: 1.1; color: var(--plum, #5a1f45); }
+.terminal-rate-num small { font-family: var(--font); font-size: .95rem; font-weight: 600; color: inherit; }
+.terminal-rate-note { color: var(--muted, #6b6470); font-size: .95rem; }
 .cta .cta-reach { opacity: .9; font-size: .98rem; }
 
 /* Oddíly */

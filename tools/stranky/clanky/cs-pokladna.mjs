@@ -189,7 +189,7 @@ export default [
     faq: [
       ["Musím hned po registraci platit?", "Ne. Prvních 10 dní je zdarma a kartu nezadáváte. Platit můžete i během zkoušky, zbylé dny vám zůstanou."],
       ["Zapomněl jsem heslo. Co teď?", "Otevřete adresu svého obchodu na zařízení, které není přihlášené, a klepněte na Zapomenuté heslo. Zadáte e-mail, PIN majitele a nové heslo."],
-      ["Jsou doklady ve zkušební době platné?", "Ano. I ve 30denní zkoušce prodáváte naostro s platnými doklady. Pro ostré EET 2.0 potřebujete certifikát z DIS+, číslo evidenční jednotky a ověřené spojení – zaplacený tarif ne: ostré EET běží i ve zkoušce a v jejích 3 dnech tolerance. Kdo evidovat nemusí, zvolí ve Správě → EET 2.0 volbu „Tržby evidovat nemusím“ a certifikát nepotřebuje. Volitelný zkušební režim pro zaškolení (doklady v něm neplatí) lze zapnout jen před prvním ostrým dokladem."],
+      ["Jsou doklady ve zkušební době platné?", "Ano. I v 10denní zkoušce prodáváte naostro s platnými doklady. Pro ostré EET 2.0 potřebujete certifikát z DIS+, číslo evidenční jednotky a ověřené spojení – zaplacený tarif ne: ostré EET běží i ve zkoušce a v jejích 3 dnech tolerance. Kdo evidovat nemusí, zvolí ve Správě → EET 2.0 volbu „Tržby evidovat nemusím“ a certifikát nepotřebuje. Volitelný zkušební režim pro zaškolení (doklady v něm neplatí) lze zapnout jen před prvním ostrým dokladem."],
       ["Může prodavač vrátit peníze bez vedoucího?", "Ne. Storno i vratku musí prodavač potvrdit PINem vedoucího nebo majitele. Vedoucí a majitel PIN znovu nezadávají."],
       ["Musím dělat uzávěrku každý den?", "Po 20 hodinách otevřené směny pokladna upozorní a ve 23:59 udělá uzávěrku sama, takže se tržby více dnů neslijí. Hotovost v zásuvce ale spočítáte jen vy, proto je lepší udělat uzávěrku na konci dne ručně."],
     ],
@@ -810,7 +810,7 @@ ${teyaBox("cs", "teya-wide")}`,
 <li>Ve <strong>Správě → EET 2.0</strong> nahrajte soubor a heslo a klepněte na <strong>Ověřit spojení</strong>.</li>
 <li>V roce 2026 můžete zvolit režim <strong>Nanečisto</strong>. Ostré EET zapněte k 1. 1. 2027, nejpozději k první tržbě v roce 2027.</li>
 </ol>
-<p>Ostré EET běží i ve 30denní zkoušce, v placeném tarifu i v tarifu Zdarma. Podrobný postup je v návodu <a href="eet-2-0-krok-za-krokem.html">EET 2.0 krok za krokem</a>. Web SuperKasa je i <a href="vi/index.html">ve vietnamštině</a>.</p>
+<p>Ostré EET běží i v 10denní zkoušce, v placeném tarifu i v tarifu Zdarma. Podrobný postup je v návodu <a href="eet-2-0-krok-za-krokem.html">EET 2.0 krok za krokem</a>. Web SuperKasa je i <a href="vi/index.html">ve vietnamštině</a>.</p>
 <p>Pomůžeme vám po telefonu, i ve vietnamštině: <a href="tel:+420608886882">+420&nbsp;608&nbsp;886&nbsp;882</a>. Nastavení pokladny projdeme s vámi.</p>`,
       },
     ],
