@@ -893,5 +893,4 @@ body { padding-block-end: var(--sk-umami-space, 0px); }
   .bnav a.bnav-hi svg { background: var(--plum); color: var(--gold); box-shadow: 0 4px 12px rgba(92, 26, 70, .28); }
   .bnav a.bnav-hi[aria-current="page"] svg { background: var(--plum-dark); }
   body:has(.bnav) .site-footer { padding-bottom: calc(64px + 24px + env(safe-area-inset-bottom)); }
-  body:has(.bnav) .sk-help-launch { inset-block-end: calc(64px + 12px + env(safe-area-inset-bottom)); }
 }

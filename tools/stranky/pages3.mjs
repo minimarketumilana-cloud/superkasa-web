@@ -1,4 +1,3 @@
-import { chatPrivacy } from "./smartsupp.mjs";
 import { umamiEnabled, umamiPrivacy, umamiPrivacySummary } from "./umami.mjs";
 // Obchodní podmínky (včetně smlouvy o zpracování osobních údajů) a zásady ochrany osobních údajů SuperKasa.
 // Odpovídají skutečnému provozu: pokladna jen v prohlížeči (SuperKasa Cloud), pronájem 99 Kč/měsíc s DPH, 10 dní zkouška,
@@ -166,7 +165,6 @@ export const gdpr = {
     <h2>2. Web superkasa.cz</h2>
     <ul>
       ${umamiEnabled ? umamiPrivacy : "<li>Na webu není zapnuté samostatné měření návštěvnosti.</li>"}
-      ${chatPrivacy}
       <li>Web běží na službě GitHub Pages (GitHub, Inc., USA). Ta technicky zaznamenává přístupy (IP adresu, čas, adresu stránky, údaje o prohlížeči) kvůli provozu a zabezpečení. Předání do USA se opírá o rozhodnutí Evropské komise o odpovídající ochraně (EU-US Data Privacy Framework). Právní základ: oprávněný zájem na provozu a zabezpečení webu (čl. 6 odst. 1 písm. f) GDPR).</li>
     </ul>
 

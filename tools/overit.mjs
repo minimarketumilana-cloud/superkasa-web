@@ -1,4 +1,3 @@
-import { CHAT_STYLE_HASHES } from "./stranky/parts.mjs";
 // Offline kontrola skutečně vygenerovaného webu, bez závislostí a bez přihlášení zákazníků.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -141,15 +140,12 @@ check(headers.includes('Strict-Transport-Security: max-age=31536000') && headers
   for (const u of urls) check(locations.includes(u) || /obchodni-podminky|ochrana-osobnich-udaju/.test(u), `llms.txt: adresa není v sitemap ${u}`);
   check(!/undefined|null|&nbsp;|&amp;|<[a-z]/.test(llms), 'llms.txt: zbytky HTML nebo prázdné hodnoty');
 }
-// Žádné libovolné vložené styly ani skripty; chat má otisk jediného stylu.
+// Žádné libovolné vložené styly ani skripty.
 for (const [file, html] of pages) {
   check(!/\sstyle="/.test(html) && !/<style\b/.test(html), `${file}: vložený styl (style="…" nebo <style>) – použij třídu v css/style.css`);
   const rules = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1].split("; ") ?? [];
   check(!rules.some(rule => rule.includes("unsafe-inline")), `${file}: CSP nesmí povolit libovolný inline obsah`);
-  const chat = html.includes('js/smartsupp-superkasa.js?');
-  const styleRule = rules.find(rule => rule.startsWith("style-src "));
-  check(CHAT_STYLE_HASHES.every(hash => Boolean(styleRule?.includes(hash)) === chat),
-    `${file}: otisk CSS musí být pouze na stránkách s chatem`);
+
 }
 // CSS: přebytečná nebo chybějící složená závorka potichu zahodí pravidlo za ní (6. 11. 2026 tak zmizely mezery oddílů).
 {

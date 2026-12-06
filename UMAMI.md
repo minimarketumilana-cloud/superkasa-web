@@ -1,6 +1,6 @@
 # Volitelné měření návštěvnosti Umami – příprava
 
-**Výchozí stav je vypnuto.** Výchozí sestavení nepřidá analytické prvky, ovládání, síťové požadavky ani povolení v CSP. Tuto větev nenasazovat bez revize. Poradna a pokladna jsou oddělené.
+**Výchozí stav je vypnuto.** Výchozí sestavení nepřidá analytické prvky, ovládání, síťové požadavky ani povolení v CSP. Tuto větev nenasazovat bez revize. Měření nepokrývá aplikaci pokladny.
 
 ## Zapnutí až po schválení
 

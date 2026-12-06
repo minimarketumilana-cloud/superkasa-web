@@ -5,8 +5,8 @@
   const endpoint = "https://gateway.umami.is/api/send";
   const domain = "superkasa.cz";
   const legacyPreference = "sk-umami-consent-v1";
-  const liveConsent = panel?.dataset.skLiveConsent === "v2";
-  const preference = liveConsent ? "sk-umami-consent-v2" : legacyPreference;
+  const newConsentFormat = panel?.dataset.skConsentVersion === "v2";
+  const preference = newConsentFormat ? "sk-umami-consent-v2" : legacyPreference;
   const campaignKey = "sk-umami-campaign-v1";
   const lifetime = 90 * 86400000;
   const campaignLifetime = 30 * 60000;
@@ -25,7 +25,7 @@
   const currentChoice = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(preference));
-      const old = liveConsent && !saved ? JSON.parse(localStorage.getItem(legacyPreference)) : null;
+      const old = newConsentFormat && !saved ? JSON.parse(localStorage.getItem(legacyPreference)) : null;
       const choice = saved || (old?.mode === "deny" ? old : null);
       const age = Date.now() - choice?.time;
       return age >= 0 && age < lifetime && ["allow", "deny"].includes(choice.mode) ? choice.mode : null;
@@ -85,11 +85,7 @@
       viewed = true;
       report();
     }
-    if (liveConsent && tracked) {
-      // A stale page that did not disclose Smartsupp cannot enable it.
-      window.skLivePresenceAllowed = active;
-      window.dispatchEvent(new Event("sk-live-presence-choice"));
-    }
+
   }
   function save(mode) {
     if (mode === "allow" && privacySignal()) return;
@@ -97,7 +93,7 @@
     try {
       const record = JSON.stringify({ mode, time: Date.now() });
       localStorage.setItem(preference, record);
-      if (liveConsent && mode === "deny") localStorage.setItem(legacyPreference, record);
+      if (newConsentFormat && mode === "deny") localStorage.setItem(legacyPreference, record);
     }
     catch {
       deniedHere = true;

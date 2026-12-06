@@ -1,4 +1,3 @@
-import { liveChat } from "./smartsupp.mjs";
 import { umamiConnect, umamiEnabled, umamiFooter, umamiFooterLink, umamiPage, umamiPanel, umamiScript } from "./umami.mjs";
 // Společné části stránek: ikony, karty, hlavička a patička. Výsledkem jsou obyčejné statické HTML soubory.
 import { createHash } from "node:crypto";
@@ -140,21 +139,6 @@ export const CSP = [
   "form-action 'self' https://app.superkasa.cz",
 ].join("; ");
 
-const addOrigins = (csp, rule, origins) => csp.replace(new RegExp(`(${rule} [^;]+)`), "$1 " + origins);
-// Smartsupp skládá CSS z odlišných pravidel Chrome a mobilního WebKitu.
-// Povolené jsou jen přesné otisky z ověřených rámců a mobilního obalu.
-export const CHAT_STYLE_HASHES = [
-  "Iuh2e54XFT46wYhCBusztRWeEelfdgS8615HxMHA1mk=",
-  "uOJb4c/0lZEFVmigTYzNuZgYdnJcdV5CEUQ9ge94A/0=",
-  "5zOdPe5IzXr0ZTrC54ZQ0qNdEiRvRUKz65yjgCzp0bw=",
-].map(hash => "'sha256-" + hash + "'");
-export const CHAT_CSP = addOrigins(addOrigins(addOrigins(addOrigins(CSP,
-  "script-src", "https://www.smartsuppchat.com https://widget-v3.smartsuppcdn.com https://*.smartsuppchat.com https://*.smartsuppcdn.com"),
-  "connect-src", "https://*.smartsuppchat.com https://*.smartsuppcdn.com https://*.smartsupp.com wss://*.smartsupp.com wss://*.smartsuppchat.com"),
-  "style-src", "https://*.smartsuppcdn.com " + CHAT_STYLE_HASHES.join(" ")),
-  "img-src", "https://*.smartsuppcdn.com https://*.smartsuppchat.com") +
-  "; frame-src https://*.smartsuppchat.com https://*.smartsuppcdn.com https://*.smartsupp.com; font-src 'self' https://*.smartsuppcdn.com; media-src 'self' https://*.smartsuppcdn.com";
-
 const P = {
   touch: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/>',
   eet: '<path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A3.75 3.75 0 0 1 17.5 18z"/><path d="m9.5 13 2 2 3.5-3.5"/>',
@@ -282,7 +266,6 @@ export function page(c, { file, title, desc, current, body, noindex = false, can
   const { T, up, lang } = c;
   const L = T.common;
   const configureUmami = umamiPage(file);
-  const configureChat = liveChat(file);
   const target = canonicalPath ?? file;
   const url = pageUrl(lang, target);
   const noindexCanonical = canonicalUrl ?? (canonicalPath ? url : null);
@@ -296,7 +279,7 @@ export function page(c, { file, title, desc, current, body, noindex = false, can
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="${configureChat ? CHAT_CSP : CSP}">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">${lang === "cs" && file === "index.html" ? `
 ${SEZNAM_WMT}` : ""}
@@ -326,8 +309,8 @@ ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternat
 <link rel="stylesheet" href="${up}css/style.css?v=20261206">
 ${fontPreload(lang, up)}
 <script>${INLINE_JS}</script>
-<script src="${up}js/site.js${configureChat ? "?v=5" : ""}" defer></script>
-${configureUmami ? umamiScript(up) : ""}${configureChat ? `<script src="${up}js/smartsupp-superkasa.js?v=5" defer></script>\n` : ""}${ld}</head>
+<script src="${up}js/site.js${configureUmami ? "?v=6" : ""}" defer></script>
+${configureUmami ? umamiScript(up) : ""}${ld}</head>
 <body>
 <a class="skip" href="#obsah">${L.skip}</a>
 <header class="site-header">

@@ -121,10 +121,6 @@ zobrazí kořenovou českou `404.html`.
 Obchodní podmínky a ochrana osobních údajů jsou v konečném znění pro pronájem v prohlížeči (`pages3.mjs`); chybí v nich
 jen kontaktní e-mail (`CONTACT_EMAIL`).
 
-## Poradna
-
-Poradna nabízí automatické odpovědi z připravené nápovědy. Nejde o generativní AI ani živou obsluhu. Text dotazů se neodesílá ani neukládá. Na podporu přejdete pouze kliknutím na odkaz v poradně.
-
 ## Sestavení produkčního webu s měřením
 
 Na tomto webu se nasazují vygenerované soubory z `main`. Pro zachování nasazeného volitelného měření použijte
