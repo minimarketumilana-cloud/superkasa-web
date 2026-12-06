@@ -9,9 +9,9 @@ export const ACQUIRER = "Teya";
 
 /** Klikací blok o terminálu Teya (vede na platebni-terminal.html v jazyce stránky). */
 export const TEYA = {
-  cs: { rateLabel: "platby kartou od", rate: "0,7&nbsp;%", tag: "Platební terminál Teya", items: ["Přímé napojení na Teya", "Částka jde do terminálu sama, bez přepisování", "Spolupracujeme s Teyou"], more: "Vše o platebním terminálu", note: "Přesný poplatek dostanete v nabídce podle obratu." },
-  vi: { rateLabel: "thanh toán thẻ từ", rate: "0,7&nbsp;%", tag: "Máy quẹt thẻ Teya", items: ["Kết nối trực tiếp với Teya", "Số tiền tự chuyển sang máy quẹt thẻ, không cần gõ lại", "Chúng tôi hợp tác với Teya"], more: "Xem chi tiết về máy quẹt thẻ", note: "Phí chính xác có trong báo giá theo doanh thu của bạn." },
-  en: { rateLabel: "card payments from", rate: "0.7%", tag: "Teya card terminal", items: ["Direct connection to Teya", "The amount goes to the terminal by itself – no retyping", "We work with Teya"], more: "All about the card terminal", note: "You get the exact fee in an offer based on your turnover." },
+  cs: { rateLabel: "platby kartou od", rate: "0,7&nbsp;%", tag: "Platební terminál Teya", items: ["Přímé napojení na Teya", "Terminál vám zařídíme, žádost podáme za vás", "Částka jde do terminálu sama, bez přepisování", "Spolupracujeme s Teyou"], more: "Vše o platebním terminálu", note: "Přesný poplatek dostanete v nabídce podle obratu." },
+  vi: { rateLabel: "thanh toán thẻ từ", rate: "0,7&nbsp;%", tag: "Máy quẹt thẻ Teya", items: ["Kết nối trực tiếp với Teya", "Chúng tôi lo máy quẹt thẻ cho bạn, nộp hồ sơ thay bạn", "Số tiền tự chuyển sang máy quẹt thẻ, không cần gõ lại", "Chúng tôi hợp tác với Teya"], more: "Xem chi tiết về máy quẹt thẻ", note: "Phí chính xác có trong báo giá theo doanh thu của bạn." },
+  en: { rateLabel: "card payments from", rate: "0.7%", tag: "Teya card terminal", items: ["Direct connection to Teya", "We arrange the terminal and file the application for you", "The amount goes to the terminal by itself – no retyping", "We work with Teya"], more: "All about the card terminal", note: "You get the exact fee in an offer based on your turnover." },
 };
 export const teyaBox = (lang, cls = "") => {
   const t = TEYA[lang];
@@ -39,13 +39,13 @@ export const TERMINAL = {
     cards: [
       ["wallet", "Bez SuperKasy", "Terminál funguje sám. Částku zadáte na terminálu, zákazník přiloží kartu nebo telefon a je zaplaceno. Pokladnu si můžete nechat tu, kterou máte."],
       ["monitor", "Se SuperKasou", "Kasa pošle částku na terminál sama. Nic nepřepisujete, takže se nespletete, a platba se hned zapíše k účtence."],
-      ["chat", "Vyřídíme to s vámi", "Řeknete nám obor a přibližné tržby kartou. Připravíme nabídku a provedeme vás objednávkou. Česky i vietnamsky."],
+      ["chat", "Zařídíme to za vás", "Řeknete nám obor a přibližné tržby kartou. Připravíme nabídku a žádost u Teya podáme za vás. Česky i vietnamsky."],
     ],
     stepsTitle: "Jak to probíhá",
     steps: [
-      ["Ozvete se nám", "Zavoláte nebo napíšete. Zeptáme se na obor, adresu provozovny a přibližné měsíční tržby kartou."],
+      ["Ozvete se nám", "Zavoláte, napíšete, nebo při registraci SuperKasy zaškrtnete „Chci platební terminál Teya“. Zeptáme se na obor, adresu provozovny a přibližné měsíční tržby kartou."],
       ["Dostanete nabídku", "Uvidíte poplatek z plateb kartou a cenu terminálu. Nic nepodepisujete, dokud s nabídkou nesouhlasíte."],
-      ["Smlouvu uzavřete s poskytovatelem", who((n) => `Podmínky vám přijdou e-mailem od společnosti ${n}. Ověření totožnosti a bankovního účtu uděláte sami, nikdo to za vás vyplnit nesmí.`, "Podmínky vám přijdou e-mailem od poskytovatele platebních služeb. Ověření totožnosti a bankovního účtu uděláte sami, nikdo to za vás vyplnit nesmí.")],
+      ["Smlouvu uzavřete s poskytovatelem", who((n) => `Žádost u společnosti ${n} podáme za vás. Podmínky vám pak přijdou e-mailem přímo od ní. Ověření totožnosti a bankovního účtu uděláte sami, nikdo to za vás vyplnit nesmí.`, "Podmínky vám přijdou e-mailem od poskytovatele platebních služeb. Ověření totožnosti a bankovního účtu uděláte sami, nikdo to za vás vyplnit nesmí.")],
       ["Terminál přijde kurýrem", "Zapnete ho, připojíte k internetu a můžete přijímat karty. Když máte SuperKasu, propojíme ho s ní."],
     ],
     noteTitle: "Kdo platební služby poskytuje",
@@ -64,6 +64,8 @@ export const TERMINAL = {
     ctaTitle: "Chcete nabídku na terminál?",
     ctaText: "Zavolejte nebo napište. Stačí obor, město a přibližné měsíční tržby kartou.",
     mail: "Napsat e-mail",
+    chat: "Napsat do chatu",
+    reach: "Terminál i platební bránu Teya vám zařídíme. Ozvěte se na info@superkasa.cz, na telefon +420&nbsp;608&nbsp;886&nbsp;882, nebo nám nechte zprávu v chatu vpravo dole.",
     mailSubject: "Platební terminál – žádost o nabídku",
   },
   vi: {
@@ -76,13 +78,13 @@ export const TERMINAL = {
     cards: [
       ["wallet", "Không cần SuperKasa", "Máy quẹt thẻ chạy riêng. Bạn nhập số tiền trên máy, khách chạm thẻ hoặc điện thoại là xong. Máy tính tiền cũ vẫn dùng được."],
       ["monitor", "Dùng cùng SuperKasa", "Máy tính tiền tự gửi số tiền sang máy quẹt thẻ. Không phải gõ lại nên không nhầm, và thanh toán được ghi ngay vào hóa đơn."],
-      ["chat", "Chúng tôi làm cùng bạn", "Bạn cho biết ngành hàng và doanh thu thẻ ước tính. Chúng tôi chuẩn bị báo giá và hướng dẫn đặt máy. Bằng tiếng Việt hoặc tiếng Séc."],
+      ["chat", "Chúng tôi lo giúp bạn", "Bạn cho biết ngành hàng và doanh thu thẻ ước tính. Chúng tôi chuẩn bị báo giá và nộp hồ sơ ở Teya thay bạn. Bằng tiếng Việt hoặc tiếng Séc."],
     ],
     stepsTitle: "Các bước",
     steps: [
-      ["Bạn liên hệ", "Gọi điện hoặc viết e-mail. Chúng tôi hỏi ngành hàng, địa chỉ cửa hàng và doanh thu thẻ ước tính mỗi tháng."],
+      ["Bạn liên hệ", "Gọi điện, viết e-mail, hoặc khi đăng ký SuperKasa đánh dấu „Tôi muốn có máy quẹt thẻ Teya“. Chúng tôi hỏi ngành hàng, địa chỉ cửa hàng và doanh thu thẻ ước tính mỗi tháng."],
       ["Bạn nhận báo giá", "Bạn thấy phí trên thanh toán thẻ và giá máy. Chưa đồng ý thì chưa ký gì."],
-      ["Bạn ký hợp đồng với nhà cung cấp", who((n) => `Điều khoản được gửi qua e-mail từ công ty ${n}. Bạn tự xác minh danh tính và tài khoản ngân hàng, không ai được làm thay.`, "Điều khoản được gửi qua e-mail từ nhà cung cấp dịch vụ thanh toán. Bạn tự xác minh danh tính và tài khoản ngân hàng, không ai được làm thay.")],
+      ["Bạn ký hợp đồng với nhà cung cấp", who((n) => `Chúng tôi nộp hồ sơ ở công ty ${n} thay bạn. Sau đó điều khoản được gửi qua e-mail trực tiếp từ họ. Bạn tự xác minh danh tính và tài khoản ngân hàng, không ai được làm thay.`, "Điều khoản được gửi qua e-mail từ nhà cung cấp dịch vụ thanh toán. Bạn tự xác minh danh tính và tài khoản ngân hàng, không ai được làm thay.")],
       ["Máy được giao tận nơi", "Bật máy, nối internet là nhận thẻ được. Nếu bạn dùng SuperKasa, chúng tôi nối máy với máy tính tiền."],
     ],
     noteTitle: "Ai cung cấp dịch vụ thanh toán",
@@ -101,6 +103,8 @@ export const TERMINAL = {
     ctaTitle: "Bạn muốn nhận báo giá máy quẹt thẻ?",
     ctaText: "Hãy gọi điện hoặc viết e-mail. Chỉ cần ngành hàng, thành phố và doanh thu thẻ ước tính mỗi tháng.",
     mail: "Viết e-mail",
+    chat: "Nhắn tin qua chat",
+    reach: "Chúng tôi lo cả máy quẹt thẻ lẫn cổng thanh toán Teya cho bạn. Liên hệ info@superkasa.cz, điện thoại +420&nbsp;608&nbsp;886&nbsp;882, hoặc để lại tin nhắn trong chat ở góc dưới bên phải.",
     mailSubject: "Máy quẹt thẻ – xin báo giá",
   },
   en: {
@@ -113,13 +117,13 @@ export const TERMINAL = {
     cards: [
       ["wallet", "Without SuperKasa", "The terminal works on its own. You key in the amount, the customer taps a card or phone and the payment is done. You can keep the POS you have."],
       ["monitor", "With SuperKasa", "The POS sends the amount to the terminal itself. Nothing is retyped, so there are no mistakes, and the payment is recorded on the receipt straight away."],
-      ["chat", "We do it with you", "Tell us your line of business and rough card turnover. We prepare a quote and walk you through the order. In Czech or Vietnamese."],
+      ["chat", "We arrange it for you", "Tell us your line of business and rough card turnover. We prepare a quote and file the application with Teya for you. In Czech or Vietnamese."],
     ],
     stepsTitle: "How it works",
     steps: [
-      ["You get in touch", "Call or write. We ask about your line of business, the shop address and rough monthly card turnover."],
+      ["You get in touch", "Call, write, or tick “I want a Teya card terminal” when you sign up for SuperKasa. We ask about your line of business, the shop address and rough monthly card turnover."],
       ["You get a quote", "You see the fee on card payments and the terminal price. You sign nothing until you agree with the quote."],
-      ["You sign with the provider", who((n) => `The terms arrive by e-mail from ${n}. You verify your identity and bank account yourself. Nobody may do that for you.`, "The terms arrive by e-mail from the payment service provider. You verify your identity and bank account yourself. Nobody may do that for you.")],
+      ["You sign with the provider", who((n) => `We file the application with ${n} for you. The terms then arrive by e-mail directly from them. You verify your identity and bank account yourself. Nobody may do that for you.`, "The terms arrive by e-mail from the payment service provider. You verify your identity and bank account yourself. Nobody may do that for you.")],
       ["The terminal arrives by courier", "Switch it on, connect it to the internet and you can accept cards. If you use SuperKasa, we connect the two."],
     ],
     noteTitle: "Who provides the payment services",
@@ -138,6 +142,8 @@ export const TERMINAL = {
     ctaTitle: "Want a quote for a terminal?",
     ctaText: "Call or write. Your line of business, town and rough monthly card turnover are enough.",
     mail: "Write an e-mail",
+    chat: "Message us in the chat",
+    reach: "We arrange both the Teya terminal and the Teya payment gateway for you. Write to info@superkasa.cz, call +420&nbsp;608&nbsp;886&nbsp;882, or leave us a message in the chat at the bottom right.",
     mailSubject: "Card terminal – request for a quote",
   },
 };

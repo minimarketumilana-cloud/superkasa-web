@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pfgOMgfVZwm2ODyms34QYW9h8EwicylhV77q5LHK8c0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://app.superkasa.cz https://gateway.umami.is/api/send; base-uri 'self'; form-action 'self' https://app.superkasa.cz">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pfgOMgfVZwm2ODyms34QYW9h8EwicylhV77q5LHK8c0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://app.superkasa.cz; base-uri 'self'; form-action 'self' https://app.superkasa.cz">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A card terminal, with or without SuperKasa – SuperKasa</title>
@@ -33,7 +33,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="../css/style.css?v=20261206f">
+<link rel="stylesheet" href="../css/style.css?v=20261206g">
 <link rel="preload" href="../fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className+=" js"</script>
 <script src="../js/site.js" defer></script>
@@ -67,9 +67,11 @@
   <div class="wrap">
     <h1>A card terminal, even if you do not use SuperKasa</h1>
     <p class="lead">Want to accept cards? We help you get a payment terminal. It works on its own or next to the POS you already have. You do not need SuperKasa.</p>
+    <p class="terminal-reach">We arrange both the Teya terminal and the Teya payment gateway for you. Write to info@superkasa.cz, call +420&nbsp;608&nbsp;886&nbsp;882, or leave us a message in the chat at the bottom right.</p>
     <div class="actions">
       <a class="btn btn-primary" href="tel:+420608886882">Call&nbsp;+420&nbsp;608&nbsp;886&nbsp;882</a>
       <a class="btn btn-ghost" href="mailto:info@superkasa.cz?subject=Card%20terminal%20%E2%80%93%20request%20for%20a%20quote">Write an e-mail</a>
+      <a class="btn btn-ghost" href="kontakt.html" data-sk-chat-open>Message us in the chat</a>
     </div>
   </div>
 </section>
@@ -79,7 +81,7 @@
     <div class="grid grid-3">
       <article class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><rect x="3" y="9" width="18" height="11" rx="2"/><circle cx="16" cy="14.5" r="1.3"/></svg></div><h3>Without SuperKasa</h3><p>The terminal works on its own. You key in the amount, the customer taps a card or phone and the payment is done. You can keep the POS you have.</p></article>
       <article class="card"><div class="ico gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>With SuperKasa</h3><p>The POS sends the amount to the terminal itself. Nothing is retyped, so there are no mistakes, and the payment is recorded on the receipt straight away.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div><h3>We do it with you</h3><p>Tell us your line of business and rough card turnover. We prepare a quote and walk you through the order. In Czech or Vietnamese.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div><h3>We arrange it for you</h3><p>Tell us your line of business and rough card turnover. We prepare a quote and file the application with Teya for you. In Czech or Vietnamese.</p></article>
     </div>
   </div>
 </section>
@@ -88,9 +90,9 @@
   <div class="wrap">
     <div class="section-head"><h2>How it works</h2></div>
     <ol class="steps">
-      <li><strong>You get in touch</strong>Call or write. We ask about your line of business, the shop address and rough monthly card turnover.</li>
+      <li><strong>You get in touch</strong>Call, write, or tick “I want a Teya card terminal” when you sign up for SuperKasa. We ask about your line of business, the shop address and rough monthly card turnover.</li>
       <li><strong>You get a quote</strong>You see the fee on card payments and the terminal price. You sign nothing until you agree with the quote.</li>
-      <li><strong>You sign with the provider</strong>The terms arrive by e-mail from Teya. You verify your identity and bank account yourself. Nobody may do that for you.</li>
+      <li><strong>You sign with the provider</strong>We file the application with Teya for you. The terms then arrive by e-mail directly from them. You verify your identity and bank account yourself. Nobody may do that for you.</li>
       <li><strong>The terminal arrives by courier</strong>Switch it on, connect it to the internet and you can accept cards. If you use SuperKasa, we connect the two.</li>
     </ol>
     <div class="note">
@@ -128,9 +130,11 @@
   <div class="wrap">
     <h2>Want a quote for a terminal?</h2>
     <p>Call or write. Your line of business, town and rough monthly card turnover are enough.</p>
+    <p class="cta-reach">We arrange both the Teya terminal and the Teya payment gateway for you. Write to info@superkasa.cz, call +420&nbsp;608&nbsp;886&nbsp;882, or leave us a message in the chat at the bottom right.</p>
     <div class="actions">
       <a class="btn btn-gold" href="tel:+420608886882">Call&nbsp;+420&nbsp;608&nbsp;886&nbsp;882</a>
       <a class="btn btn-light" href="mailto:info@superkasa.cz?subject=Card%20terminal%20%E2%80%93%20request%20for%20a%20quote">Write an e-mail</a>
+      <a class="btn btn-light" href="kontakt.html" data-sk-chat-open>Message us in the chat</a>
     </div>
   </div>
 </section>
@@ -178,13 +182,12 @@
         <ul>
           <li><a href="obchodni-podminky.html">Terms and Conditions</a></li>
           <li><a href="ochrana-osobnich-udaju.html">Privacy Policy</a></li>
-          <li><a href="ochrana-osobnich-udaju.html#mereni">Website analytics</a></li>
           <li><a href="https://eet.gov.cz/" rel="noopener">EET 2.0 – Financial Administration</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      © 2026 SuperKasa. Operator details are on the Contact page. Optional analytics are available on selected pages.
+      © 2026 SuperKasa. Operator details are on the Contact page. This website uses no cookies or tracking tools.
     </div>
   </div>
 </footer>

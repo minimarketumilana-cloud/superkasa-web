@@ -17,9 +17,11 @@ export const terminal = (c) => {
   <div class="wrap">
     <h1>${t.h1}</h1>
     <p class="lead">${t.lead}</p>
+    <p class="terminal-reach">${t.reach}</p>
     <div class="actions">
       <a class="btn btn-primary" href="tel:+420608886882">${c.T.common.callPhone}</a>${CONTACT_EMAIL ? `
       <a class="btn btn-ghost" href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.mailSubject)}">${t.mail}</a>` : ""}
+      <a class="btn btn-ghost" href="kontakt.html" data-sk-chat-open>${t.chat}</a>
     </div>
   </div>
 </section>
@@ -48,9 +50,11 @@ ${faqSection(t.faqTitle, t.faq)}
   <div class="wrap">
     <h2>${t.ctaTitle}</h2>
     <p>${t.ctaText}</p>
+    <p class="cta-reach">${t.reach}</p>
     <div class="actions">
       <a class="btn btn-gold" href="tel:+420608886882">${c.T.common.callPhone}</a>${CONTACT_EMAIL ? `
       <a class="btn btn-light" href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.mailSubject)}">${t.mail}</a>` : ""}
+      <a class="btn btn-light" href="kontakt.html" data-sk-chat-open>${t.chat}</a>
     </div>
   </div>
 </section>`,

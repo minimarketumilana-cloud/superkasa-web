@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pfgOMgfVZwm2ODyms34QYW9h8EwicylhV77q5LHK8c0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://app.superkasa.cz https://gateway.umami.is/api/send; base-uri 'self'; form-action 'self' https://app.superkasa.cz">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pfgOMgfVZwm2ODyms34QYW9h8EwicylhV77q5LHK8c0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://app.superkasa.cz; base-uri 'self'; form-action 'self' https://app.superkasa.cz">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Platební terminál i bez pokladny SuperKasa – SuperKasa</title>
@@ -33,7 +33,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/style.css?v=20261206f">
+<link rel="stylesheet" href="css/style.css?v=20261206g">
 <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fraunces-latin-ext-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className+=" js"</script>
@@ -68,9 +68,11 @@
   <div class="wrap">
     <h1>Platební terminál, i&nbsp;když nemáte SuperKasu</h1>
     <p class="lead">Chcete přijímat karty? Pomůžeme vám zařídit platební terminál. Funguje samostatně i&nbsp;vedle pokladny, kterou už máte. SuperKasu k&nbsp;němu mít nemusíte.</p>
+    <p class="terminal-reach">Terminál i&nbsp;platební bránu Teya vám zařídíme. Ozvěte se na info@superkasa.cz, na telefon +420&nbsp;608&nbsp;886&nbsp;882, nebo nám nechte zprávu v&nbsp;chatu vpravo dole.</p>
     <div class="actions">
       <a class="btn btn-primary" href="tel:+420608886882">Zavolat&nbsp;+420&nbsp;608&nbsp;886&nbsp;882</a>
       <a class="btn btn-ghost" href="mailto:info@superkasa.cz?subject=Platebn%C3%AD%20termin%C3%A1l%20%E2%80%93%20%C5%BE%C3%A1dost%20o%20nab%C3%ADdku">Napsat e-mail</a>
+      <a class="btn btn-ghost" href="kontakt.html" data-sk-chat-open>Napsat do chatu</a>
     </div>
   </div>
 </section>
@@ -80,7 +82,7 @@
     <div class="grid grid-3">
       <article class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><rect x="3" y="9" width="18" height="11" rx="2"/><circle cx="16" cy="14.5" r="1.3"/></svg></div><h3>Bez SuperKasy</h3><p>Terminál funguje sám. Částku zadáte na terminálu, zákazník přiloží kartu nebo telefon a&nbsp;je zaplaceno. Pokladnu si můžete nechat tu, kterou máte.</p></article>
       <article class="card"><div class="ico gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Se SuperKasou</h3><p>Kasa pošle částku na terminál sama. Nic nepřepisujete, takže se nespletete, a&nbsp;platba se hned zapíše k&nbsp;účtence.</p></article>
-      <article class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div><h3>Vyřídíme to s&nbsp;vámi</h3><p>Řeknete nám obor a&nbsp;přibližné tržby kartou. Připravíme nabídku a&nbsp;provedeme vás objednávkou. Česky i&nbsp;vietnamsky.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div><h3>Zařídíme to za vás</h3><p>Řeknete nám obor a&nbsp;přibližné tržby kartou. Připravíme nabídku a&nbsp;žádost u&nbsp;Teya podáme za vás. Česky i&nbsp;vietnamsky.</p></article>
     </div>
   </div>
 </section>
@@ -89,9 +91,9 @@
   <div class="wrap">
     <div class="section-head"><h2>Jak to probíhá</h2></div>
     <ol class="steps">
-      <li><strong>Ozvete se nám</strong>Zavoláte nebo napíšete. Zeptáme se na obor, adresu provozovny a&nbsp;přibližné měsíční tržby kartou.</li>
+      <li><strong>Ozvete se nám</strong>Zavoláte, napíšete, nebo při registraci SuperKasy zaškrtnete „Chci platební terminál Teya“. Zeptáme se na obor, adresu provozovny a&nbsp;přibližné měsíční tržby kartou.</li>
       <li><strong>Dostanete nabídku</strong>Uvidíte poplatek z&nbsp;plateb kartou a&nbsp;cenu terminálu. Nic nepodepisujete, dokud s&nbsp;nabídkou nesouhlasíte.</li>
-      <li><strong>Smlouvu uzavřete s&nbsp;poskytovatelem</strong>Podmínky vám přijdou e-mailem od společnosti Teya. Ověření totožnosti a&nbsp;bankovního účtu uděláte sami, nikdo to za vás vyplnit nesmí.</li>
+      <li><strong>Smlouvu uzavřete s&nbsp;poskytovatelem</strong>Žádost u&nbsp;společnosti Teya podáme za vás. Podmínky vám pak přijdou e-mailem přímo od ní. Ověření totožnosti a&nbsp;bankovního účtu uděláte sami, nikdo to za vás vyplnit nesmí.</li>
       <li><strong>Terminál přijde kurýrem</strong>Zapnete ho, připojíte k&nbsp;internetu a&nbsp;můžete přijímat karty. Když máte SuperKasu, propojíme ho s&nbsp;ní.</li>
     </ol>
     <div class="note">
@@ -129,9 +131,11 @@
   <div class="wrap">
     <h2>Chcete nabídku na terminál?</h2>
     <p>Zavolejte nebo napište. Stačí obor, město a&nbsp;přibližné měsíční tržby kartou.</p>
+    <p class="cta-reach">Terminál i&nbsp;platební bránu Teya vám zařídíme. Ozvěte se na info@superkasa.cz, na telefon +420&nbsp;608&nbsp;886&nbsp;882, nebo nám nechte zprávu v&nbsp;chatu vpravo dole.</p>
     <div class="actions">
       <a class="btn btn-gold" href="tel:+420608886882">Zavolat&nbsp;+420&nbsp;608&nbsp;886&nbsp;882</a>
       <a class="btn btn-light" href="mailto:info@superkasa.cz?subject=Platebn%C3%AD%20termin%C3%A1l%20%E2%80%93%20%C5%BE%C3%A1dost%20o%20nab%C3%ADdku">Napsat e-mail</a>
+      <a class="btn btn-light" href="kontakt.html" data-sk-chat-open>Napsat do chatu</a>
     </div>
   </div>
 </section>
@@ -179,13 +183,12 @@
         <ul>
           <li><a href="obchodni-podminky.html">Obchodní podmínky</a></li>
           <li><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></li>
-          <li><a href="ochrana-osobnich-udaju.html#mereni">Měření návštěvnosti</a></li>
           <li><a href="https://eet.gov.cz/" rel="noopener">EET&nbsp;2.0 – Finanční správa</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      © 2026 SuperKasa. Údaje o&nbsp;provozovateli najdete na stránce Kontakt. Na vybraných stránkách je volitelné měření návštěvnosti.
+      © 2026 SuperKasa. Údaje o&nbsp;provozovateli najdete na stránce Kontakt. Tento web nepoužívá cookies ani sledovací nástroje.
     </div>
   </div>
 </footer>
