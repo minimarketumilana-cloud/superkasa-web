@@ -8,7 +8,7 @@ export const umamiEnabled = enabled;
 export const umamiConnect = enabled ? " https://gateway.umami.is/api/send" : "";
 const tracked = new Set(["index.html", "obory.html", "cenik.html", "funkce.html", "navody.html", "jak-zacit.html"]);
 export const umamiPage = file => enabled && (tracked.has(file) || file === "ochrana-osobnich-udaju.html");
-export const umamiScript = up => `<script src="${up}js/umami-superkasa.js?v=3" data-site-id="${siteId}" defer></script>\n`;
+export const umamiScript = up => `<script src="${up}js/umami-superkasa.js?v=4" data-site-id="${siteId}" defer></script>\n`;
 const copy = {
   cs: {
     title: "Měření návštěvnosti", intro: "S vaším souhlasem měříme návštěvnost v Umami a ve Smartsuppu vidíme, které stránky si právě prohlížíte. Web i chat fungují bez měření.",

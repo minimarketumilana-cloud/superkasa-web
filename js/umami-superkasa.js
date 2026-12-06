@@ -22,7 +22,6 @@
     [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(value => value === "1" || value === "yes");
   const clearCampaign = () => { try { sessionStorage.removeItem(campaignKey); } catch {} };
   let deniedHere = false;
-  let decidedHere = false;
   const currentChoice = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(preference));
@@ -33,51 +32,6 @@
     } catch { return null; }
   };
   const allowed = () => !deniedHere && !privacySignal() && currentChoice() === "allow";
-  const header = tracked ? document.querySelector(".site-header") : null;
-  let banner;
-  function updateBannerSpace() {
-    const height = banner && !banner.hidden ? Math.ceil(banner.getBoundingClientRect().height) : 0;
-    if (height) document.documentElement.style.setProperty("--sk-umami-space", height + "px");
-    else document.documentElement.style.removeProperty("--sk-umami-space");
-  }
-  function showBanner(show) {
-    if (!header) return;
-    if (show && !banner) {
-      const titleText = panel.querySelector("legend")?.textContent;
-      const intro = panel.querySelector("p");
-      if (!titleText || !intro) return;
-      banner = document.createElement("section");
-      banner.className = "sk-umami-banner";
-      banner.setAttribute("aria-label", titleText);
-      const inner = document.createElement("div");
-      inner.className = "wrap sk-umami-banner-inner";
-      const copy = document.createElement("div");
-      const title = document.createElement("strong");
-      title.textContent = titleText;
-      copy.append(title, intro.cloneNode(true));
-      const actions = document.createElement("div");
-      actions.className = "sk-umami-banner-actions";
-      for (const [i, mode] of ["allow", "deny"].entries()) {
-        const button = document.createElement("button");
-        button.className = "btn btn-ghost";
-        button.type = "button";
-        button.textContent = buttons[i].textContent;
-        button.addEventListener("click", event => { if (event.isTrusted) save(mode); });
-        actions.append(button);
-      }
-      inner.append(copy, actions);
-      banner.append(inner);
-      header.before(banner);
-      // Space for the bottom bar also keeps the mobile menu and chatbot above it.
-      if ("ResizeObserver" in window) new ResizeObserver(updateBannerSpace).observe(banner);
-      else window.addEventListener("resize", updateBannerSpace);
-    }
-    if (!banner) return;
-    const restoreFocus = !show && !banner.hidden && banner.contains(document.activeElement);
-    banner.hidden = !show;
-    updateBannerSpace();
-    if (restoreFocus) header.querySelector(".brand")?.focus({ preventScroll: true });
-  }
   const isCampaign = ({ source, medium, campaign } = {}) =>
     ["facebook", "instagram", "meta"].includes(source) &&
     ["paid_social", "cpc"].includes(medium) &&
@@ -126,7 +80,6 @@
     const active = allowed();
     if (!active) clearCampaign();
     buttons[0].disabled = blocked;
-    showBanner(!blocked && !decidedHere && !currentChoice());
     status.textContent = panel.dataset[blocked ? "blocked" : active ? "active" : "inactive"];
     if (active && !viewed && tracked) {
       viewed = true;
@@ -140,7 +93,6 @@
   }
   function save(mode) {
     if (mode === "allow" && privacySignal()) return;
-    decidedHere = true;
     deniedHere = mode === "deny";
     try {
       const record = JSON.stringify({ mode, time: Date.now() });
