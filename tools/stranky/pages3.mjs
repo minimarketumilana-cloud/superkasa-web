@@ -165,6 +165,7 @@ export const gdpr = {
     <h2>2. Web superkasa.cz</h2>
     <ul>
       ${umamiEnabled ? umamiPrivacy : "<li>Na webu není zapnuté samostatné měření návštěvnosti.</li>"}
+      <li>Po klepnutí na tlačítko chatu se v samostatném okně otevře živý chat poskytovaný společností Smartsupp.com, s.r.o. (na její adrese widget-page.smartsupp.com). Do stránek superkasa.cz se kód Smartsupp nevkládá a před otevřením chatu se nic nenačítá. Pro provoz chatu se zpracují technické údaje (například IP adresa, prohlížeč a identifikátor chatu) a zprávy a údaje, které nám sami předáte; Smartsupp je může uložit pro zachování konverzace. Chat nevyžaduje souhlas s měřením. Právní základ: oprávněný zájem odpovědět na váš dotaz (čl. 6 odst. 1 písm. f) GDPR). Podrobnosti viz <a href="https://help.smartsupp.com/cs/articles/12647741-ochrana-dat-gdpr">ochrana dat Smartsupp</a>.</li>
       <li>Web běží na službě GitHub Pages (GitHub, Inc., USA). Ta technicky zaznamenává přístupy (IP adresu, čas, adresu stránky, údaje o prohlížeči) kvůli provozu a zabezpečení. Předání do USA se opírá o rozhodnutí Evropské komise o odpovídající ochraně (EU-US Data Privacy Framework). Právní základ: oprávněný zájem na provozu a zabezpečení webu (čl. 6 odst. 1 písm. f) GDPR).</li>
     </ul>
 
