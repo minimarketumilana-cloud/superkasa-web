@@ -12,22 +12,22 @@ function storage() {
   const values = new Map();
   return { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key) };
 }
-function fixture({ url = "https://superkasa.cz/" + campaign, local = storage(), session = storage(), nav = {}, siteId = id } = {}) {
+function fixture({ url = "https://superkasa.cz/" + campaign, local = storage(), session = storage(), nav = {}, siteId = id, v2 = false } = {}) {
   const calls = [], events = {}, off = {};
   const button = name => ({ disabled: false, addEventListener: (_, listener) => events[name] = listener });
   const allow = button("yes"), deny = button("no"), status = {};
   const doc = { currentScript: { dataset: { siteId } },
-    querySelector: () => ({ dataset: { active: "active", inactive: "inactive", blocked: "blocked" },
+    querySelector: () => ({ dataset: { skLiveConsent: v2 ? "v2" : "", active: "active", inactive: "inactive", blocked: "blocked" },
       querySelector: name => ({ "[data-sk-umami-yes]": allow, "[data-sk-umami-no]": deny, "[data-sk-umami-status]": status })[name] }),
     addEventListener: (_, cb) => events.click = cb };
-  const ctx = { URLSearchParams, document: doc, location: new URL(url), navigator: nav,
+  const ctx = { URLSearchParams, Event, document: doc, location: new URL(url), navigator: nav,
     fetch: (endpoint, opts) => { calls.push({ endpoint, ...opts, body: JSON.parse(opts.body) }); return Promise.resolve({ ok: true }); },
-    window: { addEventListener: (name, cb) => off[name] = cb }, localStorage: local, sessionStorage: session };
+    window: { dispatchEvent() {}, addEventListener: (name, cb) => off[name] = cb }, localStorage: local, sessionStorage: session };
   runInNewContext(code, ctx);
   const click = (href = "https://app.superkasa.cz/", isTrusted = true) => events.click?.({
     isTrusted, target: { closest: () => ({ href }) }
   });
-  return { calls, local, session, status, allow, yes: (isTrusted = true) => events.yes?.({isTrusted}), no: () => events.no?.({isTrusted: true}), click, off };
+  return { calls, win: ctx.window, local, session, status, allow, yes: (isTrusted = true) => events.yes?.({isTrusted}), no: () => events.no?.({isTrusted: true}), click, off };
 }
 
 test("no pageview or CTA before affirmative, trusted consent; deny stays dark", () => {
@@ -97,4 +97,16 @@ test("privacy only permits choice; log-in, other hosts and nameless configs neve
   }
   const f = fixture({ siteId: "not-an-id" });
   f.yes(); f.click(); assert.equal(f.calls.length, 0);
+});
+
+test("v2 requires a new opt-in; preserves previous refusals and revokes across versions", () => {
+  const previous = fixture(); previous.yes();
+  const next = fixture({v2:true,local:previous.local});
+  assert.equal(next.win.skLivePresenceAllowed,false);
+  assert.equal(next.calls.length,0);
+  next.yes();
+  assert.equal(next.win.skLivePresenceAllowed,true);
+  assert.equal(next.calls.length,1);
+  next.no(); assert.equal(next.win.skLivePresenceAllowed,false);
+  assert.equal(fixture({local:previous.local}).calls.length,0);
 });

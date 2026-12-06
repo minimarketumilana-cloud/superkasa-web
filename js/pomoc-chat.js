@@ -11,11 +11,13 @@
   const launcher = document.createElement("a");
   launcher.dataset.skChatLaunch = "";
   launcher.className = "sk-help-launch";
-  launcher.textContent = label;
+  launcher.setAttribute("aria-label", label);
+  launcher.title = label;
   launcher.dataset.skChatLabel = label;
   launcher.setAttribute("aria-live", "polite");
   launcher.href = home + "kontakt.html";
   document.body.append(launcher);
+  if (typeof window.skSyncChatLauncher === "function") window.skSyncChatLauncher();
   launcher.addEventListener("click", event => {
     if (!event.isTrusted || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (launcher.dataset.skChatFallback === "1") return;

@@ -4,7 +4,9 @@
   const panel = document.querySelector("[data-sk-umami]");
   const endpoint = "https://gateway.umami.is/api/send";
   const domain = "superkasa.cz";
-  const preference = "sk-umami-consent-v1";
+  const legacyPreference = "sk-umami-consent-v1";
+  const liveConsent = panel?.dataset.skLiveConsent === "v2";
+  const preference = liveConsent ? "sk-umami-consent-v2" : legacyPreference;
   const campaignKey = "sk-umami-campaign-v1";
   const lifetime = 90 * 86400000;
   const campaignLifetime = 30 * 60000;
@@ -23,7 +25,9 @@
   let decidedHere = false;
   const currentChoice = () => {
     try {
-      const choice = JSON.parse(localStorage.getItem(preference));
+      const saved = JSON.parse(localStorage.getItem(preference));
+      const old = liveConsent && !saved ? JSON.parse(localStorage.getItem(legacyPreference)) : null;
+      const choice = saved || (old?.mode === "deny" ? old : null);
       const age = Date.now() - choice?.time;
       return age >= 0 && age < lifetime && ["allow", "deny"].includes(choice.mode) ? choice.mode : null;
     } catch { return null; }
@@ -128,12 +132,21 @@
       viewed = true;
       report();
     }
+    if (liveConsent && tracked) {
+      // A stale page that did not disclose Smartsupp cannot enable it.
+      window.skLivePresenceAllowed = active;
+      window.dispatchEvent(new Event("sk-live-presence-choice"));
+    }
   }
   function save(mode) {
     if (mode === "allow" && privacySignal()) return;
     decidedHere = true;
     deniedHere = mode === "deny";
-    try { localStorage.setItem(preference, JSON.stringify({ mode, time: Date.now() })); }
+    try {
+      const record = JSON.stringify({ mode, time: Date.now() });
+      localStorage.setItem(preference, record);
+      if (liveConsent && mode === "deny") localStorage.setItem(legacyPreference, record);
+    }
     catch {
       deniedHere = true;
       try { localStorage.removeItem(preference); } catch {}
@@ -142,7 +155,7 @@
   }
   buttons[0].addEventListener("click", event => { if (event.isTrusted) save("allow"); });
   buttons[1].addEventListener("click", event => { if (event.isTrusted) save("deny"); });
-  window.addEventListener("storage", event => { if (event.key === preference || event.key === null) refresh(); });
+  window.addEventListener("storage", event => { if (event.key === preference || event.key === legacyPreference || event.key === null) refresh(); });
   window.addEventListener("pageshow", refresh);
   document.addEventListener("click", event => {
     if (!event.isTrusted || event.defaultPrevented || file && file !== "index.html") return;

@@ -8,9 +8,10 @@
   inset-inline-end: max(1rem, env(safe-area-inset-right));
   inset-block-end: calc(var(--sk-umami-space, 0px) + max(1rem, env(safe-area-inset-bottom)));
   z-index: 20;
-  min-height: 48px;
-  max-width: calc(100vw - 2rem);
-  padding: .65rem 1rem;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  justify-content: center;
   border: 1px solid var(--plum, #5c1a46);
   border-radius: 999px;
   background: var(--plum, #5c1a46);
@@ -20,6 +21,14 @@
   font-weight: 700;
   cursor: pointer;
 }
+.sk-help-launch::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background: center / contain no-repeat url("../img/chat-bublina.svg");
+}
+.sk-help-launch[aria-busy="true"]::before { opacity: .65; }
+.sk-help-launch[data-sk-chat-fallback="1"]::before { background-image: url("../img/chat-kontakt.svg"); }
 .sk-help-launch:hover { background: var(--plum-dark, #3a0f2c); }
 
 /* Hide the former chat activation form in cached pages. */

@@ -319,8 +319,8 @@ ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternat
 <link rel="stylesheet" href="${up}css/style.css">
 ${fontPreload(lang, up)}
 <script>${INLINE_JS}</script>
-<script src="${up}js/site.js" defer></script>
-${configureUmami ? umamiScript(up) : ""}${configureChat ? `<script src="${up}js/smartsupp-superkasa.js" defer></script>\n` : ""}${ld}</head>
+<script src="${up}js/site.js${configureChat ? "?v=3" : ""}" defer></script>
+${configureUmami ? umamiScript(up) : ""}${configureChat ? `<script src="${up}js/smartsupp-superkasa.js?v=3" defer></script>\n` : ""}${ld}</head>
 <body>
 <a class="skip" href="#obsah">${L.skip}</a>
 <header class="site-header">
