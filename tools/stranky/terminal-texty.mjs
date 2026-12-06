@@ -1,10 +1,30 @@
 // Texty stránky „Platební terminál“ (platebni-terminal.html) ve všech jazycích. Bez importů – čte je i patička.
 // Terminál zprostředkujeme i obchodům, které SuperKasu nemají. Platební služby neposkytuje SuperKasa:
-// smlouvu uzavírá obchodník přímo s poskytovatelem (ACQUIRER). Stránka záměrně neuvádí sazby ani logo poskytovatele –
-// cena je v nabídce podle obratu. Než se cokoli z toho změní, ověřit proti partnerské smlouvě.
+// smlouvu uzavírá obchodník přímo s poskytovatelem (ACQUIRER). Přesná cena je v nabídce podle obratu.
+// 6. 12. 2026 majitel: jmenovat Teyu, uvádět „od 0,7 %“ a přímé napojení kasy na terminál (blok TEYA níže na úvodu,
+// v ceníku a v článku pro vietnamské obchody). Sazbu a použití jména udržovat v souladu s partnerskou smlouvou.
 
 /** Jméno poskytovatele platebních služeb. Prázdné = stránka ho nejmenuje („licencovaný poskytovatel“). */
-export const ACQUIRER = "";
+export const ACQUIRER = "Teya";
+
+/** Klikací blok o terminálu Teya (vede na platebni-terminal.html v jazyce stránky). */
+export const TEYA = {
+  cs: { rateLabel: "platby kartou od", rate: "0,7&nbsp;%", tag: "Platební terminál Teya", items: ["Přímé napojení na Teya", "Částka jde do terminálu sama, bez přepisování", "Spolupracujeme s Teyou"], more: "Vše o platebním terminálu", note: "Přesný poplatek dostanete v nabídce podle obratu." },
+  vi: { rateLabel: "thanh toán thẻ từ", rate: "0,7&nbsp;%", tag: "Máy quẹt thẻ Teya", items: ["Kết nối trực tiếp với Teya", "Số tiền tự chuyển sang máy quẹt thẻ, không cần gõ lại", "Chúng tôi hợp tác với Teya"], more: "Xem chi tiết về máy quẹt thẻ", note: "Phí chính xác có trong báo giá theo doanh thu của bạn." },
+  en: { rateLabel: "card payments from", rate: "0.7%", tag: "Teya card terminal", items: ["Direct connection to Teya", "The amount goes to the terminal by itself – no retyping", "We work with Teya"], more: "All about the card terminal", note: "You get the exact fee in an offer based on your turnover." },
+};
+export const teyaBox = (lang, cls = "") => {
+  const t = TEYA[lang];
+  return `<a class="teya-box${cls ? " " + cls : ""}" href="platebni-terminal.html">
+  <span class="teya-rate"><small>${t.rateLabel}</small>${t.rate}</span>
+  <span class="teya-body">
+    <span class="teya-tag">${t.tag}</span>
+    <span class="teya-list">${t.items.map((x) => `<span>${x}</span>`).join("")}</span>
+    <span class="teya-more">${t.more}</span>
+    <span class="teya-note">${t.note}</span>
+  </span>
+</a>`;
+};
 
 const who = (named, generic) => (ACQUIRER ? named(ACQUIRER) : generic);
 

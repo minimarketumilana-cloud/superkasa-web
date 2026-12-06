@@ -60,9 +60,9 @@ if (only !== "og") {
 
 /** Náhled pro sdílení: [nadpis, podnadpis, patička, velikost písma nadpisu]. */
 const OG = {
-  cs: ["Pokladna pro obchody,<br>gastro a služby", "EET 2.0 · dotyková obrazovka · sklad a cenovky", "superkasa.cz · 149 Kč měsíčně s DPH · 10 dní zdarma", 62],
-  vi: ["Máy tính tiền cho cửa hàng,<br>quán ăn và dịch vụ", "EET 2.0 · màn hình cảm ứng · kho và nhãn giá", "superkasa.cz · 149 Kč/tháng gồm DPH · 10 ngày miễn phí", 54],
-  en: ["POS for shops,<br>food service and services", "EET 2.0 · touchscreen · stock and price labels", "superkasa.cz · CZK 149 a month incl. VAT · 10 days free", 62],
+  cs: ["Pokladna pro obchody,<br>gastro a služby", "EET 2.0 · dotyková obrazovka · sklad a cenovky", "superkasa.cz · 99 Kč měsíčně s DPH · 30 dní zdarma", 62],
+  vi: ["Máy tính tiền cho cửa hàng,<br>quán ăn và dịch vụ", "EET 2.0 · màn hình cảm ứng · kho và nhãn giá", "superkasa.cz · 99 Kč/tháng gồm DPH · 30 ngày miễn phí", 54],
+  en: ["POS for shops,<br>food service and services", "EET 2.0 · touchscreen · stock and price labels", "superkasa.cz · CZK 99 a month incl. VAT · 30 days free", 62],
 };
 for (const [lang, [h, sub, foot, size]] of Object.entries(OG)) {
   const png = render(`

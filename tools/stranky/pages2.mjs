@@ -2,6 +2,7 @@
 import { CONTACT_EMAIL, DEMO_URL, LOGIN_LIVE, ORG, ORG_ID, PROVIDER, REGISTER_URL, SITE, card, googleSignupBtn, cta, faqLd, faqSection, icon, plain, software } from "./parts.mjs";
 import { pageUrl } from "./i18n.mjs";
 import { FEATURE_ORDER } from "./obory.mjs";
+import { teyaBox } from "./terminal-texty.mjs";
 
 /** Počet ikon musí sedět s počtem karet v textech – jinak by se karta potichu nevykreslila. */
 const cards = (icons, texts) => {
@@ -97,6 +98,7 @@ export const cenik = (c) => {
       </article>`).join("")}
     </div>
     <p class="pay-foot">${t.pay.foot}${LOGIN_LIVE ? ` <a href="${DEMO_URL}">${c.T.common.demoBtn}</a>` : ""}</p>
+    ${teyaBox(c.lang, "teya-wide")}
 
     <div class="card pay-every">
       <h2>${t.everyTitle}</h2>
@@ -188,13 +190,19 @@ export const cenik = (c) => {
 
 <section class="section">
   <div class="wrap">
-    <div class="grid grid-2">
+    <div class="grid grid-3">
       <article class="card">
         ${icon("clock")}
         <h3>${t.trial[0]}</h3>
         <p>${t.trial[1]}</p>
         <p>${t.trial[2]}</p>
         <div class="actions u-mt-8">${LOGIN_LIVE ? `<a class="btn btn-gold" href="${REGISTER_URL}">${c.T.common.registerBtn}</a>` : ""}<a class="btn btn-ghost" href="jak-zacit.html">${c.T.login.pcBtn}</a></div>
+      </article>
+      <article class="card" id="zaruka">
+        ${icon("undo")}
+        <h3>${t.guarantee[0]}</h3>
+        <p>${t.guarantee[1]}</p>
+        <p class="small">${t.guarantee[2]}</p>
       </article>
       <article class="card">
         ${icon("shield")}
