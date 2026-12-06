@@ -46,7 +46,7 @@ for (const [file, html] of pages) {
         const nodes = data['@graph'] ?? [data];
         const byId = id => nodes.find(n => n['@id'] === `${site}/#${id}`);
         const org = byId('organization');
-        check(org?.name === 'SuperKasa' && org?.legalName === 'Thanh Lam Nguyen', `${file}: chybí identita provozovatele`);
+        check(org?.name === 'SuperKasa' && !('legalName' in org), `${file}: identita webu SuperKasa (jméno provozovatele jen na Kontaktu a v podmínkách)`);
         check(org?.identifier?.value === '14161648', `${file}: nesprávné IČO`);
         check(org?.logo?.url === `${site}/img/logo.png`, `${file}: nesjednocené logo`);
         check(byId('website')?.url === `${site}/`, `${file}: nestabilní URL WebSite`);

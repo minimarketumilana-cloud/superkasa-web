@@ -473,7 +473,6 @@ export const kontakt = (c) => {
   <div class="wrap">
     <h2>${t.entityTitle}</h2>
     <p class="lead-sm">${c.T.index.ldDesc}</p>
-    <p>${t.makerTitle}: ${PROVIDER.name}, IČO ${PROVIDER.ico}.</p>
     <div class="actions">
       <a class="btn btn-ghost" href="funkce.html">${c.T.common.nav[2]}</a>
       <a class="btn btn-ghost" href="cenik.html">${c.T.common.nav[3]}</a>

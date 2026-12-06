@@ -42,7 +42,7 @@ export default {
     docOp: "Điều khoản kinh doanh",
     docGdpr: "Bảo vệ dữ liệu cá nhân",
     docEet: "EET 2.0 – Finanční správa (Cục Thuế Séc)",
-    footBottom: "© 2026 Thanh Lam Nguyen, IČO 14161648, địa điểm kinh doanh 1. května 117/141, 725 25 Ostrava, cá nhân kinh doanh theo Luật kinh doanh Séc (živnostenský zákon), đã đăng ký trong Sổ đăng ký kinh doanh (živnostenský rejstřík). Trang web này không dùng cookie hay công cụ theo dõi.",
+    footBottom: "© 2026 SuperKasa. Thông tin về nhà cung cấp có tại trang Liên hệ. Trang web này không dùng cookie hay công cụ theo dõi.",
     call: "Gọi&nbsp;điện",
     callPhone: `Gọi&nbsp;${PHONE}`,
     showPricing: "Xem bảng giá",
@@ -466,7 +466,7 @@ export default {
 
   kontakt: {
     title: "Liên hệ – SuperKasa",
-    desc: "Liên hệ nhà sản xuất máy tính tiền SuperKasa: Thanh Lam Nguyen, IČO (mã số doanh nghiệp) 14161648, 1. května 117/141, 725 25 Ostrava, ĐT +420 608 886 882.",
+    desc: "Liên hệ SuperKasa: điện thoại +420 608 886 882, email info@superkasa.cz và thông tin về nhà cung cấp.",
     h1: "Liên hệ",
     lead: "Chúng tôi sẵn lòng tư vấn chọn gói, thiết bị cho máy tính tiền và cùng bạn thiết lập qua điện thoại – bằng tiếng Việt hoặc tiếng Séc.",
     phone: "Điện thoại",

@@ -42,7 +42,7 @@ export default {
     docOp: "Terms and Conditions",
     docGdpr: "Privacy Policy",
     docEet: "EET 2.0 – Financial Administration",
-    footBottom: "© 2026 Thanh Lam Nguyen, IČO 14161648, place of business 1. května 117/141, 725 25 Ostrava, a sole trader under the Czech Trade Licensing Act, registered in the Trade Register (živnostenský rejstřík). This website uses no cookies or tracking tools.",
+    footBottom: "© 2026 SuperKasa. Operator details are on the Contact page. This website uses no cookies or tracking tools.",
     call: "Call",
     callPhone: `Call&nbsp;${PHONE}`,
     showPricing: "See pricing",
@@ -466,7 +466,7 @@ export default {
 
   kontakt: {
     title: "Contact – SuperKasa",
-    desc: "Contact the maker of the SuperKasa POS: Thanh Lam Nguyen, IČO 14161648, 1. května 117/141, 725 25 Ostrava, tel. +420 608 886 882.",
+    desc: "Contact SuperKasa: phone +420 608 886 882, e-mail info@superkasa.cz and operator details.",
     h1: "Contact",
     lead: "We're happy to help you choose a plan and POS equipment and to set everything up by phone – in Czech or Vietnamese.",
     phone: "Phone",

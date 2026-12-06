@@ -64,7 +64,6 @@ export const ORG = {
   "@type": "Organization",
   "@id": ORG_ID,
   name: "SuperKasa",
-  legalName: PROVIDER.name,
   url: `${SITE}/`,
   logo: { "@type": "ImageObject", "@id": `${SITE}/#logo`, url: `${SITE}/img/logo.png` },
   image: `${SITE}/img/logo.png`,

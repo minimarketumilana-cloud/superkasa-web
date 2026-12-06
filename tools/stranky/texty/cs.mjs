@@ -44,7 +44,7 @@ export default {
     docOp: "Obchodní podmínky",
     docGdpr: "Ochrana osobních údajů",
     docEet: "EET 2.0 – Finanční správa",
-    footBottom: "© 2026 Thanh Lam Nguyen, IČO 14161648, místo podnikání 1. května 117/141, 725 25 Ostrava, fyzická osoba podnikající podle živnostenského zákona, zapsaná v živnostenském rejstříku. Tento web nepoužívá cookies ani sledovací nástroje.",
+    footBottom: "© 2026 SuperKasa. Údaje o provozovateli najdete na stránce Kontakt. Tento web nepoužívá cookies ani sledovací nástroje.",
     call: "Zavolat",
     callPhone: `Zavolat&nbsp;${PHONE}`,
     showPricing: "Zobrazit ceník",
@@ -471,7 +471,7 @@ export default {
 
   kontakt: {
     title: "Kontakt – SuperKasa",
-    desc: "Kontakt na výrobce pokladny SuperKasa: Thanh Lam Nguyen, IČO 14161648, 1. května 117/141, 725 25 Ostrava, tel. +420 608 886 882.",
+    desc: "Kontakt na pokladnu SuperKasa: telefon +420 608 886 882, e-mail info@superkasa.cz a údaje o provozovateli.",
     h1: "Kontakt",
     lead: "Rádi poradíme s výběrem tarifu, vybavením pokladny i s nastavením po telefonu – česky i vietnamsky.",
     phone: "Telefon",
