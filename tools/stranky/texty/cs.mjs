@@ -330,6 +330,8 @@ export default {
     addonsTitle: "Placené doplňky",
     addonsLead: "Tarif obsahuje všechno pro běžný prodej. Když potřebujete víc, přidáte si jen ten doplněk, který opravdu využijete – za stejnou cenu ve všech oborech.",
     trialAddons: ["Ve zkoušce zdarma", "V 10denní zkoušce si vyzkoušíte všechny doplňky zdarma. Bez závazku – platí se jen to, co zapnete, a doplněk můžete kdykoli zase vypnout.", "Doplňky zapnete ve Správě → Systém → Funkce pokladny. Po zkoušce si je vyberete při placení (Zaplatit v liště nahoře nebo Správa → Systém → Licence a tarif) a zaplatíte jedním QR kódem spolu s tarifem. Když doplněk přidáte během zaplaceného období, doplatíte jen zbytek období."],
+    komplet: ["Komplet za 100 Kč", "Doplňky dohromady platíte nejvýš 100 Kč měsíčně (1 000 Kč ročně). Všechny doplňky s tarifem tak vyjdou na 199 Kč měsíčně nebo 1 990 Kč ročně včetně DPH. Jeden doplněk stojí dál svou cenu.", "V okně Zaplatit stačí klepnout na Komplet: všechny doplňky za 100 Kč."],
+    services: 'Kasu vám i nastavíme: <a href="spusteni-na-klic.html">Spuštění na klíč</a> od 990 Kč. Tiskárny a hotové sestavy najdete v <a href="prislusenstvi.html">Příslušenství</a>.',
     addonsNote: "Ceny jsou měsíčně včetně DPH a platí k tarifu (99 Kč). Ročně platíte za doplněk 10 měsíců. Prodej Na místě / S sebou a evidence spropitného jsou v tarifech zdarma, nejsou to placené doplňky. Doplňky lze používat jen v pronájmu, ke koupené licenci je přidat nejde.",
     compareTitle: "Srovnání tarifů",
     compareLead: "Všechny tarify stojí stejně – 99 Kč měsíčně nebo 990 Kč ročně včetně DPH.",

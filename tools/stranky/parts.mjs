@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { LANG_INFO, LANGS, SITE, langHref, pageUrl } from "./i18n.mjs";
 import { TERMINAL } from "./terminal-texty.mjs";
 import { PERIFERIE } from "./periferie-texty.mjs";
+import { PARTNERI_NAV, SLUZBY } from "./sluzby-texty.mjs";
 export { SITE };
 export const INLINE_JS = 'document.documentElement.className+=" js"';
 
@@ -349,6 +350,8 @@ ${configureUmami ? umamiPanel(lang, file) + "\n" : ""}</main>
           ${NAV_FILES.map((href, i) => `<li><a href="${href}">${L.nav[i]}</a></li>`).join("\n          ")}
           <li><a href="platebni-terminal.html">${TERMINAL[lang].nav}</a></li>
           <li><a href="prislusenstvi.html">${PERIFERIE[lang].nav}</a></li>
+          <li><a href="spusteni-na-klic.html">${SLUZBY[lang].nav}</a></li>
+          <li><a href="partneri.html">${PARTNERI_NAV[lang]}</a></li>
           <li><a href="${DEMO_URL}">${L.demoLink}</a></li>
         </ul>
       </div>

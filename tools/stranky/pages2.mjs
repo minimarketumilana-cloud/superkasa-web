@@ -127,6 +127,12 @@ export const cenik = (c) => {
     </div>
     <div class="grid grid-3">
       ${ADDONS.map(addonCard).join("")}
+      <article class="card plan feat">
+        ${icon("star", "gold")}
+        <h3>${t.komplet[0]}</h3>
+        <p class="who">${t.komplet[1]}</p>
+        <p class="plan-obory">${t.komplet[2]}</p>
+      </article>
       <article class="card plan u-bg-cream">
         ${icon("clock")}
         <h3>${t.trialAddons[0]}</h3>
@@ -135,6 +141,7 @@ export const cenik = (c) => {
       </article>
     </div>
     <p class="small mt-1">${t.addonsNote}</p>
+    <p class="small">${t.services}</p>
   </div>
 </section>
 

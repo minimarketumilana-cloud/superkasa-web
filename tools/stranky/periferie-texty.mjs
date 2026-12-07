@@ -3,7 +3,9 @@
 // Nabídka obsahuje jen vybavení, které SuperKasa opravdu podporuje (ověřeno v kódu pokladny 6. 12. 2026:
 // src/domain/printers.ts, public/js/devprint.js, public/js/labels.js, public/js/display.js, src/legal/vaha).
 // Konkrétní modely, ceny ani dodavatele si nevymýšlíme. Dokud majitel nedoplní `model` a `price`, karta ukazuje
-// obecný popis a „Cena na dotaz“. Prodej neprobíhá na webu: zákazník pošle nezávaznou poptávku e-mailem
+// obecný popis a „Cena na dotaz“. Ceny s modelem (8. 12. 2026) jsou veřejné ceny velkoobchodu Satomar se 21 % DPH
+// zaokrouhlené na desetikoruny, sestavy podle kalkulace ze 7. 12. (side-session-notes CENIK-BISTRO-SATOMAR.md).
+// Zboží se objednává až po potvrzení nabídky zákazníkem a před odesláním se zkouší se SuperKasou. Prodej neprobíhá na webu: zákazník pošle nezávaznou poptávku e-mailem
 // (js/prislusenstvi.js sestaví zprávu na CONTACT_EMAIL) a nabídku s cenou, dopravou a platbou dostane od nás.
 //
 // JAK DOPLNIT PRODUKT (majitel):
@@ -21,8 +23,8 @@ export const PRODUKTY = [
   {
     id: "tiskarna-80",
     icon: "printer",
-    model: "",
-    price: null,
+    model: "Sunmi NT320",
+    price: 5390,
     img: "",
     text: {
       cs: {
@@ -129,8 +131,8 @@ export const PRODUKTY = [
   {
     id: "zasuvka",
     icon: "cash",
-    model: "",
-    price: null,
+    model: "Partner CB-410",
+    price: 2420,
     img: "",
     text: {
       cs: {
@@ -236,6 +238,64 @@ export const PRODUKTY = [
   },
 ];
 
+/** Hotové sestavy (nahoře na stránce). Stejný tvar jako PRODUKTY. */
+export const SESTAVY = [
+  {
+    id: "sada-tiskarna-zasuvka",
+    icon: "printer",
+    model: "Sunmi NT320 + Partner CB-410",
+    price: 7790,
+    img: "",
+    text: {
+      cs: {
+        name: "Tiskárna a zásuvka",
+        sub: "K počítači nebo tabletu, který už u kasy máte.",
+        points: ["Tiskárna účtenek 80 mm Sunmi NT320, USB i síť, příkazy ESC/POS", "Pokladní zásuvka Partner CB-410 zapojená do tiskárny", "Před odesláním sestavu vyzkoušíme se SuperKasou"],
+        fit: "Večerka, obchod nebo bistro s vlastním počítačem",
+      },
+      vi: {
+        name: "Máy in và ngăn kéo đựng tiền",
+        sub: "Cho máy tính hoặc máy tính bảng bạn đã có ở quầy.",
+        points: ["Máy in hóa đơn 80 mm Sunmi NT320, USB và mạng, lệnh ESC/POS", "Ngăn kéo đựng tiền Partner CB-410 cắm vào máy in", "Trước khi gửi, chúng tôi thử bộ thiết bị với SuperKasa"],
+        fit: "Cửa hàng tạp hóa, cửa hàng hoặc quán ăn đã có máy tính",
+      },
+      en: {
+        name: "Printer and cash drawer",
+        sub: "For the computer or tablet you already have at the till.",
+        points: ["Sunmi NT320 80 mm receipt printer, USB and network, ESC/POS commands", "Partner CB-410 cash drawer plugged into the printer", "We test the set with SuperKasa before shipping"],
+        fit: "Convenience store, shop or bistro with its own computer",
+      },
+    },
+  },
+  {
+    id: "sada-kompletni-kasa",
+    icon: "touch",
+    model: "iMin Swan 2 15,6″ + Sunmi NT320 + Partner CB-410",
+    price: 24990,
+    img: "",
+    text: {
+      cs: {
+        name: "Kompletní kasa včetně licence",
+        sub: "Dotyková pokladna, tiskárna a zásuvka. Koupená licence SuperKasa (2 990 Kč) je v ceně.",
+        points: ["iMin Swan 2: dotyková obrazovka 15,6″ na stojanu, Android s Google Play", "Tiskárna účtenek 80 mm Sunmi NT320 a zásuvka Partner CB-410", "Licence SuperKasa bez časového omezení, 2 roky nových funkcí", "Před odesláním sestavu vyzkoušíme se SuperKasou"],
+        fit: "Bistro, kavárna nebo obchod bez počítače u kasy",
+      },
+      vi: {
+        name: "Trọn bộ máy tính tiền kèm bản quyền",
+        sub: "Máy tính tiền cảm ứng, máy in và ngăn kéo. Đã gồm bản quyền SuperKasa mua đứt (2 990 Kč).",
+        points: ["iMin Swan 2: màn hình cảm ứng 15,6″ có chân đế, Android có Google Play", "Máy in hóa đơn 80 mm Sunmi NT320 và ngăn kéo Partner CB-410", "Bản quyền SuperKasa không giới hạn thời gian, 2 năm tính năng mới", "Trước khi gửi, chúng tôi thử bộ thiết bị với SuperKasa"],
+        fit: "Quán ăn, quán cà phê hoặc cửa hàng chưa có máy tính ở quầy",
+      },
+      en: {
+        name: "Complete till including licence",
+        sub: "Touch POS, printer and cash drawer. A purchased SuperKasa licence (CZK 2,990) is included.",
+        points: ["iMin Swan 2: 15.6″ touch screen on a stand, Android with Google Play", "Sunmi NT320 80 mm receipt printer and Partner CB-410 cash drawer", "SuperKasa licence with no time limit, 2 years of new features", "We test the set with SuperKasa before shipping"],
+        fit: "Bistro, café or shop without a computer at the till",
+      },
+    },
+  },
+];
+
 export const PERIFERIE = {
   cs: {
     nav: "Příslušenství",
@@ -244,6 +304,8 @@ export const PERIFERIE = {
     h1: "Příslušenství k pokladně",
     lead: "Tiskárny, čtečky, zásuvky a další vybavení, které se SuperKasou funguje. Vyberte, co potřebujete, a pošlete nezávaznou poptávku. Ozveme se s cenou a dostupností.",
     chips: ["Jen vybavení, které kasa podporuje", "Nezávazně, nic neplatíte předem", "Poradíme česky i vietnamsky"],
+    setsTitle: "Hotové sestavy",
+    setsLead: "Vyzkoušené sestavy za konečnou cenu včetně DPH. Zboží objednáme až po vašem potvrzení nabídky a před odesláním ho vyzkoušíme se SuperKasou.",
     gridTitle: "Vybavení ke kase",
     gridLead: "U každé položky je, co musí umět, aby s kasou fungovala. Konkrétní model doporučíme podle toho, na čem kasu používáte.",
     askPrice: "Cena na dotaz",
@@ -286,7 +348,7 @@ export const PERIFERIE = {
     own: 'Nemusíte kupovat u nás. Funguje i vybavení odjinud, když splňuje požadavky z karet výše. Postup připojení je v návodu <a href="tiskarna-ctecka-zasuvka.html">Pokladní tiskárna, čtečka a zásuvka</a>. Když si nejste jistí, pošlete nám název modelu a ověříme to.',
     faqTitle: "Časté otázky",
     faq: [
-      ["Proč u vybavení není cena?", "Ceny a dostupnost tiskáren a dalšího vybavení se mění. Aktuální cenu pošleme v nabídce podle toho, co si vyberete."],
+      ["Proč u některého vybavení není cena?", "U položek s modelem je konečná cena včetně DPH. U ostatních se ceny a dostupnost mění, a proto cenu pošleme v nabídce podle toho, co si vyberete. Doprava je v nabídce zvlášť."],
       ["Zavazuje mě poptávka k nákupu?", "Ne. Poptávka je nezávazná a nic se neplatí předem. Nákup potvrdíte až v odpovědi na naši nabídku."],
       ["Musím vybavení koupit u vás?", 'Ne. Vybavení není v ceně tarifu a můžete ho mít odkudkoli. Jen musí umět to, co je u položky napsané. Postup je v návodu <a href="tiskarna-ctecka-zasuvka.html">Pokladní tiskárna, čtečka a zásuvka</a>.'],
       ["Funguje se SuperKasou i štítková tiskárna Zebra, Brother nebo Dymo?", "Na štítkovou tiskárnu s vlastním ovladačem ve Windows jde tisknout cenovky přes okno tisku. Účtenky se na ni netisknou, na ty je potřeba pokladní tiskárna s příkazy ESC/POS."],
@@ -302,6 +364,8 @@ export const PERIFERIE = {
     h1: "Phụ kiện cho máy tính tiền",
     lead: "Máy in, máy quét, ngăn kéo đựng tiền và các thiết bị khác dùng được với SuperKasa. Chọn thứ bạn cần và gửi yêu cầu báo giá không ràng buộc. Chúng tôi sẽ báo giá và tình trạng hàng.",
     chips: ["Chỉ thiết bị máy tính tiền hỗ trợ", "Không ràng buộc, không trả trước", "Tư vấn bằng tiếng Việt và tiếng Séc"],
+    setsTitle: "Bộ thiết bị trọn gói",
+    setsLead: "Các bộ đã thử, giá cuối cùng đã gồm VAT. Chúng tôi chỉ đặt hàng sau khi bạn xác nhận báo giá và thử với SuperKasa trước khi gửi.",
     gridTitle: "Thiết bị cho quầy thu ngân",
     gridLead: "Mỗi mục ghi rõ thiết bị cần có những gì để chạy với máy tính tiền. Chúng tôi sẽ gợi ý mẫu cụ thể theo thiết bị bạn đang dùng.",
     askPrice: "Giá theo yêu cầu",
@@ -344,7 +408,7 @@ export const PERIFERIE = {
     own: 'Bạn không cần mua của chúng tôi. Thiết bị mua ở nơi khác cũng dùng được nếu đáp ứng yêu cầu ở các thẻ phía trên. Cách kết nối có trong hướng dẫn <a href="tiskarna-ctecka-zasuvka.html">Máy in hóa đơn, máy quét mã và ngăn kéo đựng tiền</a>. Nếu chưa chắc, hãy gửi tên mẫu máy, chúng tôi sẽ kiểm tra.',
     faqTitle: "Câu hỏi thường gặp",
     faq: [
-      ["Tại sao thiết bị không ghi giá?", "Giá và tình trạng hàng của máy in và các thiết bị khác thay đổi. Chúng tôi gửi giá hiện tại trong báo giá theo thứ bạn chọn."],
+      ["Tại sao một số thiết bị không ghi giá?", "Các mục có ghi mẫu máy là giá cuối cùng đã gồm VAT. Với các mục khác, giá và tình trạng hàng thay đổi, vì vậy chúng tôi gửi giá trong báo giá theo thứ bạn chọn. Phí vận chuyển ghi riêng trong báo giá."],
       ["Gửi yêu cầu có bắt buộc phải mua không?", "Không. Yêu cầu không ràng buộc và không phải trả trước. Bạn chỉ xác nhận mua khi trả lời báo giá của chúng tôi."],
       ["Tôi có phải mua thiết bị của các bạn không?", 'Không. Thiết bị không nằm trong giá gói và bạn có thể mua ở bất kỳ đâu. Chỉ cần thiết bị làm được những gì ghi ở từng mục. Cách làm có trong hướng dẫn <a href="tiskarna-ctecka-zasuvka.html">Máy in hóa đơn, máy quét mã và ngăn kéo đựng tiền</a>.'],
       ["Máy in tem Zebra, Brother hoặc Dymo có dùng được với SuperKasa không?", "Với máy in tem có driver riêng trên Windows, bạn in được nhãn giá qua cửa sổ in. Hóa đơn thì không in ra máy đó được, cần máy in hóa đơn có lệnh ESC/POS."],
@@ -360,6 +424,8 @@ export const PERIFERIE = {
     h1: "Accessories for your till",
     lead: "Printers, scanners, cash drawers and other equipment that works with SuperKasa. Pick what you need and send a no-obligation enquiry. We reply with the price and availability.",
     chips: ["Only equipment the till supports", "No obligation, nothing paid upfront", "Help in Czech and Vietnamese"],
+    setsTitle: "Ready-made sets",
+    setsLead: "Tested sets at a final price including VAT. We order the goods only after you confirm our offer and test them with SuperKasa before shipping.",
     gridTitle: "Equipment for the till",
     gridLead: "Each item says what it must support to work with the till. We recommend a specific model based on the device you run the till on.",
     askPrice: "Price on request",
@@ -402,7 +468,7 @@ export const PERIFERIE = {
     own: 'You do not have to buy from us. Equipment from elsewhere works too, as long as it meets the requirements on the cards above. How to connect it is in the guide <a href="tiskarna-ctecka-zasuvka.html">Receipt printer, barcode scanner and cash drawer</a>. If you are not sure, send us the model name and we will check.',
     faqTitle: "Frequently asked questions",
     faq: [
-      ["Why is there no price on the equipment?", "Prices and availability of printers and other equipment change. We send the current price in an offer based on what you choose."],
+      ["Why do some items have no price?", "Items with a model show the final price including VAT. For the others, prices and availability change, so we send the price in an offer based on what you choose. Shipping is listed separately in the offer."],
       ["Does an enquiry commit me to buy?", "No. The enquiry is non-binding and nothing is paid upfront. You confirm a purchase only when you reply to our offer."],
       ["Do I have to buy the equipment from you?", 'No. Equipment is not included in the plan price and you can get it anywhere. It just has to support what is listed for each item. See the guide <a href="tiskarna-ctecka-zasuvka.html">Receipt printer, barcode scanner and cash drawer</a>.'],
       ["Does a Zebra, Brother or Dymo label printer work with SuperKasa?", "With its own Windows driver, a label printer prints price labels through the print window. Receipts do not print on it; for those you need a receipt printer with ESC/POS commands."],

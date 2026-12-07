@@ -326,6 +326,8 @@ export default {
     addonsTitle: "Tiện ích trả thêm",
     addonsLead: "Gói đã có mọi thứ cho việc bán hàng thông thường. Khi cần nhiều hơn, bạn chỉ thêm đúng tiện ích mình thật sự dùng – cùng một giá cho mọi ngành hàng.",
     trialAddons: ["Miễn phí khi dùng thử", "Trong 10 ngày dùng thử, bạn dùng thử tất cả tiện ích miễn phí. Không ràng buộc – chỉ trả cho những gì bạn bật, và có thể tắt tiện ích bất cứ lúc nào.", "Bật tiện ích trong Quản lý → Hệ thống → Chức năng. Sau khi hết dùng thử, bạn chọn tiện ích khi thanh toán (Thanh toán trên thanh phía trên hoặc Quản lý → Hệ thống → Giấy phép và gói) và trả cùng một mã QR với gói. Nếu thêm tiện ích giữa kỳ đã trả, bạn chỉ trả thêm cho phần còn lại của kỳ."],
+    komplet: ["Trọn gói 100 Kč", "Tổng tiền tiện ích tối đa 100 Kč mỗi tháng (1 000 Kč mỗi năm). Mọi tiện ích cùng gói chỉ 199 Kč mỗi tháng hoặc 1 990 Kč mỗi năm, đã gồm VAT. Một tiện ích vẫn giữ giá riêng.", "Trong cửa sổ Thanh toán chỉ cần bấm Trọn gói: mọi tiện ích 100 Kč."],
+    services: 'Chúng tôi cũng cài đặt máy cho bạn: <a href="spusteni-na-klic.html">Cài đặt trọn gói</a> từ 990 Kč. Máy in và bộ thiết bị trọn gói có ở <a href="prislusenstvi.html">Phụ kiện</a>.',
     addonsNote: "Giá tính theo tháng, đã gồm thuế DPH, trả thêm ngoài gói (99 Kč). Trả theo năm, tiện ích chỉ tính 10 tháng. Bán Ăn tại chỗ / Mang đi và ghi nhận tiền boa đã có miễn phí trong gói, không phải tiện ích trả thêm. Tiện ích chỉ dùng được khi thuê, không thêm được vào giấy phép đã mua.",
     compareTitle: "So sánh các gói",
     compareLead: "Tất cả các gói cùng giá – 99 Kč/tháng hoặc 990 Kč/năm, đã gồm thuế DPH.",

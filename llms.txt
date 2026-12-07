@@ -14,6 +14,8 @@ Web je česky (https://superkasa.cz/), vietnamsky (https://superkasa.cz/vi/) a a
 - [Jak začít – pokladna SuperKasa v prohlížeči bez instalace](https://superkasa.cz/jak-zacit.html): Pokladnu SuperKasa založíte v prohlížeči na počítači, tabletu i mobilu. Nic se neinstaluje, 10 dní zdarma. Jaké vybavení budete potřebovat.
 - [Platební terminál i bez pokladny SuperKasa](https://superkasa.cz/platebni-terminal.html): Zařídíme vám platební terminál na karty. Funguje samostatně nebo s jakoukoli pokladnou, SuperKasu mít nemusíte. Platby kartou od 0,7 %, přesný poplatek v nabídce podle obratu.
 - [Příslušenství k pokladně – tiskárna, čtečka, zásuvka](https://superkasa.cz/prislusenstvi.html): Tiskárna účtenek a cenovek, čtečka čárových kódů, zásuvka, váha, zákaznický displej a tablet, které fungují se SuperKasou. Nezávazná poptávka e-mailem.
+- [Spuštění SuperKasy na klíč – připraveno na EET 2.0](https://superkasa.cz/spusteni-na-klic.html): Kasu nastavíme za vás: převod zboží z jiné pokladny nebo Excelu, tiskárna, zásuvka a průvodce certifikátem EET 2.0. Na dálku za 990 Kč, osobně od 1 990 Kč.
+- [Partnerský program SuperKasa – 20 % z plateb obchodů](https://superkasa.cz/partneri.html): Doporučte SuperKasu obchodům, které znáte, a dostávejte 20 % z jejich plateb za pronájem a doplňky po 12 měsíců. Pro účetní, komunity a prodejce.
 - [Kontakt](https://superkasa.cz/kontakt.html): Kontakt na pokladnu SuperKasa: telefon +420 608 886 882, e-mail info@superkasa.cz a údaje o provozovateli.
 
 ## Návody

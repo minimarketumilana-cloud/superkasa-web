@@ -2,22 +2,24 @@
 // Texty a nabídka jsou v periferie-texty.mjs. Košík a sestavení e-mailu obsluhuje js/prislusenstvi.js (bez serveru:
 // poptávka se pošle z e-mailu zákazníka přes mailto, web nic neukládá kromě obsahu poptávky v tomto prohlížeči).
 // Bez JavaScriptu jsou vidět karty, odkaz na e-mail a telefon; tlačítka košíku a formulář jsou skryté (hidden).
+// Stejné karty a poptávku používá i stránka „Spuštění na klíč“ (sluzby.mjs) – s vlastním košíkem (klíč `key`).
 import { CONTACT_EMAIL, faqLd, faqSection, icon } from "./parts.mjs";
-import { PERIFERIE, PERIFERIE_FILE, PRODUKTY } from "./periferie-texty.mjs";
+import { PERIFERIE, PERIFERIE_FILE, PRODUKTY, SESTAVY } from "./periferie-texty.mjs";
 import { teyaBox } from "./terminal-texty.mjs";
 
-const PHONE = "+420608886882";
+export const PHONE = "+420608886882";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-const withEmail = (s) => s.replace(/\{email\}/g, `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`);
+export const withEmail = (s) => s.replace(/\{email\}/g, `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`);
 
-/** Cena: číslo v Kč včetně DPH (cs/vi „3 490 Kč“, en „CZK 3,490“), null = na dotaz. */
-const priceText = (lang, t, price) => {
+/** Cena: číslo v Kč včetně DPH (cs/vi „3 490 Kč“, en „CZK 3,490“), null = na dotaz. `t.priceFrom` = „od“ před cenou. */
+const priceText = (lang, t, price, from = false) => {
   if (price == null) return `<span class="pp-price pp-ask">${t.askPrice}</span>`;
   const n = new Intl.NumberFormat(lang === "en" ? "en-GB" : "cs-CZ").format(price).replace(/\s/g, "&nbsp;");
-  return `<span class="pp-price"><b>${lang === "en" ? `CZK&nbsp;${n}` : `${n}&nbsp;Kč`}</b> <small>${t.priceNote}</small></span>`;
+  return `<span class="pp-price">${from && t.priceFrom ? `${t.priceFrom} ` : ""}<b>${lang === "en" ? `CZK&nbsp;${n}` : `${n}&nbsp;Kč`}</b> <small>${t.priceNote}</small></span>`;
 };
 
-const itemCard = (c, t, p) => {
+/** Karta položky s tlačítkem do poptávky. `p.text[lang]` = { name, sub, points, fit }, volitelně `p.from` (cena „od“). */
+export const itemCard = (c, t, p) => {
   const x = p.text[c.lang];
   const label = p.model ? `${x.name} – ${p.model}` : x.name;
   const media = p.img
@@ -33,7 +35,7 @@ const itemCard = (c, t, p) => {
         </ul>
         <p class="pp-fit"><span>${t.fitLabel}</span> ${x.fit}</p>
         <div class="pp-foot">
-          ${priceText(c.lang, t, p.price)}
+          ${priceText(c.lang, t, p.price, p.from)}
           <button class="btn btn-primary pp-add" type="button" hidden>${t.add}</button>
           <div class="pp-qty" role="group" aria-label="${esc(t.inCart + ": " + x.name)}" hidden>
             <button type="button" class="pp-less" aria-label="${esc(t.qtyLess)}">−</button>
@@ -44,53 +46,18 @@ const itemCard = (c, t, p) => {
       </article>`;
 };
 
-/** Řetězce pro skript (JSON blok se nespouští, CSP ho proto nepotřebuje povolit). */
-const scriptStrings = (t) =>
+/** Řetězce pro skript (JSON blok se nespouští, CSP ho proto nepotřebuje povolit). `key` = vlastní košík stránky. */
+const scriptStrings = (t, key) =>
   JSON.stringify({
-    email: CONTACT_EMAIL, pcs: t.pcs, remove: t.remove, empty: t.cartEmpty, subject: t.mailSubject, intro: t.mailIntro,
+    key, email: CONTACT_EMAIL, pcs: t.pcs, remove: t.remove, empty: t.cartEmpty, subject: t.mailSubject, intro: t.mailIntro,
     contact: t.mailContact, fName: t.fName, fEmail: t.fEmail, fPhone: t.fPhone, fCompany: t.fCompany.replace(/\s*\(.*\)$/, ""),
     fCity: t.fCity.replace(/\s*\(.*\)$/, ""), fDevice: t.fDevice, fNote: t.fNote.replace(/\s*\(.*\)$/, ""),
     copied: t.copied.replace(/\{email\}/g, CONTACT_EMAIL), sent: t.sent.replace(/\{email\}/g, CONTACT_EMAIL),
     errRequired: t.errRequired, errEmail: t.errEmail, errEmpty: t.errEmpty,
   }).replace(/</g, "\\u003c");
 
-export const periferie = (c) => {
-  const t = PERIFERIE[c.lang];
-  return {
-    file: PERIFERIE_FILE,
-    current: PERIFERIE_FILE,
-    title: t.title,
-    desc: t.desc,
-    scripts: ["js/prislusenstvi.js?v=1"],
-    jsonld: faqLd(t.faq),
-    body: `
-<section class="page-head">
-  <div class="wrap">
-    <h1>${t.h1}</h1>
-    <p class="lead">${t.lead}</p>
-    <ul class="chips u-mt-22">
-      ${t.chips.map((s) => `<li>${s}</li>`).join("\n      ")}
-    </ul>
-  </div>
-</section>
-
-<section class="section u-pt-32" aria-labelledby="pp-grid-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="pp-grid-title">${t.gridTitle}</h2>
-      <p>${t.gridLead}</p>
-    </div>
-    <div class="pp-grid">
-      ${PRODUKTY.map((p) => itemCard(c, t, p)).join("\n      ")}
-    </div>
-    <div class="pp-teya">
-      <h3>${t.teyaTitle}</h3>
-      <p>${t.teyaText}</p>
-      ${teyaBox(c.lang, "teya-wide")}
-    </div>
-  </div>
-</section>
-
+/** Poptávka (košík + formulář) a plovoucí počítadlo. `t` musí mít texty formuláře jako PERIFERIE[lang]. */
+export const poptavkaSection = (t, key, own = "") => `
 <section class="section alt" id="poptavka" aria-labelledby="pp-cart-title">
   <div class="wrap">
     <div class="section-head">
@@ -119,14 +86,68 @@ export const periferie = (c) => {
         <p class="pp-status" role="status" hidden></p>
         <p class="small"><a href="tel:${PHONE}">${t.callUs}: +420&nbsp;608&nbsp;886&nbsp;882</a></p>
       </form>
-    </div>
+    </div>${own ? `
     <div class="note">
-      <p><strong>${t.ownTitle}</strong> ${t.own}</p>
+      <p>${own}</p>
+    </div>` : ""}
+  </div>
+</section>`;
+
+/** Konec poptávkové stránky: plovoucí počítadlo a texty pro skript. */
+export const poptavkaEnd = (t, key) => `
+<a class="pp-pill" href="#poptavka" hidden>${t.pill} <b>0</b></a>
+<script type="application/json" id="pp-i18n">${scriptStrings(t, key)}</script>`;
+
+export const periferie = (c) => {
+  const t = PERIFERIE[c.lang];
+  return {
+    file: PERIFERIE_FILE,
+    current: PERIFERIE_FILE,
+    title: t.title,
+    desc: t.desc,
+    scripts: ["js/prislusenstvi.js?v=2"],
+    jsonld: faqLd(t.faq),
+    body: `
+<section class="page-head">
+  <div class="wrap">
+    <h1>${t.h1}</h1>
+    <p class="lead">${t.lead}</p>
+    <ul class="chips u-mt-22">
+      ${t.chips.map((s) => `<li>${s}</li>`).join("\n      ")}
+    </ul>
+  </div>
+</section>
+
+<section class="section u-pt-32" id="sestavy" aria-labelledby="pp-set-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="pp-set-title">${t.setsTitle}</h2>
+      <p>${t.setsLead}</p>
+    </div>
+    <div class="pp-grid">
+      ${SESTAVY.map((p) => itemCard(c, t, p)).join("\n      ")}
     </div>
   </div>
 </section>
+
+<section class="section u-pt-32" aria-labelledby="pp-grid-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="pp-grid-title">${t.gridTitle}</h2>
+      <p>${t.gridLead}</p>
+    </div>
+    <div class="pp-grid">
+      ${PRODUKTY.map((p) => itemCard(c, t, p)).join("\n      ")}
+    </div>
+    <div class="pp-teya">
+      <h3>${t.teyaTitle}</h3>
+      <p>${t.teyaText}</p>
+      ${teyaBox(c.lang, "teya-wide")}
+    </div>
+  </div>
+</section>
+${poptavkaSection(t, "sk-poptavka-v1", `<strong>${t.ownTitle}</strong> ${t.own}`)}
 ${faqSection(t.faqTitle, t.faq)}
-<a class="pp-pill" href="#poptavka" hidden>${t.pill} <b>0</b></a>
-<script type="application/json" id="pp-i18n">${scriptStrings(t)}</script>`,
+${poptavkaEnd(t, "sk-poptavka-v1")}`,
   };
 };

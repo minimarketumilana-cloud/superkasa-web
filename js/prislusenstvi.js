@@ -6,7 +6,8 @@
   var cartBox = document.querySelector(".pp-cart");
   if (!data || !cartBox) return;
   var T = JSON.parse(data.textContent);
-  var KEY = "sk-poptavka-v1";
+  // Každá poptávková stránka (Příslušenství, Spuštění na klíč) má vlastní košík, ať se položky navzájem nemažou.
+  var KEY = T.key || "sk-poptavka-v1";
   var MAX = 99;
 
   var items = {};

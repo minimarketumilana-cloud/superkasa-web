@@ -326,6 +326,8 @@ export default {
     addonsTitle: "Paid add-ons",
     addonsLead: "The plan includes everything for everyday selling. When you need more, you add only the add-on you will really use – at the same price for every type of business.",
     trialAddons: ["Free during the trial", "During the 10-day trial you can try all add-ons for free. No commitment – you only pay for what you switch on, and you can switch an add-on off again at any time.", "Switch add-ons on in Admin → System → Register features. After the trial you pick them when you pay (Pay in the top bar or Admin → System → Licence and plan) and pay with one QR code together with the plan. If you add an add-on during a paid period, you only pay for the rest of that period."],
+    komplet: ["Complete for CZK 100", "Add-ons together cost at most CZK 100 a month (CZK 1,000 a year). All add-ons with the plan come to CZK 199 a month or CZK 1,990 a year including VAT. A single add-on keeps its own price.", "In the Pay window just tap Complete: all add-ons for CZK 100."],
+    services: 'We can also set the till up for you: <a href="spusteni-na-klic.html">Turnkey setup</a> from CZK 990. Printers and ready-made sets are under <a href="prislusenstvi.html">Accessories</a>.',
     addonsNote: "Prices are per month incl. VAT and are paid on top of the plan (CZK 99). Per year, an add-on costs 10 months. Eat in / Take away selling and tip records are free in the plans; they are not paid add-ons. Add-ons can only be used with rental; they cannot be added to a bought licence.",
     compareTitle: "Plan comparison",
     compareLead: "All plans cost the same – CZK 99 a month or CZK 990 a year incl. VAT.",
