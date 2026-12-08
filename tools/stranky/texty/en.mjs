@@ -6,6 +6,36 @@ const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
 export default {
   common: {
+    klic: {
+      eyebrow: "Paid service",
+      title: "Turnkey setup for EET 2.0",
+      lead: "Don't want to set up the till yourself? We do it for you – within 2 working days, in Czech or Vietnamese.",
+      items: ["Product import from another till or from photos of your shelves", "Receipt printer setup", "Phone guidance through the EET certificate in DIS+, in Czech or Vietnamese"],
+      options: [
+        ["Remotely", "CZK 990", "By phone with remote help, anywhere in Czechia."],
+        ["In person", "CZK 1,990", "We come to your premises in Opava, Ostrava and the surrounding area."],
+      ],
+      per: "one-off, incl. VAT",
+      when: "Done within 2 working days of payment and receiving your materials (product list or photos). You create the DIS+ certificate yourself under your own login – we guide you step by step.",
+      free: 'If you are not in a hurry, free help stays: send your product list, photos or an export from another till to <a href="mailto:info@superkasa.cz">info@superkasa.cz</a> and we prepare the products for you.',
+      inTill: "Already using SuperKasa? You can also order in the till: Pay for SuperKasa → Turnkey setup.",
+      form: {
+        title: "Order the turnkey setup",
+        variant: "How you want it",
+        name: "Shop or company",
+        ico: "Company ID – IČO (optional)",
+        phone: "Phone",
+        email: "E-mail (optional)",
+        note: "Note (optional)",
+        notePh: "Where your products come from, which printer you have…",
+        submit: "Send the order",
+        sending: "Sending…",
+        done: "Thank you, we have your order. We will call you to arrange the next steps and payment.",
+        error: "The order could not be sent. Please call us on +420 608 886 882.",
+        pay: "Sending the form costs nothing. Payment is in advance: by QR code in the till, or by invoice as agreed.",
+        privacy: 'We use the details only to handle the order. <a href="ochrana-osobnich-udaju.html">Privacy</a>',
+      },
+    },
     bundle: {
       title: "SuperKasa and E&#8209;shop super",
       lead: 'The SuperKasa till and the <a href="https://eshopsuper.cz/">E-shop super</a> online shop come from the same maker. Pay for one and you get the other free.',
@@ -275,7 +305,7 @@ export default {
 
   cenik: {
     title: "SuperKasa pricing – CZK 99 a month incl. VAT, 10 days free",
-    desc: "Shop, Food service and Services plans for CZK 99 a month or CZK 990 a year incl. VAT. 10 days free, runs in the browser. Add-ons from CZK 69.",
+    desc: "Shop, Food service and Services plans for CZK 99 a month or CZK 990 a year incl. VAT. Komplet with all add-ons CZK 199. 10 days free, runs in the browser.",
     planText: {
       obchod: "Groceries, newsagent, drugstore, clothing and every other shop – including scales and deposits.",
       gastro: "Café, bistro, stand, patisserie, pub, bar and restaurant.",
@@ -312,6 +342,21 @@ export default {
       ],
       foot: "All prices include VAT. You can change how you pay any time in the till (Management → System → Licence and plan). Paid add-ons are for rentals only.",
     },
+    komplet: {
+      badge: "Everything for CZK 199",
+      name: "SuperKasa Komplet",
+      price: "CZK 199",
+      per: "/ month",
+      year: "or CZK 1,990 a year · incl. VAT",
+      lead: "The till with every feature for your type of business, plus all 5 paid add-ons for one price.",
+      single: "Add-ons separately",
+      inKomplet: "In Komplet",
+      singleSum: "CZK 395",
+      kompletSum: "CZK 100",
+      perMonth: "a month",
+      cta: "Try 10 days free",
+      note: "During the trial all add-ons are free. Then you choose Komplet when you pay (Pay → SuperKasa Komplet) and pay with one QR code.",
+    },
     every: [
       "Selling on a touchscreen",
       "EET 2.0 (live EET even on the Free plan)",
@@ -339,6 +384,8 @@ export default {
     ends: ["When payment ends – the Free plan","All features keep running for another <strong>3 days</strong> with a clear warning. Then the POS switches to the <strong>Free plan</strong>: sales, EET 2.0, receipts, closings, refunds and data export keep working with limits – 1 device, at most 300 products, no stock, expiry dates, scale and weighed barcodes, promotions, customer display, tables, tips, cash control or add-ons. Paying unlocks everything at once. Your data stays in your shop's account."],
     faqTitle: "Frequently asked questions",
     faq: [
+      ["What is SuperKasa Komplet?", "Renting the till with all five paid add-ons for CZK 199 a month or CZK 1,990 a year incl. VAT. Bought separately, the add-ons would cost CZK 395 a month extra. You choose Komplet in the till when you pay (Pay → SuperKasa Komplet). If you switch during a paid period, you only pay for the rest of that period. <a href=\"#komplet\">SuperKasa Komplet</a>"],
+      ["Can you set up the till for me?", "Yes. The turnkey setup for EET 2.0 costs CZK 990 remotely or CZK 1,990 in person around Opava and Ostrava: product import, printer setup and phone guidance through the EET certificate in DIS+, done within 2 working days. Free setup help (send us your product list or photos) stays. <a href=\"#na-klic\">Order the turnkey setup</a>"],
       ["What if SuperKasa is not right for me?", "If SuperKasa is not right for you, we will refund all your money within 30 days of your first payment – for a month, a year or the CZK 2,990 licence, no reason needed. Just write to <a href=\"mailto:info@superkasa.cz\">info@superkasa.cz</a>. <a href=\"obchodni-podminky.html\">Guarantee terms</a>"],
       ["Is the price final?", "Yes, CZK 99 a month and CZK 990 a year are prices including VAT."],
       ["Rent or buy?", "Rental (CZK 99 a month, CZK 990 a year) always has new features and support. Buying a licence for CZK 2,990 equals about 30 months of monthly or 3 years of yearly rental, and you can use the licence with no time limit. It pays off if you want the till for more than 3 years and do not need new features after two years. Extending new features and support after the two years costs CZK 490 a year, half of yearly rental, so even with extensions buying is cheaper than rental from the fifth year. A bought licence is the plan without paid add-ons; add-ons can only be used with rental. A purchased till runs in SuperKasa Cloud just like a rented one; what applies if the service is shut down is described above under buying a licence."],

@@ -8,6 +8,36 @@ const kc = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "&nbsp;");
 
 export default {
   common: {
+    klic: {
+      eyebrow: "Placená služba",
+      title: "Spuštění na klíč do EET 2.0",
+      lead: "Nechcete pokladnu nastavovat sami? Uděláme to za vás – do 2 pracovních dnů, česky i vietnamsky.",
+      items: ["Import zboží z jiné pokladny nebo z fotek regálu", "Nastavení tiskárny účtenek", "Průvodce certifikátem EET v DIS+ po telefonu, česky i vietnamsky"],
+      options: [
+        ["Na dálku", "990 Kč", "Po telefonu a se vzdálenou pomocí, odkudkoli z Česka."],
+        ["Osobně", "1 990 Kč", "Přijedeme do provozovny v Opavě, Ostravě a okolí."],
+      ],
+      per: "jednorázově, včetně DPH",
+      when: "Hotovo do 2 pracovních dnů od zaplacení a dodání podkladů (seznam zboží nebo fotky). Certifikát v DIS+ si vytváříte sami pod svým přihlášením – my vás provedeme krok za krokem.",
+      free: 'Bez spěchu zůstává pomoc zdarma: pošlete nám seznam zboží, fotky nebo export z jiné pokladny na <a href="mailto:info@superkasa.cz">info@superkasa.cz</a> a zboží připravíme za vás.',
+      inTill: "Máte už SuperKasu? Objednáte i v pokladně: Zaplatit SuperKasu → Spuštění na klíč.",
+      form: {
+        title: "Objednat spuštění na klíč",
+        variant: "Jak to chcete",
+        name: "Provozovna nebo firma",
+        ico: "IČO (nepovinné)",
+        phone: "Telefon",
+        email: "E-mail (nepovinné)",
+        note: "Poznámka (nepovinné)",
+        notePh: "Odkud převádíte zboží, jakou máte tiskárnu…",
+        submit: "Odeslat objednávku",
+        sending: "Odesílám…",
+        done: "Děkujeme, objednávka dorazila. Zavoláme vám a domluvíme postup i platbu.",
+        error: "Objednávku se nepodařilo odeslat. Zavolejte nám prosím na +420 608 886 882.",
+        pay: "Odesláním nic neplatíte. Platí se předem: QR kódem v pokladně, nebo podle faktury po domluvě.",
+        privacy: 'Údaje použijeme jen k vyřízení objednávky. <a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a>',
+      },
+    },
     bundle: {
       title: "SuperKasa a E&#8209;shop super",
       lead: 'Pokladna SuperKasa a e-shop <a href="https://eshopsuper.cz/">E-shop super</a> jsou od stejného výrobce. Kdo platí jedno z nich, má druhé zdarma.',
@@ -279,7 +309,7 @@ export default {
 
   cenik: {
     title: "Ceník SuperKasa – 99 Kč měsíčně s DPH, 10 dní zdarma",
-    desc: "Tarify Obchod, Gastro a Služby za 99 Kč měsíčně nebo 990 Kč ročně včetně DPH. 10 dní zdarma, pokladna běží v prohlížeči. Doplňky od 69 Kč.",
+    desc: "Tarify Obchod, Gastro a Služby za 99 Kč měsíčně nebo 990 Kč ročně včetně DPH. Komplet se všemi doplňky 199 Kč. 10 dní zdarma, pokladna v prohlížeči.",
     planText: {
       obchod: "Potraviny, večerka, trafika, drogerie, oblečení a všechny další obchody – včetně váhy a záloh.",
       gastro: "Kavárna, bistro, stánek, cukrárna, hospoda, bar a restaurace.",
@@ -316,6 +346,21 @@ export default {
       ],
       foot: "Všechny ceny jsou včetně DPH. Způsob platby změníte kdykoli v pokladně (Správa → Systém → Licence a tarif). Placené doplňky jsou jen k pronájmu.",
     },
+    komplet: {
+      badge: "Vše za 199 Kč",
+      name: "SuperKasa Komplet",
+      price: "199 Kč",
+      per: "/ měsíc",
+      year: "nebo 1 990 Kč ročně · včetně DPH",
+      lead: "Pokladna se všemi funkcemi vašeho oboru a k tomu všech 5 placených doplňků za jednu cenu.",
+      single: "Doplňky jednotlivě",
+      inKomplet: "V Kompletu",
+      singleSum: "395 Kč",
+      kompletSum: "100 Kč",
+      perMonth: "měsíčně",
+      cta: "Vyzkoušet 10 dní zdarma",
+      note: "Ve zkoušce máte všechny doplňky zdarma. Komplet pak vyberete při placení (Zaplatit → SuperKasa Komplet) a zaplatíte jedním QR kódem.",
+    },
     every: [
       "Prodej na dotykové obrazovce",
       "EET 2.0 (ostré EET i v tarifu Zdarma)",
@@ -343,6 +388,8 @@ export default {
     ends: ["Když platba skončí – tarif Zdarma","Všechny funkce běží ještě <strong>3 dny</strong> s výrazným upozorněním. Potom pokladna přejde na <strong>tarif Zdarma</strong>: prodej, EET 2.0, účtenky, uzávěrky, vratky a export dál fungují, jen s omezením – 1 zařízení, nejvýš 300 položek zboží, bez skladu, expirací, váhy a vážených kódů, akcí, zákaznického displeje, stolů, spropitného, kontroly hotovosti a doplňků. Po zaplacení se vše hned odemkne. Data zůstávají v účtu obchodu."],
     faqTitle: "Časté otázky",
     faq: [
+      ["Co je SuperKasa Komplet?", "Pronájem pokladny se všemi pěti placenými doplňky za 199 Kč měsíčně nebo 1 990 Kč ročně včetně DPH. Jednotlivě by doplňky stály 395 Kč měsíčně navíc. Komplet vyberete v pokladně při placení (Zaplatit → SuperKasa Komplet). Když ho zvolíte během zaplaceného období, doplatíte jen zbytek období. <a href=\"#komplet\">SuperKasa Komplet</a>"],
+      ["Nastavíte mi pokladnu?", "Ano. Spuštění na klíč do EET 2.0 stojí 990 Kč na dálku nebo 1 990 Kč osobně v okolí Opavy a Ostravy: import zboží, nastavení tiskárny a průvodce certifikátem EET v DIS+ po telefonu, hotovo do 2 pracovních dnů. Pomoc s nastavením zdarma (pošlete nám seznam zboží nebo fotky) zůstává. <a href=\"#na-klic\">Objednat spuštění na klíč</a>"],
       ["Co když mi SuperKasa nebude vyhovovat?", "Když vám SuperKasa nesedne, do 30 dnů od první platby vám vrátíme všechny peníze – za měsíc, za rok i za licenci 2 990 Kč, bez udání důvodu. Stačí napsat na <a href=\"mailto:info@superkasa.cz\">info@superkasa.cz</a>. <a href=\"obchodni-podminky.html#zaruka\">Podmínky záruky</a>"],
       ["Je cena konečná?", "Ano, 99 Kč měsíčně a 990 Kč ročně jsou ceny včetně DPH."],
       ["Pronájem, nebo koupě?", "Pronájem (99 Kč měsíčně, 990 Kč ročně) má vždy nové funkce a podporu. Koupě licence za 2 990 Kč odpovídá zhruba 30 měsícům měsíčního nebo 3 rokům ročního pronájmu a licenci můžete používat bez časového omezení. Vyplatí se tomu, kdo chce kasu víc než 3 roky a nové funkce po dvou letech nepotřebuje. Prodloužení nových funkcí a podpory po dvou letech stojí 490 Kč na rok, polovinu ročního pronájmu, takže i s prodlužováním vyjde koupě levněji než pronájem od pátého roku. Koupená licence je tarif bez placených doplňků; doplňky lze používat jen v pronájmu. Koupená kasa běží v SuperKasa Cloud stejně jako pronajatá; co platí při ukončení jeho provozu, je popsané výše u koupě licence."],

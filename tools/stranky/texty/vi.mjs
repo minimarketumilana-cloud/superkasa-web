@@ -6,6 +6,36 @@ const kc = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "&nbsp;");
 
 export default {
   common: {
+    klic: {
+      eyebrow: "Dịch vụ trả phí",
+      title: "Thiết lập trọn gói cho EET 2.0",
+      lead: "Không muốn tự cài đặt máy tính tiền? Chúng tôi làm giúp bạn – trong 2 ngày làm việc, bằng tiếng Séc hoặc tiếng Việt.",
+      items: ["Nhập hàng từ máy tính tiền khác hoặc từ ảnh chụp kệ hàng", "Cài đặt máy in hóa đơn", "Hướng dẫn qua điện thoại lấy chứng chỉ EET trên DIS+, bằng tiếng Séc hoặc tiếng Việt"],
+      options: [
+        ["Từ xa", "990 Kč", "Qua điện thoại và hỗ trợ từ xa, ở bất cứ đâu tại Séc."],
+        ["Trực tiếp", "1 990 Kč", "Chúng tôi đến cửa hàng ở Opava, Ostrava và lân cận."],
+      ],
+      per: "một lần, đã gồm DPH",
+      when: "Hoàn tất trong 2 ngày làm việc kể từ khi thanh toán và gửi tài liệu (danh sách hàng hoặc ảnh). Bạn tự tạo chứng chỉ trên DIS+ bằng tài khoản của mình – chúng tôi hướng dẫn từng bước.",
+      free: 'Nếu không gấp, hỗ trợ miễn phí vẫn còn: gửi danh sách hàng, ảnh hoặc file xuất từ máy tính tiền khác đến <a href="mailto:info@superkasa.cz">info@superkasa.cz</a>, chúng tôi chuẩn bị hàng giúp bạn.',
+      inTill: "Đã có SuperKasa? Bạn cũng đặt được trong máy tính tiền: Thanh toán SuperKasa → Thiết lập trọn gói.",
+      form: {
+        title: "Đặt thiết lập trọn gói",
+        variant: "Bạn muốn thế nào",
+        name: "Cửa hàng hoặc công ty",
+        ico: "IČO (không bắt buộc)",
+        phone: "Số điện thoại",
+        email: "Email (không bắt buộc)",
+        note: "Ghi chú (không bắt buộc)",
+        notePh: "Bạn chuyển hàng từ đâu, dùng máy in nào…",
+        submit: "Gửi đơn đặt",
+        sending: "Đang gửi…",
+        done: "Cảm ơn, chúng tôi đã nhận đơn. Chúng tôi sẽ gọi để hẹn lịch và cách thanh toán.",
+        error: "Không gửi được đơn. Vui lòng gọi cho chúng tôi: +420 608 886 882.",
+        pay: "Gửi đơn chưa phải trả tiền. Thanh toán trước: bằng mã QR trong máy tính tiền hoặc theo hóa đơn sau khi thống nhất.",
+        privacy: 'Dữ liệu chỉ dùng để xử lý đơn. <a href="ochrana-osobnich-udaju.html">Bảo vệ dữ liệu cá nhân</a>',
+      },
+    },
     bundle: {
       title: "SuperKasa và E&#8209;shop super",
       lead: 'Máy tính tiền SuperKasa và cửa hàng online <a href="https://eshopsuper.cz/">E-shop super</a> cùng một nhà sản xuất. Trả tiền một dịch vụ thì được dùng dịch vụ kia miễn phí.',
@@ -275,7 +305,7 @@ export default {
 
   cenik: {
     title: "Bảng giá SuperKasa – 99 Kč/tháng gồm DPH, 10 ngày miễn phí",
-    desc: "Gói Cửa hàng, Ăn uống và Dịch vụ: 99 Kč/tháng hoặc 990 Kč/năm, đã gồm DPH. 10 ngày miễn phí, chạy trên trình duyệt. Tiện ích từ 69 Kč.",
+    desc: "Gói Cửa hàng, Ăn uống và Dịch vụ: 99 Kč/tháng hoặc 990 Kč/năm, đã gồm DPH. Gói Komplet với mọi tiện ích 199 Kč. 10 ngày miễn phí, chạy trên trình duyệt.",
     planText: {
       obchod: "Tạp hóa, quầy báo thuốc lá, hóa mỹ phẩm, quần áo và mọi cửa hàng khác – có đủ cả cân và tiền cược vỏ chai.",
       gastro: "Quán cà phê, bistro, quầy ăn, tiệm bánh ngọt, quán bia, bar và nhà hàng.",
@@ -312,6 +342,21 @@ export default {
       ],
       foot: "Mọi giá đã gồm DPH. Bạn có thể đổi cách thanh toán bất cứ lúc nào trong máy (Quản lý → Hệ thống → Giấy phép và gói). Tiện ích trả phí chỉ dành cho thuê.",
     },
+    komplet: {
+      badge: "Tất cả 199 Kč",
+      name: "SuperKasa Komplet",
+      price: "199 Kč",
+      per: "/ tháng",
+      year: "hoặc 1 990 Kč mỗi năm · đã gồm DPH",
+      lead: "Máy tính tiền với mọi tính năng cho ngành của bạn, cộng thêm cả 5 tiện ích trả phí trong một giá.",
+      single: "Mua lẻ từng tiện ích",
+      inKomplet: "Trong gói Komplet",
+      singleSum: "395 Kč",
+      kompletSum: "100 Kč",
+      perMonth: "mỗi tháng",
+      cta: "Dùng thử 10 ngày miễn phí",
+      note: "Khi dùng thử, mọi tiện ích đều miễn phí. Sau đó bạn chọn gói Komplet khi thanh toán (Thanh toán → SuperKasa Komplet) và trả bằng một mã QR.",
+    },
     every: [
       "Bán hàng trên màn hình cảm ứng",
       "EET 2.0 – ghi nhận doanh thu điện tử (EET thật cả ở gói Miễn phí)",
@@ -339,6 +384,8 @@ export default {
     ends: ["Khi hết hạn thanh toán – gói Miễn phí","Mọi chức năng chạy thêm <strong>3 ngày</strong> kèm thông báo nhắc rõ ràng. Sau đó máy chuyển sang <strong>gói Miễn phí</strong>: bán hàng, EET 2.0, hóa đơn, chốt ca, trả hàng và xuất dữ liệu vẫn hoạt động, có giới hạn – 1 thiết bị, tối đa 300 mặt hàng, không có kho, hạn sử dụng, cân và mã cân, khuyến mãi, màn hình khách, bàn, tiền tip, kiểm soát tiền mặt và tiện ích. Thanh toán là mở lại tất cả ngay. Dữ liệu vẫn nằm trong tài khoản cửa hàng."],
     faqTitle: "Câu hỏi thường gặp",
     faq: [
+      ["SuperKasa Komplet là gì?", "Thuê máy tính tiền kèm cả năm tiện ích trả phí với giá 199 Kč mỗi tháng hoặc 1 990 Kč mỗi năm, đã gồm DPH. Mua lẻ, các tiện ích sẽ tốn thêm 395 Kč mỗi tháng. Bạn chọn gói Komplet trong máy tính tiền khi thanh toán (Thanh toán → SuperKasa Komplet). Nếu chọn trong thời gian đã trả tiền, bạn chỉ trả thêm phần còn lại của kỳ. <a href=\"#komplet\">SuperKasa Komplet</a>"],
+      ["Các bạn có cài đặt máy tính tiền giúp không?", "Có. Thiết lập trọn gói cho EET 2.0 giá 990 Kč từ xa hoặc 1 990 Kč trực tiếp ở Opava, Ostrava và lân cận: nhập hàng, cài máy in và hướng dẫn qua điện thoại lấy chứng chỉ EET trên DIS+, xong trong 2 ngày làm việc. Hỗ trợ cài đặt miễn phí (gửi danh sách hàng hoặc ảnh) vẫn còn. <a href=\"#na-klic\">Đặt thiết lập trọn gói</a>"],
       ["Nếu SuperKasa không phù hợp với tôi thì sao?", "Nếu SuperKasa không phù hợp với bạn, chúng tôi hoàn lại toàn bộ tiền trong vòng 30 ngày kể từ lần thanh toán đầu tiên – cho tháng, cho năm hay cho giấy phép 2 990 Kč, không cần nêu lý do. Chỉ cần viết thư tới <a href=\"mailto:info@superkasa.cz\">info@superkasa.cz</a>. <a href=\"obchodni-podminky.html\">Điều kiện bảo đảm</a>"],
       ["Giá này đã là giá cuối cùng chưa?", "Rồi, 99 Kč/tháng và 990 Kč/năm là giá đã gồm thuế DPH."],
       ["Thuê hay mua?", "Thuê (99 Kč/tháng, 990 Kč/năm) luôn có tính năng mới và hỗ trợ. Mua giấy phép 2 990 Kč tương đương khoảng 30 tháng thuê theo tháng hoặc 3 năm thuê theo năm và bạn dùng giấy phép không giới hạn thời gian. Có lợi nếu bạn dùng két hơn 3 năm và sau hai năm không cần tính năng mới. Sau hai năm, gia hạn tính năng mới và hỗ trợ có giá 490 Kč/năm, bằng một nửa giá thuê một năm, nên kể cả khi gia hạn, mua vẫn rẻ hơn thuê từ năm thứ năm. Giấy phép đã mua là gói không gồm tiện ích trả phí; tiện ích chỉ dùng được khi thuê. Két đã mua chạy trên SuperKasa Cloud như két thuê; điều gì áp dụng khi dịch vụ ngừng hoạt động được ghi ở phần mua giấy phép phía trên."],

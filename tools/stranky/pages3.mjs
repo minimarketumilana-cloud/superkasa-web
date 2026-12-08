@@ -17,9 +17,11 @@ const CONTACTS = `telefon ${PHONE}${EMAIL ? `, e-mail ${EMAIL}` : ""}`;
 const NOTICE_WAYS = `telefonicky na čísle ${PHONE}${EMAIL ? `, e-mailem na ${EMAIL}` : ""} nebo písemně na adresu místa podnikání poskytovatele`;
 // 6. 12. 2026: zkouška 10 dní (30 dní platilo jen dopoledne 6. 12.), ostré EET i ve zkoušce, záruka vrácení peněz (čl. 5b) – změny jen ve prospěch uživatele,
 // proto platí hned (čl. 12 odst. 1). VERSION musí být stejná jako TERMS_VERSION v src/services/cloud.ts pokladny.
-// Větev aplikace-podklady (verze od 21. 12.) při sloučení musí převzít čl. 2, 4, 5b, 6 odst. 3 a 12 odst. 1 odsud.
-const EFFECTIVE = "6. 12. 2026";
-const VERSION = "2026-12-06b";
+// 8. 12. 2026: SuperKasa Komplet (čl. 5 odst. 1) a placené Spuštění na klíč (čl. 5c) – nové volitelné nabídky, stávajícím
+// uživatelům nic neubírají, proto platí hned.
+// Větev aplikace-podklady (verze od 21. 12.) při sloučení musí převzít čl. 2, 4, 5 odst. 1, 5b, 5c, 6 odst. 3 a 12 odst. 1 odsud.
+const EFFECTIVE = "8. 12. 2026";
+const VERSION = "2026-12-08";
 
 export const op = {
   file: "obchodni-podminky.html",
@@ -70,7 +72,7 @@ export const op = {
 
     <h2>5. Cena a platby</h2>
     <ol>
-      <li>Cena pronájmu je 99 Kč měsíčně nebo 990 Kč ročně, včetně DPH. Poskytovatel je plátcem DPH. Placené doplňky mají cenu uvedenou v pokladně (Správa → Systém → Licence a tarif) a na webu poskytovatele. Aktualizace, nové funkce a podpora jsou v ceně pronájmu.</li>
+      <li>Cena pronájmu je 99 Kč měsíčně nebo 990 Kč ročně, včetně DPH. Poskytovatel je plátcem DPH. Placené doplňky mají cenu uvedenou v pokladně (Správa → Systém → Licence a tarif) a na webu poskytovatele. Pronájem se všemi placenými doplňky (SuperKasa Komplet) stojí 199 Kč měsíčně nebo 1 990 Kč ročně, včetně DPH; jinou sestavu doplňků platí uživatel podle cen jednotlivých doplňků. Přechod na SuperKasa Komplet během zaplaceného období se doplácí jen za zbývající část období. Aktualizace, nové funkce a podpora jsou v ceně pronájmu.</li>
       <li>Platí se předem za celé období bankovním převodem podle QR kódu a platebních údajů zobrazených v pokladně. Chce-li uživatel v pronájmu pokračovat bez přerušení, zaplatí další období nejpozději posledním dnem zaplaceného (nebo zkušebního) období; pronájem prodlouží i platba připsaná během 3denní lhůty podle čl. 4 odst. 3 a čl. 6 odst. 2. Zaplacení dalšího období je na rozhodnutí uživatele: jeho nezaplacením nevzniká dluh ani prodlení, jen pokladna přejde na tarif Zdarma podle odstavce 6. Připsanou platbu poskytovatel přiřadí k účtu obchodu (podle variabilního symbolu) a pronájem bez zbytečného odkladu prodlouží o zaplacené období, aniž by uživatel musel cokoli dalšího udělat. Částka, která nepokryje celé období, i přeplatek zůstávají jako kredit a započtou se při další platbě.</li>
       <li>Daňový doklad k přijaté platbě poskytovatel vystaví do 15 dnů od jejího připsání a zašle ho elektronicky na e-mail uživatele.</li>
       <li>Cenu pro další období může poskytovatel změnit; změnu oznámí e-mailem nejméně 30 dní předem. Nová cena platí jen pro období zaplacená po účinnosti změny. Snížení ceny platí bez této lhůty, protože je v prospěch uživatele.</li>
@@ -94,6 +96,15 @@ export const op = {
       <li>Žádost uživatel pošle e-mailem na ${EMAIL || "e-mail poskytovatele"}, nejlépe z e-mailu účtu majitele, a uvede adresu svého obchodu (název.superkasa.cz).</li>
       <li>Poskytovatel vrátí celou zaplacenou částku do 14 dnů od doručení žádosti na bankovní účet, ze kterého platba přišla, a vystaví k ní opravný daňový doklad.</li>
       <li>Vrácením peněz skončí zaplacené období pronájmu i koupená licence a pokladna přejde na tarif Zdarma (čl. 5 odst. 6); data účtu obchodu zůstávají. Pozdější platby se řídí čl. 5 a záruka se na ně již nevztahuje.</li>
+    </ol>
+
+    <h2 id="na-klic">5c. Spuštění na klíč (placená služba)</h2>
+    <ol>
+      <li>Uživatel si může objednat jednorázovou službu Spuštění na klíč do EET 2.0: import zboží z jiné pokladny nebo z fotek, nastavení tiskárny účtenek a telefonického průvodce vytvořením certifikátu pro evidenci tržeb v aplikaci DIS+ (česky nebo vietnamsky). Cena je 990 Kč na dálku a 1 990 Kč při osobní návštěvě v okolí Opavy a Ostravy, včetně DPH.</li>
+      <li>Službu lze objednat v pokladně (Zaplatit SuperKasu → Spuštění na klíč), formulářem na webu poskytovatele nebo telefonicky. Platí se předem bankovním převodem podle QR kódu s variabilním symbolem objednávky, nebo podle faktury po domluvě. Daňový doklad poskytovatel vystaví a zašle stejně jako u pronájmu (čl. 5 odst. 3).</li>
+      <li>Poskytovatel nastavení dokončí do 2 pracovních dnů od připsání platby a dodání podkladů (seznam zboží nebo fotky, údaje o tiskárně). Termín osobní návštěvy se domlouvá telefonicky.</li>
+      <li>Certifikát v aplikaci DIS+ si uživatel vytváří sám pod svými přístupovými údaji; poskytovatel ho jen provází a přístupové údaje k DIS+ nepřebírá. Správnost zboží, cen a sazeb DPH po importu si uživatel zkontroluje; za údaje v pokladně a za evidenci tržeb odpovídá uživatel (čl. 8).</li>
+      <li>Dokud poskytovatel se službou nezačal, může ji uživatel zrušit a poskytovatel mu vrátí celou zaplacenou částku. Bezplatná pomoc s nastavením tím není dotčena.</li>
     </ol>
 
     <h2>6. Doba trvání a ukončení</h2>
@@ -184,7 +195,7 @@ export const gdpr = {
     <div class="table-wrap"><table class="dtable">
       <thead><tr><th scope="col">Účel</th><th scope="col">Údaje</th><th scope="col">Právní základ</th><th scope="col">Doba uchování</th></tr></thead>
       <tbody>
-        <tr><td>Odpověď na dotaz</td><td>jméno, telefon, e-mail, název firmy</td><td>kroky před uzavřením smlouvy (čl. 6 odst. 1 písm. b) a oprávněný zájem odpovědět na dotaz (písm. f)</td><td>1 rok od posledního kontaktu</td></tr>
+        <tr><td>Odpověď na dotaz a objednávka spuštění na klíč</td><td>jméno, telefon, e-mail, název firmy, IČO, poznámka k objednávce</td><td>kroky před uzavřením smlouvy (čl. 6 odst. 1 písm. b) a oprávněný zájem odpovědět na dotaz (písm. f)</td><td>1 rok od posledního kontaktu</td></tr>
         <tr><td>Smlouva o pronájmu, platby a podpora</td><td>jméno nebo název, IČO, adresa, e-mail, telefon, údaje o platbách a licenci</td><td>plnění smlouvy (čl. 6 odst. 1 písm. b)</td><td>po dobu smlouvy a 3 roky po jejím skončení (promlčecí lhůta)</td></tr>
         <tr><td>Daňové doklady a účetnictví</td><td>údaje na daňových dokladech</td><td>právní povinnost (čl. 6 odst. 1 písm. c)</td><td>10 let (zákon o DPH)</td></tr>
         <tr><td>Zabezpečení pokladny</td><td>čas přihlášení a záznam změn (kdo a kdy co změnil); server krátkodobě eviduje IP adresy proti zneužití</td><td>oprávněný zájem na zabezpečení pokladny a ochraně před zneužitím (čl. 6 odst. 1 písm. f)</td><td>záznam změn spolu s daty obchodu v pokladně (čl. 6 odst. 4 obchodních podmínek), IP adresy nejvýše 30 dní</td></tr>

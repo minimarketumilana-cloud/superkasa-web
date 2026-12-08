@@ -113,4 +113,42 @@
       kinds.forEach(function (k) { k.hidden = f !== "all" && k.getAttribute("data-kind") !== f; });
     });
   }
+
+  // Objednávka spuštění na klíč (ceník, EET 2.0): odešle se do SuperKasa Cloud, dodavatel dostane e-mail a zavolá.
+  // Nic se neplatí ani neukládá v prohlížeči. Chyby serveru jsou česky – na vi/en se ukáže přeložená hláška s telefonem.
+  document.querySelectorAll("form[data-setup-form]").forEach(function (sf) {
+    if (!window.fetch) return;
+    var sbtn = sf.querySelector("button[type=submit]");
+    var slabel = sbtn.textContent;
+    var status = sf.querySelector(".klic-status");
+    var lang = (document.documentElement.lang || "cs").slice(0, 2);
+    var show = function (text, ok) {
+      status.textContent = text;
+      status.className = "klic-status " + (ok ? "ok" : "err");
+      status.hidden = false;
+    };
+    sf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!sf.elements.name.value.trim()) { sf.elements.name.focus(); return show(sf.getAttribute("data-error"), false); }
+      if (sf.elements.phone.value.replace(/\D/g, "").length < 9) { sf.elements.phone.focus(); return show(sf.getAttribute("data-error"), false); }
+      var picked = sf.querySelector("input[name=variant]:checked");
+      sbtn.disabled = true;
+      sbtn.textContent = sf.getAttribute("data-sending");
+      status.hidden = true;
+      fetch(sf.getAttribute("data-api") + "/api/cloud/setup-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-app": "1" },
+        body: JSON.stringify({ variant: picked ? picked.value : "remote", name: sf.elements.name.value, phone: sf.elements.phone.value, ico: sf.elements.ico.value, email: sf.elements.email.value, note: sf.elements.note.value, website: sf.elements.website.value, lang: lang })
+      })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) {
+            if (!r.ok) throw new Error(lang === "cs" && d.error ? d.error : sf.getAttribute("data-error"));
+            sf.reset();
+            show(sf.getAttribute("data-done"), true);
+          });
+        }, function () { throw new Error(sf.getAttribute("data-error")); })
+        .catch(function (err) { show(err.message, false); })
+        .then(function () { sbtn.disabled = false; sbtn.textContent = slabel; });
+    });
+  });
 })();

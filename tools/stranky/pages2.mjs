@@ -11,11 +11,87 @@ const cards = (icons, texts) => {
 };
 const PLAN_KEYS = ["obchod", "gastro", "sluzby"];
 
+/**
+ * Spuštění na klíč do EET 2.0 (placená služba, majitel 7. 12. 2026): 990 Kč na dálku, 1 990 Kč osobně. Nabídka
+ * a krátký objednávkový formulář – odešle se do SuperKasa Cloud (/api/cloud/setup-request, js/site.js), dodavatel
+ * dostane e-mail a zavolá. Stejná sekce je na ceníku i na stránce EET 2.0 (id „na-klic“).
+ */
+export const klicSection = (c, cls = "section") => {
+  const k = c.T.common.klic;
+  const f = k.form;
+  const variants = ["remote", "onsite"];
+  return `
+<section class="${cls} klic" id="na-klic">
+  <div class="wrap">
+    <div class="klic-grid">
+      <div class="klic-info">
+        <span class="klic-eyebrow">${k.eyebrow}</span>
+        <h2>${k.title}</h2>
+        <p class="klic-lead">${k.lead}</p>
+        <ul class="checks">
+          ${k.items.map((x) => `<li>${x}</li>`).join("\n          ")}
+        </ul>
+        <div class="klic-options">
+          ${k.options.map(([name, price, note]) => `<div class="klic-opt"><h3>${name}</h3><div class="klic-price">${price}</div><p class="klic-per">${k.per}</p><p class="small">${note}</p></div>`).join("\n          ")}
+        </div>
+        <p class="small">${k.when}</p>
+        <p class="small">${k.free}</p>
+      </div>
+      <form class="card klic-form" data-setup-form data-api="https://app.superkasa.cz" data-done="${f.done}" data-error="${f.error}" data-sending="${f.sending}" novalidate>
+        <h3>${f.title}</h3>
+        <fieldset class="klic-variant">
+          <legend>${f.variant}</legend>
+          ${variants.map((v, i) => `<label class="klic-radio"><input type="radio" name="variant" value="${v}"${i === 0 ? " checked" : ""}><span>${k.options[i][0]} · ${k.options[i][1]}</span></label>`).join("\n          ")}
+        </fieldset>
+        <label>${f.name}<input name="name" required maxlength="120" autocomplete="organization"></label>
+        <div class="klic-row">
+          <label>${f.phone}<input name="phone" type="tel" required maxlength="40" autocomplete="tel" inputmode="tel"></label>
+          <label>${f.ico}<input name="ico" maxlength="12" inputmode="numeric"></label>
+        </div>
+        <label>${f.email}<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+        <label>${f.note}<textarea name="note" rows="3" maxlength="800" placeholder="${f.notePh}"></textarea></label>
+        <input class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-gold" type="submit">${f.submit}</button>
+        <p class="klic-status" role="status" hidden></p>
+        <p class="small muted">${f.pay}</p>
+        <p class="small muted">${f.privacy}</p>
+        <p class="small">${k.inTill}</p>
+      </form>
+    </div>
+  </div>
+</section>`;
+};
+
 export const cenik = (c) => {
   const t = c.T.cenik;
   const b = c.T.common.bundle;
   const { ADDONS, FEATURES, KINDS, OBORY, TARIFFS } = c.D;
   const kindNames = Object.fromEntries(KINDS);
+  const k = t.komplet;
+  // SuperKasa Komplet (majitel 7. 12. 2026): pronájem se všemi 5 doplňky za 199 Kč – srovnání s cenou doplňků jednotlivě.
+  const kompletCard = `
+    <article class="komplet" id="komplet">
+      <span class="pay-badge">${k.badge}</span>
+      <div class="komplet-main">
+        <h3>${k.name}</h3>
+        <div class="pay-price">${k.price}<small>${k.per}</small></div>
+        <p class="komplet-year">${k.year}</p>
+        <p class="komplet-lead">${k.lead}</p>
+        ${LOGIN_LIVE ? `<a class="btn btn-gold pay-btn" href="${REGISTER_URL}">${k.cta}</a>` : ""}
+        <p class="komplet-note">${k.note}</p>
+      </div>
+      <div class="komplet-compare">
+        <table>
+          <tbody>
+            ${ADDONS.map((a) => `<tr><th scope="row">${a.name}</th><td>${t.addonPrice(a.priceMonth).replace(/<small>.*<\/small>/, "")}</td></tr>`).join("\n            ")}
+          </tbody>
+          <tfoot>
+            <tr class="komplet-single"><th scope="row">${k.single}</th><td><s>${k.singleSum}</s> ${k.perMonth}</td></tr>
+            <tr class="komplet-in"><th scope="row">${k.inKomplet}</th><td><strong>${k.kompletSum}</strong> ${k.perMonth}</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </article>`;
 
   const addonCard = (a) => `
       <article class="card plan">
@@ -97,6 +173,7 @@ export const cenik = (c) => {
         </ul>
       </article>`).join("")}
     </div>
+    ${kompletCard}
     <p class="pay-foot">${t.pay.foot}${LOGIN_LIVE ? ` <a href="${DEMO_URL}">${c.T.common.demoBtn}</a>` : ""}</p>
     ${teyaBox(c.lang, "teya-wide")}
 
@@ -136,6 +213,7 @@ export const cenik = (c) => {
     <p class="small mt-1">${t.addonsNote}</p>
   </div>
 </section>
+${klicSection(c)}
 
 <section class="section">
   <div class="wrap">
@@ -311,7 +389,8 @@ export const eet = (c) => {
     ${t.limits.map((x) => `<p>${x}</p>`).join("\n    ")}
   </div>
 </section>
-${faqSection(c.T.cenik.faqTitle, t.faq, "section alt")}
+${klicSection(c, "section alt")}
+${faqSection(c.T.cenik.faqTitle, t.faq, "section")}
 ${cta(c, t.cta[0], t.cta[1])}`,
   };
 };

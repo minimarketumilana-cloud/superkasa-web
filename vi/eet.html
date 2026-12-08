@@ -156,7 +156,51 @@
   </div>
 </section>
 
-<section class="section alt">
+<section class="section alt klic" id="na-klic">
+  <div class="wrap">
+    <div class="klic-grid">
+      <div class="klic-info">
+        <span class="klic-eyebrow">Dịch vụ trả phí</span>
+        <h2>Thiết lập trọn gói cho EET 2.0</h2>
+        <p class="klic-lead">Không muốn tự cài đặt máy tính tiền? Chúng tôi làm giúp bạn – trong 2 ngày làm việc, bằng tiếng Séc hoặc tiếng Việt.</p>
+        <ul class="checks">
+          <li>Nhập hàng từ máy tính tiền khác hoặc từ ảnh chụp kệ hàng</li>
+          <li>Cài đặt máy in hóa đơn</li>
+          <li>Hướng dẫn qua điện thoại lấy chứng chỉ EET trên DIS+, bằng tiếng Séc hoặc tiếng Việt</li>
+        </ul>
+        <div class="klic-options">
+          <div class="klic-opt"><h3>Từ xa</h3><div class="klic-price">990 Kč</div><p class="klic-per">một lần, đã gồm DPH</p><p class="small">Qua điện thoại và hỗ trợ từ xa, ở bất cứ đâu tại Séc.</p></div>
+          <div class="klic-opt"><h3>Trực tiếp</h3><div class="klic-price">1 990 Kč</div><p class="klic-per">một lần, đã gồm DPH</p><p class="small">Chúng tôi đến cửa hàng ở Opava, Ostrava và lân cận.</p></div>
+        </div>
+        <p class="small">Hoàn tất trong 2 ngày làm việc kể từ khi thanh toán và gửi tài liệu (danh sách hàng hoặc ảnh). Bạn tự tạo chứng chỉ trên DIS+ bằng tài khoản của mình – chúng tôi hướng dẫn từng bước.</p>
+        <p class="small">Nếu không gấp, hỗ trợ miễn phí vẫn còn: gửi danh sách hàng, ảnh hoặc file xuất từ máy tính tiền khác đến <a href="mailto:info@superkasa.cz">info@superkasa.cz</a>, chúng tôi chuẩn bị hàng giúp bạn.</p>
+      </div>
+      <form class="card klic-form" data-setup-form data-api="https://app.superkasa.cz" data-done="Cảm ơn, chúng tôi đã nhận đơn. Chúng tôi sẽ gọi để hẹn lịch và cách thanh toán." data-error="Không gửi được đơn. Vui lòng gọi cho chúng tôi: +420 608 886 882." data-sending="Đang gửi…" novalidate>
+        <h3>Đặt thiết lập trọn gói</h3>
+        <fieldset class="klic-variant">
+          <legend>Bạn muốn thế nào</legend>
+          <label class="klic-radio"><input type="radio" name="variant" value="remote" checked><span>Từ xa · 990 Kč</span></label>
+          <label class="klic-radio"><input type="radio" name="variant" value="onsite"><span>Trực tiếp · 1 990 Kč</span></label>
+        </fieldset>
+        <label>Cửa hàng hoặc công ty<input name="name" required maxlength="120" autocomplete="organization"></label>
+        <div class="klic-row">
+          <label>Số điện thoại<input name="phone" type="tel" required maxlength="40" autocomplete="tel" inputmode="tel"></label>
+          <label>IČO (không bắt buộc)<input name="ico" maxlength="12" inputmode="numeric"></label>
+        </div>
+        <label>Email (không bắt buộc)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+        <label>Ghi chú (không bắt buộc)<textarea name="note" rows="3" maxlength="800" placeholder="Bạn chuyển hàng từ đâu, dùng máy in nào…"></textarea></label>
+        <input class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-gold" type="submit">Gửi đơn đặt</button>
+        <p class="klic-status" role="status" hidden></p>
+        <p class="small muted">Gửi đơn chưa phải trả tiền. Thanh toán trước: bằng mã QR trong máy tính tiền hoặc theo hóa đơn sau khi thống nhất.</p>
+        <p class="small muted">Dữ liệu chỉ dùng để xử lý đơn. <a href="ochrana-osobnich-udaju.html">Bảo vệ dữ liệu cá nhân</a></p>
+        <p class="small">Đã có SuperKasa? Bạn cũng đặt được trong máy tính tiền: Thanh toán SuperKasa → Thiết lập trọn gói.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap faq">
     <div class="section-head"><h2>Câu hỏi thường gặp</h2></div>
     <details>

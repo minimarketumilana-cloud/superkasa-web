@@ -982,3 +982,56 @@ html.skc-open .skc-bubble { background: var(--plum-dark); }
   .teya-rate small { margin: 0; }
   .teya-list { flex-direction: column; }
 }
+
+/* ===== SuperKasa Komplet a Spuštění na klíč (8. 12. 2026) ===== */
+/* Komplet: zvýrazněná volba pod třemi způsoby placení – vlevo cena, vpravo srovnání s doplňky jednotlivě. */
+.komplet { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; margin-top: 26px; padding: 30px 28px 26px; border-radius: var(--radius); background: var(--plum-dark); color: #fff; box-shadow: 0 18px 40px -24px rgba(40, 10, 30, .55); }
+.komplet h3 { margin: 0; font-size: 1.25rem; color: #fff; }
+.komplet .pay-price { color: #fff; }
+.komplet .pay-price small, .komplet-year { color: #f3dfca; }
+.komplet-year { margin: 0 0 12px; font-size: .97rem; }
+.komplet-lead { margin: 0 0 18px; color: #f6ecf1; }
+.komplet .pay-btn { width: auto; margin-bottom: 12px; }
+.komplet-note { margin: 0; font-size: .9rem; color: #e9d6df; }
+.komplet-compare { align-self: center; padding: 6px 18px; border-radius: var(--radius-sm); background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); }
+.komplet-compare table { font-size: .95rem; }
+.komplet-compare th, .komplet-compare td { padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, .12); color: #f6ecf1; font-weight: 400; }
+.komplet-compare td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.komplet-compare tfoot th, .komplet-compare tfoot td { font-weight: 600; }
+.komplet-single s { color: #d9c3cf; text-decoration-thickness: 2px; }
+.komplet-in th, .komplet-in td { border-bottom: 0; color: var(--gold); }
+.komplet-in strong { font-size: 1.15rem; }
+@media (max-width: 760px) { .komplet { grid-template-columns: 1fr; gap: 18px; padding: 28px 20px 22px; } .komplet .pay-btn { width: 100%; } }
+
+/* Spuštění na klíč: nabídka vlevo, krátký objednávkový formulář vpravo. */
+.klic-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+.klic-eyebrow { display: inline-block; margin-bottom: 10px; padding: 4px 12px; border-radius: 999px; background: var(--gold-soft); color: var(--plum-dark); font-size: .85rem; font-weight: 700; }
+.klic h2 { margin: 0 0 10px; }
+.klic-lead { margin: 0 0 18px; color: var(--muted); font-size: 1.05rem; }
+.klic-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+.klic-opt { padding: 18px 18px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--white); }
+.klic-opt h3 { margin: 0; font-size: 1rem; }
+.klic-price { margin: 6px 0 2px; font-size: 1.8rem; font-weight: 800; line-height: 1.1; color: var(--plum-dark); letter-spacing: -.01em; }
+.klic-per { margin: 0 0 8px; font-size: .85rem; color: var(--muted); }
+.klic-opt .small { margin: 0; }
+.klic-form { display: grid; gap: 14px; align-content: start; }
+.klic-form h3 { margin: 0; font-size: 1.15rem; }
+.klic-form label { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
+.klic-form input:not([type=radio]), .klic-form textarea { font: inherit; min-height: 48px; padding: 10px 14px; border-radius: 12px; border: 1px solid #d8d0c4; background: #fff; color: inherit; font-weight: 400; }
+.klic-form textarea { min-height: 84px; resize: vertical; }
+.klic-form input:focus, .klic-form textarea:focus { outline: 3px solid var(--plum-soft); border-color: var(--plum); }
+.klic-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.klic-variant { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.klic-variant legend { margin-bottom: 6px; padding: 0; font-weight: 600; font-size: .95rem; }
+.klic-radio { display: flex !important; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; font-weight: 500 !important; cursor: pointer; }
+.klic-radio:has(input:checked) { border-color: var(--plum); background: var(--plum-soft); }
+.klic-radio input { width: 18px; height: 18px; accent-color: var(--plum); }
+.klic-form .btn { justify-content: center; }
+.klic-form .small { margin: 0; font-size: .88rem; }
+.klic-status { margin: 0; padding: 10px 12px; border-radius: 10px; font-size: .95rem; font-weight: 600; }
+.klic-status.ok { background: #e6f3ec; color: var(--ok); }
+.klic-status.err { background: var(--warn-bg); color: #7a4b00; }
+.klic-status[hidden] { display: none; }
+.hp-field { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 900px) { .klic-grid { grid-template-columns: 1fr; gap: 24px; } }
+@media (max-width: 520px) { .klic-options, .klic-row { grid-template-columns: 1fr; } }
