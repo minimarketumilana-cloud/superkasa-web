@@ -7,6 +7,7 @@ const kc = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "&nbsp;");
 export default {
   common: {
     klic: {
+      nav: "Thiết lập trọn gói",
       eyebrow: "Dịch vụ trả phí",
       title: "Thiết lập trọn gói cho EET 2.0",
       lead: "Không muốn tự cài đặt máy tính tiền? Chúng tôi làm giúp bạn – trong 2 ngày làm việc, bằng tiếng Séc hoặc tiếng Việt.",
@@ -17,7 +18,7 @@ export default {
       ],
       per: "một lần, đã gồm DPH",
       when: "Hoàn tất trong 2 ngày làm việc kể từ khi thanh toán và gửi tài liệu (danh sách hàng hoặc ảnh). Bạn tự tạo chứng chỉ trên DIS+ bằng tài khoản của mình – chúng tôi hướng dẫn từng bước.",
-      free: 'Nếu không gấp, hỗ trợ miễn phí vẫn còn: gửi danh sách hàng, ảnh hoặc file xuất từ máy tính tiền khác đến <a href="mailto:info@superkasa.cz">info@superkasa.cz</a>, chúng tôi chuẩn bị hàng giúp bạn.',
+      free: 'Nếu không gấp, hỗ trợ miễn phí vẫn còn: gửi danh sách hàng, ảnh hoặc file xuất từ máy tính tiền khác trong SuperKasa (Quản lý → Nhập và chuyển hàng hóa) hoặc đến <a href="mailto:info@superkasa.cz">info@superkasa.cz</a>, chúng tôi chuẩn bị hàng giúp bạn.',
       inTill: "Đã có SuperKasa? Bạn cũng đặt được trong máy tính tiền: Thanh toán SuperKasa → Thiết lập trọn gói.",
       form: {
         title: "Đặt thiết lập trọn gói",
@@ -371,6 +372,7 @@ export default {
     addonsTitle: "Tiện ích trả thêm",
     addonsLead: "Gói đã có mọi thứ cho việc bán hàng thông thường. Khi cần nhiều hơn, bạn chỉ thêm đúng tiện ích mình thật sự dùng – cùng một giá cho mọi ngành hàng.",
     trialAddons: ["Miễn phí khi dùng thử", "Trong 10 ngày dùng thử, bạn dùng thử tất cả tiện ích miễn phí. Không ràng buộc – chỉ trả cho những gì bạn bật, và có thể tắt tiện ích bất cứ lúc nào.", "Bật tiện ích trong Quản lý → Hệ thống → Chức năng. Sau khi hết dùng thử, bạn chọn tiện ích khi thanh toán (Thanh toán trên thanh phía trên hoặc Quản lý → Hệ thống → Giấy phép và gói) và trả cùng một mã QR với gói. Nếu thêm tiện ích giữa kỳ đã trả, bạn chỉ trả thêm cho phần còn lại của kỳ."],
+    services: 'Máy in, ngăn kéo đựng tiền và bộ thiết bị trọn gói kèm máy tính tiền có ở <a href="prislusenstvi.html">Phụ kiện</a>. Chúng tôi cũng cài đặt máy giúp bạn: <a href="#na-klic">Thiết lập trọn gói</a> từ 990 Kč.',
     addonsNote: "Giá tính theo tháng, đã gồm thuế DPH, trả thêm ngoài gói (99 Kč). Trả theo năm, tiện ích chỉ tính 10 tháng. Bán Ăn tại chỗ / Mang đi và ghi nhận tiền boa đã có miễn phí trong gói, không phải tiện ích trả thêm. Tiện ích chỉ dùng được khi thuê, không thêm được vào giấy phép đã mua.",
     compareTitle: "So sánh các gói",
     compareLead: "Tất cả các gói cùng giá – 99 Kč/tháng hoặc 990 Kč/năm, đã gồm thuế DPH.",

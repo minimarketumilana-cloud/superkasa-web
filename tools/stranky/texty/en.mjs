@@ -7,6 +7,7 @@ const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 export default {
   common: {
     klic: {
+      nav: "Turnkey setup",
       eyebrow: "Paid service",
       title: "Turnkey setup for EET 2.0",
       lead: "Don't want to set up the till yourself? We do it for you – within 2 working days, in Czech or Vietnamese.",
@@ -17,7 +18,7 @@ export default {
       ],
       per: "one-off, incl. VAT",
       when: "Done within 2 working days of payment and receiving your materials (product list or photos). You create the DIS+ certificate yourself under your own login – we guide you step by step.",
-      free: 'If you are not in a hurry, free help stays: send your product list, photos or an export from another till to <a href="mailto:info@superkasa.cz">info@superkasa.cz</a> and we prepare the products for you.',
+      free: 'If you are not in a hurry, free help stays: send your product list, photos or an export from another till in SuperKasa (Admin → Import and transfer products) or to <a href="mailto:info@superkasa.cz">info@superkasa.cz</a> and we prepare the products for you.',
       inTill: "Already using SuperKasa? You can also order in the till: Pay for SuperKasa → Turnkey setup.",
       form: {
         title: "Order the turnkey setup",
@@ -371,6 +372,7 @@ export default {
     addonsTitle: "Paid add-ons",
     addonsLead: "The plan includes everything for everyday selling. When you need more, you add only the add-on you will really use – at the same price for every type of business.",
     trialAddons: ["Free during the trial", "During the 10-day trial you can try all add-ons for free. No commitment – you only pay for what you switch on, and you can switch an add-on off again at any time.", "Switch add-ons on in Admin → System → Register features. After the trial you pick them when you pay (Pay in the top bar or Admin → System → Licence and plan) and pay with one QR code together with the plan. If you add an add-on during a paid period, you only pay for the rest of that period."],
+    services: 'Printers, cash drawers and ready-made sets with the till are under <a href="prislusenstvi.html">Accessories</a>. We can also set the till up for you: <a href="#na-klic">Turnkey setup</a> from CZK 990.',
     addonsNote: "Prices are per month incl. VAT and are paid on top of the plan (CZK 99). Per year, an add-on costs 10 months. Eat in / Take away selling and tip records are free in the plans; they are not paid add-ons. Add-ons can only be used with rental; they cannot be added to a bought licence.",
     compareTitle: "Plan comparison",
     compareLead: "All plans cost the same – CZK 99 a month or CZK 990 a year incl. VAT.",

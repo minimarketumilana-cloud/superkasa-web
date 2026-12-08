@@ -3,6 +3,7 @@ import { CONTACT_EMAIL, DEMO_URL, LOGIN_LIVE, ORG, ORG_ID, PROVIDER, REGISTER_UR
 import { pageUrl } from "./i18n.mjs";
 import { FEATURE_ORDER } from "./obory.mjs";
 import { teyaBox } from "./terminal-texty.mjs";
+import { PERIFERIE } from "./periferie-texty.mjs";
 
 /** Počet ikon musí sedět s počtem karet v textech – jinak by se karta potichu nevykreslila. */
 const cards = (icons, texts) => {
@@ -211,6 +212,7 @@ export const cenik = (c) => {
       </article>
     </div>
     <p class="small mt-1">${t.addonsNote}</p>
+    <p class="small">${t.services}</p>
   </div>
 </section>
 ${klicSection(c)}
@@ -448,6 +450,7 @@ export const stazeni = (c) => {
     <div class="grid grid-3">
       ${cards(["monitor", "printer", "scan", "eet", "scale", "shield"], t.need)}
     </div>
+    <div class="actions"><a class="btn btn-ghost" href="prislusenstvi.html">${PERIFERIE[c.lang].fromStart}</a></div>
   </div>
 </section>
 ${cta(c, t.cta[0], t.cta[1])}`,

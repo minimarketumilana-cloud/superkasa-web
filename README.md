@@ -22,6 +22,8 @@ osobních údajů se nepřekládají: ve `vi/` a `en/` je krátká stránka „Z
 | `ke-stazeni.html` | Jen přesměrování na `jak-zacit.html` (stará adresa; meta refresh, `noindex`, není v sitemap). Nic se nestahuje |
 | `prihlaseni.html` | Přihlášení do pokladny e-mailem a heslem majitele: `js/site.js` pošle údaje na `https://app.superkasa.cz/api/cloud/login`, cloud najde obchod a pošle prohlížeč do jeho pokladny (`#prihlasit=` jednorázový kód, zařízení se samo spáruje). Když server neodpovídá, stránka to oznámí |
 | `navody.html`, články | Návody k EET 2.0, dokladům a pokladně (zdroje v `tools/stranky/clanky/`) |
+| `prislusenstvi.html` | Příslušenství k pokladně: jen vybavení, které kasa podporuje (tiskárny, čtečka, zásuvka, váha, displej, tablet), „cena na dotaz“ a nezávazná poptávka e-mailem (`js/prislusenstvi.js`, mailto na info@superkasa.cz, bez serveru a plateb). Modely, ceny a fotky doplňuje majitel v `tools/stranky/periferie-texty.mjs` (`PRODUKTY`); terminál Teya jen odkazem na `platebni-terminal.html` |
+| `partneri.html` | Partnerský program: 20 % z plateb doporučených obchodů za pronájem a doplňky (bez DPH) po 12 měsíců, odkaz `app.superkasa.cz/?zdroj=partner-…` (zdroj registrace ukládá kasa, admin ho ukazuje ve sloupci Zdroj), výplaty ručně. Texty v `tools/stranky/partneri-texty.mjs` |
 | `kontakt.html` | Kontakt na výrobce (bez DIČ – to se nezveřejňuje) |
 | `obchodni-podminky.html` | Obchodní podmínky pronájmu (v sitemap jen česky; `vi/` a `en/` mají krátkou `noindex` stránku s odkazem na české znění) |
 | `ochrana-osobnich-udaju.html` | Ochrana osobních údajů (stejně jako podmínky) |

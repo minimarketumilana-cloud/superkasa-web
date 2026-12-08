@@ -9,6 +9,7 @@ const kc = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "&nbsp;");
 export default {
   common: {
     klic: {
+      nav: "Spuštění na klíč",
       eyebrow: "Placená služba",
       title: "Spuštění na klíč do EET 2.0",
       lead: "Nechcete pokladnu nastavovat sami? Uděláme to za vás – do 2 pracovních dnů, česky i vietnamsky.",
@@ -19,7 +20,7 @@ export default {
       ],
       per: "jednorázově, včetně DPH",
       when: "Hotovo do 2 pracovních dnů od zaplacení a dodání podkladů (seznam zboží nebo fotky). Certifikát v DIS+ si vytváříte sami pod svým přihlášením – my vás provedeme krok za krokem.",
-      free: 'Bez spěchu zůstává pomoc zdarma: pošlete nám seznam zboží, fotky nebo export z jiné pokladny na <a href="mailto:info@superkasa.cz">info@superkasa.cz</a> a zboží připravíme za vás.',
+      free: 'Bez spěchu zůstává pomoc zdarma: seznam zboží, fotky nebo export z jiné pokladny pošlete v SuperKase (Správa → Import a přenos zboží) nebo na <a href="mailto:info@superkasa.cz">info@superkasa.cz</a> a zboží připravíme za vás.',
       inTill: "Máte už SuperKasu? Objednáte i v pokladně: Zaplatit SuperKasu → Spuštění na klíč.",
       form: {
         title: "Objednat spuštění na klíč",
@@ -375,6 +376,7 @@ export default {
     addonsTitle: "Placené doplňky",
     addonsLead: "Tarif obsahuje všechno pro běžný prodej. Když potřebujete víc, přidáte si jen ten doplněk, který opravdu využijete – za stejnou cenu ve všech oborech.",
     trialAddons: ["Ve zkoušce zdarma", "V 10denní zkoušce si vyzkoušíte všechny doplňky zdarma. Bez závazku – platí se jen to, co zapnete, a doplněk můžete kdykoli zase vypnout.", "Doplňky zapnete ve Správě → Systém → Funkce pokladny. Po zkoušce si je vyberete při placení (Zaplatit v liště nahoře nebo Správa → Systém → Licence a tarif) a zaplatíte jedním QR kódem spolu s tarifem. Když doplněk přidáte během zaplaceného období, doplatíte jen zbytek období."],
+    services: 'Tiskárny, zásuvky a hotové sestavy s kasou najdete v <a href="prislusenstvi.html">Příslušenství</a>. Kasu vám i nastavíme: <a href="#na-klic">Spuštění na klíč</a> od 990 Kč.',
     addonsNote: "Ceny jsou měsíčně včetně DPH a platí k tarifu (99 Kč). Ročně platíte za doplněk 10 měsíců. Prodej Na místě / S sebou a evidence spropitného jsou v tarifech zdarma, nejsou to placené doplňky. Doplňky lze používat jen v pronájmu, ke koupené licenci je přidat nejde.",
     compareTitle: "Srovnání tarifů",
     compareLead: "Všechny tarify stojí stejně – 99 Kč měsíčně nebo 990 Kč ročně včetně DPH.",

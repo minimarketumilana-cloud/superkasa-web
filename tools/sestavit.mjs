@@ -15,6 +15,8 @@ import { gdpr, legalStub, notFound, op } from "./stranky/pages3.mjs";
 import { clanekPage, navodyPage } from "./stranky/clanky.mjs";
 import { navodyObrazkyPage } from "./stranky/navody-obrazky.mjs";
 import { terminal } from "./stranky/terminal.mjs";
+import { periferie } from "./stranky/periferie.mjs";
+import { partneri } from "./stranky/partneri.mjs";
 import clankyCs from "./stranky/clanky/cs.mjs";
 import clankyVi from "./stranky/clanky/vi.mjs";
 import clankyEn from "./stranky/clanky/en.mjs";
@@ -95,7 +97,7 @@ for (const lang of LANGS) {
     .map((o) => [o.file, o.card]).concat([["obory.html", c.T.common.allObory]]);
   const legal = lang === "cs" ? [op, gdpr] : [legalStub(c, "op"), legalStub(c, "gdpr")];
   const pages = [index(c), oboryPage(c, footerObory), ...c.D.OBORY.map((o) => oborPage(c, o, footerObory)),
-    funkce(c), cenik(c), eet(c), stazeni(c), kontakt(c), terminal(c), prihlaseni(c), navodyPage(c, CLANKY[lang]), navodyObrazkyPage(c),
+    funkce(c), cenik(c), eet(c), stazeni(c), kontakt(c), terminal(c), periferie(c), partneri(c), prihlaseni(c), navodyPage(c, CLANKY[lang]), navodyObrazkyPage(c),
     ...CLANKY[lang].items.map((a) => clanekPage(c, CLANKY[lang], a)), ...legal, notFound(c)]
     .map((p) => ({ footerObory, ...p, ...(LEGAL_FILES.includes(p.file) ? { altLangs: ["cs"] } : {}) }));
 
@@ -185,7 +187,7 @@ Web je česky (${SITE}/), vietnamsky (${SITE}/vi/) a anglicky (${SITE}/en/); str
 
 ## Hlavní stránky
 
-${list(["index.html", "obory.html", "funkce.html", "cenik.html", "eet.html", "jak-zacit.html", "platebni-terminal.html", "kontakt.html"])}
+${list(["index.html", "obory.html", "funkce.html", "cenik.html", "eet.html", "jak-zacit.html", "platebni-terminal.html", "prislusenstvi.html", "partneri.html", "kontakt.html"])}
 
 ## Návody
 
