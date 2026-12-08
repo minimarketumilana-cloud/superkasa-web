@@ -39,7 +39,7 @@ export const klicSection = (c, cls = "section") => {
         <p class="small">${k.when}</p>
         <p class="small">${k.free}</p>
       </div>
-      <form class="card klic-form" data-setup-form data-api="https://app.superkasa.cz" data-done="${f.done}" data-error="${f.error}" data-sending="${f.sending}" novalidate>
+      <form class="card klic-form" method="post" action="#na-klic" data-setup-form data-api="https://app.superkasa.cz" data-done="${f.done}" data-error="${f.error}" data-sending="${f.sending}" novalidate>
         <h3>${f.title}</h3>
         <fieldset class="klic-variant">
           <legend>${f.variant}</legend>

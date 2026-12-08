@@ -311,7 +311,7 @@ ${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternat
 <link rel="stylesheet" href="${up}css/style.css?v=20261208a">
 ${fontPreload(lang, up)}
 <script>${INLINE_JS}</script>
-<script src="${up}js/site.js${configureUmami ? "?v=6" : ""}" defer></script>
+<script src="${up}js/site.js?v=${configureUmami ? "6-20261208" : "20261208"}" defer></script>
 <script src="${up}js/chat-superkasa.js?v=5" defer></script>
 ${scripts.map((src) => `<script src="${up}${src}" defer></script>
 `).join("")}${configureUmami ? umamiScript(up) : ""}${ld}</head>
