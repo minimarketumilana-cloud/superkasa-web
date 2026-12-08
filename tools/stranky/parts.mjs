@@ -5,6 +5,7 @@ import { LANG_INFO, LANGS, SITE, langHref, pageUrl } from "./i18n.mjs";
 import { TERMINAL } from "./terminal-texty.mjs";
 import { PERIFERIE } from "./periferie-texty.mjs";
 import { PARTNERI } from "./partneri-texty.mjs";
+import { ZVEREJNIT_PARTNERY, ZVEREJNIT_PRISLUSENSTVI } from "./zverejneni.mjs";
 export { SITE };
 export const INLINE_JS = 'document.documentElement.className+=" js"';
 
@@ -349,9 +350,9 @@ ${configureUmami ? umamiPanel(lang, file) + "\n" : ""}</main>
         <ul>
           ${NAV_FILES.map((href, i) => `<li><a href="${href}">${L.nav[i]}</a></li>`).join("\n          ")}
           <li><a href="platebni-terminal.html">${TERMINAL[lang].nav}</a></li>
-          <li><a href="prislusenstvi.html">${PERIFERIE[lang].nav}</a></li>
+          ${ZVEREJNIT_PRISLUSENSTVI ? `<li><a href="prislusenstvi.html">${PERIFERIE[lang].nav}</a></li>` : ""}
           <li><a href="cenik.html#na-klic">${T.common.klic.nav}</a></li>
-          <li><a href="partneri.html">${PARTNERI[lang].nav}</a></li>
+          ${ZVEREJNIT_PARTNERY ? `<li><a href="partneri.html">${PARTNERI[lang].nav}</a></li>` : ""}
           <li><a href="${DEMO_URL}">${L.demoLink}</a></li>
         </ul>
       </div>
