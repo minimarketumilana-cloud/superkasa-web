@@ -336,6 +336,15 @@ export default {
   <li>mật khẩu của tệp,</li>
   <li>số đơn vị ghi nhận từ DIS+.</li>
 </ul>
+<p><strong>Trong SuperKasa</strong> chỉ mất một phút:</p>
+<ol>
+  <li>Mở <strong>Quản lý → EET 2.0</strong>.</li>
+  <li>Ở <strong>Chứng chỉ máy tính tiền</strong> bấm <strong>Chọn tệp .p12</strong> và chọn tệp đã tải về.</li>
+  <li>Nhập mật khẩu từ ô màu xanh lá trong DIS+ vào ô <strong>Mật khẩu chứng chỉ</strong> rồi bấm <strong>Tải chứng chỉ</strong>. SuperKasa không lưu mật khẩu.</li>
+  <li>Điền <strong>Số đơn vị ghi nhận (cửa hàng)</strong>.</li>
+  <li>Bấm <strong>Kiểm tra kết nối</strong> (xem bước 6).</li>
+</ol>
+<p>Hướng dẫn này cũng có ngay trong máy: Quản lý → Tổng quan → thẻ <strong>Tiếp theo</strong> → EET 2.0 → <strong>Xem cách làm</strong>.</p>
 <p>Hãy kiểm tra máy tính tiền ghi đúng đơn vị. Nếu có hai cửa hàng, doanh thu của mỗi nơi phải đi theo số của nơi đó. Trong phần tổng hợp của DIS+, bạn sẽ thấy doanh thu có được gán đúng không.</p>
 <p>Hãy kiểm tra cả thời gian chờ phản hồi tối đa (mezní doba odezvy). Thời gian này phải ít nhất 2 giây.</p>`,
       },

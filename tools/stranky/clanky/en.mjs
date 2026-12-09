@@ -335,6 +335,15 @@ export default {
   <li>the password for the file,</li>
   <li>the recording unit number from DIS+.</li>
 </ul>
+<p><strong>In SuperKasa</strong> it takes a minute:</p>
+<ol>
+  <li>Open <strong>Admin → EET 2.0</strong>.</li>
+  <li>Under <strong>POS certificate</strong> tap <strong>Choose a .p12 file</strong> and pick the downloaded file.</li>
+  <li>Enter the password from the green box in DIS+ into <strong>Certificate password</strong> and tap <strong>Upload certificate</strong>. SuperKasa does not store the password.</li>
+  <li>Fill in the <strong>Recording unit (shop) number</strong>.</li>
+  <li>Tap <strong>Verify connection</strong> (see step 6).</li>
+</ol>
+<p>The same steps are in the register itself: Admin → Overview → <strong>Next</strong> card → EET 2.0 → <strong>Show me how</strong>.</p>
 <p>Check that the POS states the correct unit. If you have two premises, the sales of each must go under its own number. In the overview in DIS+ you will then see whether sales are assigned correctly.</p>
 <p>Also check the maximum response time (mezní doba odezvy). It must be at least 2 seconds.</p>`,
       },

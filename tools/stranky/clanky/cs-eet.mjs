@@ -317,6 +317,15 @@ export default [
   <li>heslo k souboru,</li>
   <li>číslo evidenční jednotky z DIS+.</li>
 </ul>
+<p><strong>V SuperKase</strong> to zvládnete za minutu:</p>
+<ol>
+  <li>Otevřete <strong>Správa → EET 2.0</strong>.</li>
+  <li>U <strong>Pokladní certifikát</strong> klepněte na <strong>Vyber soubor .p12</strong> a vyberte stažený soubor.</li>
+  <li>Do pole <strong>Heslo k certifikátu</strong> napište heslo ze zeleného pole v DIS+ a klepněte na <strong>Nahrát certifikát</strong>. Heslo SuperKasa neukládá.</li>
+  <li>Vyplňte <strong>Číslo evidenční jednotky (provozovny)</strong>.</li>
+  <li>Klepněte na <strong>Ověřit spojení</strong> (viz krok 6).</li>
+</ol>
+<p>Stejný postup najdete i přímo v kase: Správa → Přehled → karta <strong>Co dál</strong> → EET 2.0 → <strong>Ukázat jak</strong>.</p>
 <p>Zkontrolujte, že pokladna uvádí správnou jednotku. Máte-li dvě provozovny, tržba každé z nich musí jít pod její číslo. V přehledu v DIS+ pak uvidíte, jestli se tržby přiřazují správně.</p>
 <p>Zkontrolujte také mezní dobu odezvy. Musí být nejméně 2 sekundy.</p>`,
       },
