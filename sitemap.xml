@@ -281,6 +281,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://superkasa.cz/prihlaseni.html"/>
   </url>
   <url>
+    <loc>https://superkasa.cz/plakaty.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://superkasa.cz/plakaty.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://superkasa.cz/vi/plakaty.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://superkasa.cz/en/plakaty.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://superkasa.cz/plakaty.html"/>
+  </url>
+  <url>
+    <loc>https://superkasa.cz/mojekasa.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://superkasa.cz/mojekasa.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://superkasa.cz/vi/mojekasa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://superkasa.cz/en/mojekasa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://superkasa.cz/mojekasa.html"/>
+  </url>
+  <url>
     <loc>https://superkasa.cz/navody.html</loc>
     <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://superkasa.cz/navody.html"/>
@@ -677,6 +693,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://superkasa.cz/prihlaseni.html"/>
   </url>
   <url>
+    <loc>https://superkasa.cz/vi/plakaty.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://superkasa.cz/plakaty.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://superkasa.cz/vi/plakaty.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://superkasa.cz/en/plakaty.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://superkasa.cz/plakaty.html"/>
+  </url>
+  <url>
+    <loc>https://superkasa.cz/vi/mojekasa.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://superkasa.cz/mojekasa.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://superkasa.cz/vi/mojekasa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://superkasa.cz/en/mojekasa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://superkasa.cz/mojekasa.html"/>
+  </url>
+  <url>
     <loc>https://superkasa.cz/vi/navody.html</loc>
     <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://superkasa.cz/navody.html"/>
@@ -1059,6 +1091,22 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://superkasa.cz/vi/prihlaseni.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://superkasa.cz/en/prihlaseni.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://superkasa.cz/prihlaseni.html"/>
+  </url>
+  <url>
+    <loc>https://superkasa.cz/en/plakaty.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://superkasa.cz/plakaty.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://superkasa.cz/vi/plakaty.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://superkasa.cz/en/plakaty.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://superkasa.cz/plakaty.html"/>
+  </url>
+  <url>
+    <loc>https://superkasa.cz/en/mojekasa.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://superkasa.cz/mojekasa.html"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://superkasa.cz/vi/mojekasa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://superkasa.cz/en/mojekasa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://superkasa.cz/mojekasa.html"/>
   </url>
   <url>
     <loc>https://superkasa.cz/en/navody.html</loc>

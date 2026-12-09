@@ -17,6 +17,7 @@ import { navodyObrazkyPage } from "./stranky/navody-obrazky.mjs";
 import { terminal } from "./stranky/terminal.mjs";
 import { periferie } from "./stranky/periferie.mjs";
 import { partneri } from "./stranky/partneri.mjs";
+import { mojekasa, plakaty } from "./stranky/plakaty.mjs";
 import { ZVEREJNIT_PARTNERY, ZVEREJNIT_PRISLUSENSTVI } from "./stranky/zverejneni.mjs";
 import clankyCs from "./stranky/clanky/cs.mjs";
 import clankyVi from "./stranky/clanky/vi.mjs";
@@ -98,7 +99,7 @@ for (const lang of LANGS) {
     .map((o) => [o.file, o.card]).concat([["obory.html", c.T.common.allObory]]);
   const legal = lang === "cs" ? [op, gdpr] : [legalStub(c, "op"), legalStub(c, "gdpr")];
   const pages = [index(c), oboryPage(c, footerObory), ...c.D.OBORY.map((o) => oborPage(c, o, footerObory)),
-    funkce(c), cenik(c), eet(c), stazeni(c), kontakt(c), terminal(c), ...(ZVEREJNIT_PRISLUSENSTVI ? [periferie(c)] : []), ...(ZVEREJNIT_PARTNERY ? [partneri(c)] : []), prihlaseni(c), navodyPage(c, CLANKY[lang]), navodyObrazkyPage(c),
+    funkce(c), cenik(c), eet(c), stazeni(c), kontakt(c), terminal(c), ...(ZVEREJNIT_PRISLUSENSTVI ? [periferie(c)] : []), ...(ZVEREJNIT_PARTNERY ? [partneri(c)] : []), prihlaseni(c), plakaty(c), mojekasa(c), navodyPage(c, CLANKY[lang]), navodyObrazkyPage(c),
     ...CLANKY[lang].items.map((a) => clanekPage(c, CLANKY[lang], a)), ...legal, notFound(c)]
     .map((p) => ({ footerObory, ...p, ...(LEGAL_FILES.includes(p.file) ? { altLangs: ["cs"] } : {}) }));
 

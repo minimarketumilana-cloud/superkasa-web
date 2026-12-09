@@ -1111,3 +1111,9 @@ html.skc-open .skc-bubble { background: var(--plum-dark); }
 @media (max-width: 620px) { .pp-media { height: 92px; } .pp-media .ico { width: 60px; height: 60px; border-radius: 18px; } .pp-media .ico svg { width: 30px; height: 30px; } }
 @media (max-width: 767px) { body:has(.bnav) .pp-pill { bottom: calc(64px + 12px + env(safe-area-inset-bottom)); } }
 @media (prefers-reduced-motion: reduce) { .pp-pill, .pp-item { transition: none; } }
+
+/* Plakáty pro obchod (plakaty.html) */
+.poster img { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto 16px; border: 1px solid var(--line, #eadfd4); border-radius: 8px; box-shadow: 0 6px 20px rgba(29, 8, 24, .08); }
+.poster h2 { font-size: 1.3rem; margin: 0 0 6px; }
+.poster-dl { flex-wrap: wrap; gap: 8px; }
+.poster-dl .btn { min-height: 44px; padding: 0 14px; font-size: .95rem; }
