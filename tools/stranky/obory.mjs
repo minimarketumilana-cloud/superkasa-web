@@ -41,11 +41,12 @@ export const FEATURE_ORDER = ["stock", "expiry", "labels", "deposits", "scale", 
 
 export const TARIFFS = {
   obchod: { name: "Obchod", features: FEATURE_ORDER },
-  gastro: { name: "Gastro", features: ["stock", "deposits", "promo", "display", "qr", "tables", "tips"] },
-  sluzby: { name: "Služby", features: ["stock", "promo", "display", "qr", "tips"] },
+  // Od 11. 12. 2026 mají všechny tarify všechny funkce (ALL_FEATURES_IN_PLAN v src/domain/license.ts pokladny).
+  gastro: { name: "Gastro", features: FEATURE_ORDER },
+  sluzby: { name: "Služby", features: FEATURE_ORDER },
 };
 
-// Placené doplňky nad tarif – podle ADDONS v src/domain/license.ts (popisy zkrácené pro web).
+// Funkce pro náročnější provoz (dřív placené doplňky, od 11. 12. 2026 v ceně tarifu) – podle ADDONS v src/domain/license.ts (popisy zkrácené pro web).
 // Ceny v Kč měsíčně včetně DPH, ročně za 10 měsíců (2 měsíce zdarma), stejně jako v pokladně. Ve zkoušce jsou zdarma.
 const yearly = (month) => month * 10;
 export const ADDONS = [

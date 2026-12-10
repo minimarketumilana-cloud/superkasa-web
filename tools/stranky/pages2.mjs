@@ -71,7 +71,8 @@ export const cenik = (c) => {
   const kindNames = Object.fromEntries(KINDS);
   const k = t.komplet;
   // SuperKasa Komplet (majitel 7. 12. 2026): pronájem se všemi 5 doplňky za 199 Kč – srovnání s cenou doplňků jednotlivě.
-  const kompletCard = `
+  // Komplet zrušen 11. 12. 2026 (všechny funkce v ceně tarifu): bez textů komplet se karta nevykreslí.
+  const kompletCard = !k ? "" : `
     <article class="komplet" id="komplet">
       <span class="pay-badge">${k.badge}</span>
       <div class="komplet-main">
