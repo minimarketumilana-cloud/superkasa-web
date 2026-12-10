@@ -14,7 +14,7 @@ const cards = (icons, texts) => {
 const PLAN_KEYS = ["obchod", "gastro", "sluzby"];
 
 /**
- * Spuštění na klíč do EET 2.0 (placená služba, majitel 7. 12. 2026): 990 Kč na dálku, 1 990 Kč osobně. Nabídka
+ * Spuštění na klíč do EET 2.0 (majitel 7. 12. 2026; na dálku zdarma od 10. 12. 2026), osobně 1 990 Kč. Nabídka
  * a krátký objednávkový formulář – odešle se do SuperKasa Cloud (/api/cloud/setup-request, js/site.js), dodavatel
  * dostane e-mail a zavolá. Stejná sekce je na ceníku i na stránce EET 2.0 (id „na-klic“).
  */
@@ -34,7 +34,7 @@ export const klicSection = (c, cls = "section") => {
           ${k.items.map((x) => `<li>${x}</li>`).join("\n          ")}
         </ul>
         <div class="klic-options">
-          ${k.options.map(([name, price, note]) => `<div class="klic-opt"><h3>${name}</h3><div class="klic-price">${price}</div><p class="klic-per">${k.per}</p><p class="small">${note}</p></div>`).join("\n          ")}
+          ${k.options.map(([name, price, note], i) => `<div class="klic-opt"><h3>${name}</h3><div class="klic-price">${price}</div><p class="klic-per">${i === 0 && k.perFree ? k.perFree : k.per}</p><p class="small">${note}</p></div>`).join("\n          ")}
         </div>
         <p class="small">${k.when}</p>
         <p class="small">${k.free}</p>
