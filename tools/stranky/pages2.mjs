@@ -14,14 +14,13 @@ const cards = (icons, texts) => {
 const PLAN_KEYS = ["obchod", "gastro", "sluzby"];
 
 /**
- * Spuštění na klíč do EET 2.0 (majitel 7. 12. 2026; na dálku zdarma od 10. 12. 2026), osobně 1 990 Kč. Nabídka
+ * Spuštění na klíč do EET 2.0 (majitel 7. 12. 2026; na dálku zdarma od 10. 12. 2026, osobní návštěva se od 11. 12. nenabízí). Nabídka
  * a krátký objednávkový formulář – odešle se do SuperKasa Cloud (/api/cloud/setup-request, js/site.js), dodavatel
  * dostane e-mail a zavolá. Stejná sekce je na ceníku i na stránce EET 2.0 (id „na-klic“).
  */
 export const klicSection = (c, cls = "section") => {
   const k = c.T.common.klic;
   const f = k.form;
-  const variants = ["remote", "onsite"];
   return `
 <section class="${cls} klic" id="na-klic">
   <div class="wrap">
@@ -41,10 +40,6 @@ export const klicSection = (c, cls = "section") => {
       </div>
       <form class="card klic-form" data-setup-form data-api="https://app.superkasa.cz" data-done="${f.done}" data-error="${f.error}" data-sending="${f.sending}" novalidate>
         <h3>${f.title}</h3>
-        <fieldset class="klic-variant">
-          <legend>${f.variant}</legend>
-          ${variants.map((v, i) => `<label class="klic-radio"><input type="radio" name="variant" value="${v}"${i === 0 ? " checked" : ""}><span>${k.options[i][0]} · ${k.options[i][1]}</span></label>`).join("\n          ")}
-        </fieldset>
         <label>${f.name}<input name="name" required maxlength="120" autocomplete="organization"></label>
         <div class="klic-row">
           <label>${f.phone}<input name="phone" type="tel" required maxlength="40" autocomplete="tel" inputmode="tel"></label>

@@ -102,11 +102,11 @@ export const op = {
 
     <h2 id="na-klic">5c. Spuštění na klíč</h2>
     <ol>
-      <li>Uživatel si může objednat jednorázovou službu Spuštění na klíč do EET 2.0: import zboží z jiné pokladny nebo z fotek, nastavení tiskárny účtenek a telefonického průvodce vytvořením certifikátu pro evidenci tržeb v aplikaci DIS+ (česky nebo vietnamsky). Na dálku je služba zdarma. Osobní návštěva v okolí Opavy a Ostravy stojí 1 990 Kč včetně DPH.</li>
-      <li>Službu lze objednat v pokladně (Zaplatit SuperKasu → Spuštění na klíč), formulářem na webu poskytovatele nebo telefonicky. Osobní návštěva se platí předem bankovním převodem podle QR kódu s variabilním symbolem objednávky, nebo podle faktury po domluvě. Daňový doklad poskytovatel vystaví a zašle stejně jako u pronájmu (čl. 5 odst. 3).</li>
-      <li>Poskytovatel nastavení dokončí do 2 pracovních dnů od objednávky (u osobní návštěvy od připsání platby) a dodání podkladů (seznam zboží nebo fotky, údaje o tiskárně). Termín osobní návštěvy se domlouvá telefonicky.</li>
+      <li>Uživatel si může objednat jednorázovou službu Spuštění na klíč do EET 2.0: import zboží z jiné pokladny nebo z fotek, nastavení tiskárny účtenek a telefonického průvodce vytvořením certifikátu pro evidenci tržeb v aplikaci DIS+ (česky nebo vietnamsky). Služba je zdarma.</li>
+      <li>Službu lze objednat v pokladně (Zaplatit SuperKasu → Spuštění na klíč), formulářem na webu poskytovatele nebo telefonicky. Za službu se nic neplatí.</li>
+      <li>Poskytovatel nastavení dokončí do 2 pracovních dnů od objednávky a dodání podkladů (seznam zboží nebo fotky, údaje o tiskárně).</li>
       <li>Certifikát v aplikaci DIS+ si uživatel vytváří sám pod svými přístupovými údaji; poskytovatel ho jen provází a přístupové údaje k DIS+ nepřebírá. Správnost zboží, cen a sazeb DPH po importu si uživatel zkontroluje; za údaje v pokladně a za evidenci tržeb odpovídá uživatel (čl. 8).</li>
-      <li>Dokud poskytovatel se službou nezačal, může ji uživatel zrušit a poskytovatel mu vrátí celou zaplacenou částku. Bezplatná pomoc s nastavením tím není dotčena.</li>
+      <li>Objednávku může uživatel kdykoli zrušit.</li>
     </ol>
 
     <h2>6. Doba trvání a ukončení</h2>

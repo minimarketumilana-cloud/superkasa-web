@@ -182,7 +182,7 @@ export default [
 </ol>
 <p>V pokladně se pronájem jmenuje licence – najdete ho ve <strong>Správě → Systém → Licence a tarif</strong>.</p>
 <aside class="note warn"><p>Platba QR kódem se spáruje sama, obvykle během pár minut po připsání na náš účet, a pronájem se prodlouží bez dalšího kroku. Když QR platbu v pokladně nevidíte nebo se platba nespárovala do druhého pracovního dne, zavolejte nám a pošleme vám licenční klíč. Vložíte ho ve <strong>Správě → Systém → Licence a tarif</strong> do pole <strong>Licenční klíč</strong> a klepnete na <strong>Aktivovat</strong>.</p></aside>
-<p>Po skončení zkoušky prodáváte ještě 3 dny s upozorněním, po skončení zaplaceného období také 3 dny (rezerva na připsání platby). Pak pokladna přejde na tarif Zdarma: prodej, účtenky, uzávěrka a EET 2.0 běží dál, jen na 1 zařízení, s nejvýš 300 položkami zboží a bez placených funkcí. Data, doklady, uzávěrky, vratky a export fungují dál.</p>
+<p>Po skončení zkoušky prodáváte ještě 3 dny s upozorněním, po skončení zaplaceného období také 3 dny (rezerva na připsání platby). Pak je potřeba zaplatit. Data, doklady, uzávěrky a export zůstávají a po zaplacení vše hned pokračuje.</p>
 <p><strong>Jazyk.</strong> Vlajka nahoře přepne češtinu, vietnamštinu nebo angličtinu. Každý prodavač má svůj jazyk. Doklad pro zákazníka je vždy česky.</p>`,
       },
     ],
@@ -603,7 +603,7 @@ export default [
         id: "kolik-zarizeni",
         h2: "Kolik zařízení je v tarifu",
         html: `
-<p>V každém placeném tarifu je <strong>až 10 zařízení</strong>, v tarifu Zdarma 1. Počítá se každý počítač, tablet, telefon i každý prohlížeč, který se přihlásí jako nové zařízení. Kolik jich máte, uvidíte ve <strong>Správě → Systém → Licence a tarif</strong> v řádku <strong>Zařízení</strong>.</p>
+<p>V každém tarifu je <strong>až 10 zařízení</strong>. Počítá se každý počítač, tablet, telefon i každý prohlížeč, který se přihlásí jako nové zařízení. Kolik jich máte, uvidíte ve <strong>Správě → Systém → Licence a tarif</strong> v řádku <strong>Zařízení</strong>.</p>
 <ul>
 <li>Když je limit plný, pokladna ukáže <strong>Nahradit staré zařízení</strong>. Vyberete to, které už nepoužíváte.</li>
 <li>Staré zařízení odeberete ve <strong>Správě → Zařízení</strong> tlačítkem <strong>Odebrat</strong>.</li>
@@ -810,7 +810,7 @@ ${teyaBox("cs", "teya-wide")}`,
 <li>Ve <strong>Správě → EET 2.0</strong> nahrajte soubor a heslo a klepněte na <strong>Ověřit spojení</strong>.</li>
 <li>V roce 2026 můžete zvolit režim <strong>Nanečisto</strong>. Ostré EET zapněte k 1. 1. 2027, nejpozději k první tržbě v roce 2027.</li>
 </ol>
-<p>Ostré EET běží i v 10denní zkoušce, v placeném tarifu i v tarifu Zdarma. Podrobný postup je v návodu <a href="eet-2-0-krok-za-krokem.html">EET 2.0 krok za krokem</a>. Web SuperKasa je i <a href="vi/index.html">ve vietnamštině</a>.</p>
+<p>Ostré EET běží už v 10denní zkoušce. Podrobný postup je v návodu <a href="eet-2-0-krok-za-krokem.html">EET 2.0 krok za krokem</a>. Web SuperKasa je i <a href="vi/index.html">ve vietnamštině</a>.</p>
 <p>Pomůžeme vám po telefonu, i ve vietnamštině: <a href="tel:+420608886882">+420&nbsp;608&nbsp;886&nbsp;882</a>. Nastavení pokladny projdeme s vámi.</p>`,
       },
     ],
@@ -911,7 +911,6 @@ ${teyaBox("cs", "teya-wide")}`,
 <ul>
   <li>Stojí 99 Kč měsíčně nebo 990 Kč ročně včetně DPH, stejně pro kterýkoli obor. Prvních 10 dní je zdarma.</li>
   <li>V každém placeném tarifu je sklad, EET 2.0 a až 10 zařízení; cenovky jsou v tarifu Obchod.</li>
-  <li>Bez zaplacení pokladna přejde na tarif Zdarma: 1 zařízení, nejvýš 300 položek zboží, bez skladu.</li>
   <li>Běží v prohlížeči na vašem počítači, tabletu nebo mobilu.</li>
   <li>Obsluha je česky, vietnamsky a anglicky.</li>
   <li>Při výpadku internetu prodáváte dál.</li>
