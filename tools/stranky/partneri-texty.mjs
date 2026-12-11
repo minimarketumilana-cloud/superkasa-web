@@ -28,7 +28,7 @@ export const PARTNERI = {
     faq: [
       ["Kolik můžu vydělat?", "Obchod s ročním pronájmem za 990 Kč (818 Kč bez DPH) vám přinese zhruba 164 Kč. Se SuperKasa Komplet (1 990 Kč ročně, 1 645 Kč bez DPH) je to zhruba 329 Kč. Deset doporučených obchodů s Kompletem tedy zhruba 3 290 Kč za rok."],
       ["Co když obchod přijde bez odkazu?", "Napište nám název obchodu a IČO do 30 dnů od registrace, přiřadíme ho k vám ručně."],
-      ["Musím obchodu pomáhat s nastavením?", "Nemusíte. Podporu dělá SuperKasa, česky i vietnamsky. Když chcete, můžete obchodu nabídnout naše placené <a href=\"cenik.html#na-klic\">Spuštění na klíč</a> (od 990 Kč)."],
+      ["Musím obchodu pomáhat s nastavením?", "Nemusíte. Podporu dělá SuperKasa, česky i vietnamsky. Když chcete, můžete obchodu nabídnout naše <a href=\"cenik.html#na-klic\">Spuštění na klíč</a> (na dálku zdarma)."],
       ["Platí program i pro platební terminál?", "Ne. Terminál Teya zařizujeme sami, partnerský podíl je jen z plateb za SuperKasu."],
     ],
     ctaTitle: "Chcete se stát partnerem?",
@@ -60,7 +60,7 @@ export const PARTNERI = {
     faq: [
       ["Tôi có thể kiếm được bao nhiêu?", "Một cửa hàng thuê năm 990 Kč (818 Kč chưa VAT) mang lại cho bạn khoảng 164 Kč. Với gói SuperKasa Komplet (1 990 Kč mỗi năm, 1 645 Kč chưa VAT) là khoảng 329 Kč. Mười cửa hàng dùng gói Komplet khoảng 3 290 Kč mỗi năm."],
       ["Nếu cửa hàng đăng ký không qua đường dẫn thì sao?", "Gửi cho chúng tôi tên cửa hàng và IČO trong 30 ngày kể từ khi đăng ký, chúng tôi sẽ gán cho bạn."],
-      ["Tôi có phải giúp cửa hàng cài đặt không?", "Không cần. SuperKasa hỗ trợ bằng tiếng Việt và tiếng Séc. Nếu muốn, bạn có thể giới thiệu dịch vụ trả phí <a href=\"cenik.html#na-klic\">Thiết lập trọn gói</a> của chúng tôi (từ 990 Kč)."],
+      ["Tôi có phải giúp cửa hàng cài đặt không?", "Không cần. SuperKasa hỗ trợ bằng tiếng Việt và tiếng Séc. Nếu muốn, bạn có thể giới thiệu dịch vụ <a href=\"cenik.html#na-klic\">Thiết lập trọn gói</a> của chúng tôi (từ xa miễn phí)."],
       ["Chương trình có áp dụng cho máy quẹt thẻ không?", "Không. Máy quẹt thẻ Teya do chúng tôi tự lo, phần chia đối tác chỉ từ các khoản trả cho SuperKasa."],
     ],
     ctaTitle: "Bạn muốn trở thành đối tác?",
@@ -92,7 +92,7 @@ export const PARTNERI = {
     faq: [
       ["How much can I earn?", "A shop on the CZK 990 yearly plan (CZK 818 excl. VAT) brings you about CZK 164. With SuperKasa Komplet (CZK 1,990 a year, CZK 1,645 excl. VAT) it is about CZK 329. Ten referred shops with Komplet make roughly CZK 3,290 a year."],
       ["What if a shop signs up without the link?", "Send us the shop name and company ID within 30 days of sign-up and we assign it to you manually."],
-      ["Do I have to help the shop with setup?", "No. SuperKasa provides support in Czech and Vietnamese. If you like, you can offer the shop our paid <a href=\"cenik.html#na-klic\">Turnkey setup</a> (from CZK 990)."],
+      ["Do I have to help the shop with setup?", "No. SuperKasa provides support in Czech and Vietnamese. If you like, you can offer the shop our <a href=\"cenik.html#na-klic\">Turnkey setup</a> (free remotely)."],
       ["Does the programme cover the card terminal?", "No. We arrange Teya terminals ourselves; the partner share is only from payments for SuperKasa."],
     ],
     ctaTitle: "Want to become a partner?",

@@ -20,8 +20,10 @@ const NOTICE_WAYS = `telefonicky na čísle ${PHONE}${EMAIL ? `, e-mailem na ${E
 // 8. 12. 2026: SuperKasa Komplet (čl. 5 odst. 1) a placené Spuštění na klíč (čl. 5c) – nové volitelné nabídky, stávajícím
 // uživatelům nic neubírají, proto platí hned.
 // Větev aplikace-podklady (verze od 21. 12.) při sloučení musí převzít čl. 2, 4, 5 odst. 1, 5b, 5c, 6 odst. 3 a 12 odst. 1 odsud.
-const EFFECTIVE = "8. 12. 2026";
-const VERSION = "2026-12-08";
+// 11. 12. 2026: všechny funkce v ceně (čl. 5 odst. 1 a 6, čl. 5a odst. 1), Spuštění na klíč na dálku zdarma (čl. 5c) – jen ve prospěch
+// uživatele, proto platí hned.
+const EFFECTIVE = "11. 12. 2026";
+const VERSION = "2026-12-11";
 
 export const op = {
   file: "obchodni-podminky.html",
@@ -72,17 +74,17 @@ export const op = {
 
     <h2>5. Cena a platby</h2>
     <ol>
-      <li>Cena pronájmu je 99 Kč měsíčně nebo 990 Kč ročně, včetně DPH. Poskytovatel je plátcem DPH. Placené doplňky mají cenu uvedenou v pokladně (Správa → Systém → Licence a tarif) a na webu poskytovatele. Pronájem se všemi placenými doplňky (SuperKasa Komplet) stojí 199 Kč měsíčně nebo 1 990 Kč ročně, včetně DPH; jinou sestavu doplňků platí uživatel podle cen jednotlivých doplňků. Přechod na SuperKasa Komplet během zaplaceného období se doplácí jen za zbývající část období. Aktualizace, nové funkce a podpora jsou v ceně pronájmu.</li>
+      <li>Cena pronájmu je 99 Kč měsíčně nebo 990 Kč ročně, včetně DPH. Poskytovatel je plátcem DPH. Pronájem zahrnuje všechny funkce pokladny; poskytovatel nenabízí placené doplňky. Uživatelům, kteří měli zaplacené doplňky nebo SuperKasa Komplet, se zbývající zaplacené období prodlužuje v poměru původní a nové ceny. Aktualizace, nové funkce a podpora jsou v ceně pronájmu.</li>
       <li>Platí se předem za celé období bankovním převodem podle QR kódu a platebních údajů zobrazených v pokladně. Chce-li uživatel v pronájmu pokračovat bez přerušení, zaplatí další období nejpozději posledním dnem zaplaceného (nebo zkušebního) období; pronájem prodlouží i platba připsaná během 3denní lhůty podle čl. 4 odst. 3 a čl. 6 odst. 2. Zaplacení dalšího období je na rozhodnutí uživatele: jeho nezaplacením nevzniká dluh ani prodlení, jen pokladna přejde na tarif Zdarma podle odstavce 6. Připsanou platbu poskytovatel přiřadí k účtu obchodu (podle variabilního symbolu) a pronájem bez zbytečného odkladu prodlouží o zaplacené období, aniž by uživatel musel cokoli dalšího udělat. Částka, která nepokryje celé období, i přeplatek zůstávají jako kredit a započtou se při další platbě.</li>
       <li>Daňový doklad k přijaté platbě poskytovatel vystaví do 15 dnů od jejího připsání a zašle ho elektronicky na e-mail uživatele.</li>
       <li>Cenu pro další období může poskytovatel změnit; změnu oznámí e-mailem nejméně 30 dní předem. Nová cena platí jen pro období zaplacená po účinnosti změny. Snížení ceny platí bez této lhůty, protože je v prospěch uživatele.</li>
       <li>Přechodné ustanovení: do 12. 11. 2026 byla cena pronájmu 189 Kč měsíčně a 2 041 Kč ročně, do 23. 11. 2026 pak 149 Kč měsíčně a 1 490 Kč ročně a cena koupě licence 4 000 Kč. Uživatelé, kteří platili podle dřívější ceny, platí od příštího zaplaceného období novou nižší cenu 99 Kč měsíčně nebo 990 Kč ročně. Kredit z dřívějších plateb se započte v nové ceně. Již zaplacené období se nemění a nevzniká z něj nárok na vrácení rozdílu.</li>
-      <li>Tarif Zdarma: nemá-li uživatel po skončení zkušební doby nebo zaplaceného období a 3denní lhůty (čl. 4 odst. 3, čl. 6 odst. 2) zaplacený tarif, pokladna bez poplatku přejde na tarif Zdarma. V něm uživatel dál prodává, vystavuje doklady, eviduje tržby v systému EET 2.0, dělá uzávěrky a vratky a exportuje data, a to na 1 zařízení, s nejvýše 300 položkami zboží, bez dalších funkcí tarifu a bez placených doplňků. Zaplacením tarifu se všechny funkce tarifu znovu odemknou.</li>
+      <li>Tarif Zdarma: nemá-li uživatel po skončení zkušební doby nebo zaplaceného období a 3denní lhůty (čl. 4 odst. 3, čl. 6 odst. 2) zaplacený tarif, pokladna bez poplatku přejde na tarif Zdarma. V něm uživatel dál prodává, vystavuje doklady, eviduje tržby v systému EET 2.0, dělá uzávěrky a vratky a exportuje data, a to na 1 zařízení, s nejvýše 300 položkami zboží, bez kontroly hotovosti a bez funkcí docházka, věrnost a dárkové poukazy, rezervace, receptury a kontrola obsluhy. Zaplacením tarifu se všechny funkce tarifu znovu odemknou.</li>
     </ol>
 
     <h2>5a. Koupě licence</h2>
     <ol>
-      <li>Místo pronájmu může uživatel koupit licenci za 2 990 Kč včetně DPH, jednorázově. Koupě se platí stejně jako pronájem (čl. 5 odst. 2); koupi uživatel zvolí v pokladně, za koupi se považuje i platba přesně 2 990 Kč. Licence se týká tarifu bez placených doplňků; doplňky lze používat jen v pronájmu.</li>
+      <li>Místo pronájmu může uživatel koupit licenci za 2 990 Kč včetně DPH, jednorázově. Koupě se platí stejně jako pronájem (čl. 5 odst. 2); koupi uživatel zvolí v pokladně, za koupi se považuje i platba přesně 2 990 Kč. Koupená licence zahrnuje všechny funkce pokladny.</li>
       <li>Koupenou licenci může uživatel používat bez časového omezení. Pokladna běží v SuperKasa Cloud (čl. 3), provoz a zálohy jsou v ceně koupě.</li>
       <li>Po dobu 2 let od zaplacení koupě (u uživatele se zaplaceným pronájmem od konce zaplaceného období) má uživatel v ceně nové funkce, podporu a záruku podle čl. 10. Poté pokladna funguje dál bez omezení, ale bez nových funkcí vydaných po tomto datu a bez podpory.</li>
       <li>Úpravy nutné kvůli právním předpisům (zejména evidence tržeb EET 2.0, změny sazeb a pravidel DPH a povinné náležitosti dokladů) a bezpečnostní opravy dostane koupená licence vždy zdarma, i po skončení 2 let, aby pokladna nebyla v rozporu se zákonem.</li>
@@ -98,13 +100,13 @@ export const op = {
       <li>Vrácením peněz skončí zaplacené období pronájmu i koupená licence a pokladna přejde na tarif Zdarma (čl. 5 odst. 6); data účtu obchodu zůstávají. Pozdější platby se řídí čl. 5 a záruka se na ně již nevztahuje.</li>
     </ol>
 
-    <h2 id="na-klic">5c. Spuštění na klíč (placená služba)</h2>
+    <h2 id="na-klic">5c. Spuštění na klíč</h2>
     <ol>
-      <li>Uživatel si může objednat jednorázovou službu Spuštění na klíč do EET 2.0: import zboží z jiné pokladny nebo z fotek, nastavení tiskárny účtenek a telefonického průvodce vytvořením certifikátu pro evidenci tržeb v aplikaci DIS+ (česky nebo vietnamsky). Cena je 990 Kč na dálku a 1 990 Kč při osobní návštěvě v okolí Opavy a Ostravy, včetně DPH.</li>
-      <li>Službu lze objednat v pokladně (Zaplatit SuperKasu → Spuštění na klíč), formulářem na webu poskytovatele nebo telefonicky. Platí se předem bankovním převodem podle QR kódu s variabilním symbolem objednávky, nebo podle faktury po domluvě. Daňový doklad poskytovatel vystaví a zašle stejně jako u pronájmu (čl. 5 odst. 3).</li>
-      <li>Poskytovatel nastavení dokončí do 2 pracovních dnů od připsání platby a dodání podkladů (seznam zboží nebo fotky, údaje o tiskárně). Termín osobní návštěvy se domlouvá telefonicky.</li>
+      <li>Uživatel si může objednat jednorázovou službu Spuštění na klíč do EET 2.0: import zboží z jiné pokladny nebo z fotek, nastavení tiskárny účtenek a telefonického průvodce vytvořením certifikátu pro evidenci tržeb v aplikaci DIS+ (česky nebo vietnamsky). Služba je zdarma.</li>
+      <li>Službu lze objednat v pokladně (Zaplatit SuperKasu → Spuštění na klíč), formulářem na webu poskytovatele nebo telefonicky. Za službu se nic neplatí.</li>
+      <li>Poskytovatel nastavení dokončí do 2 pracovních dnů od objednávky a dodání podkladů (seznam zboží nebo fotky, údaje o tiskárně).</li>
       <li>Certifikát v aplikaci DIS+ si uživatel vytváří sám pod svými přístupovými údaji; poskytovatel ho jen provází a přístupové údaje k DIS+ nepřebírá. Správnost zboží, cen a sazeb DPH po importu si uživatel zkontroluje; za údaje v pokladně a za evidenci tržeb odpovídá uživatel (čl. 8).</li>
-      <li>Dokud poskytovatel se službou nezačal, může ji uživatel zrušit a poskytovatel mu vrátí celou zaplacenou částku. Bezplatná pomoc s nastavením tím není dotčena.</li>
+      <li>Objednávku může uživatel kdykoli zrušit.</li>
     </ol>
 
     <h2>6. Doba trvání a ukončení</h2>

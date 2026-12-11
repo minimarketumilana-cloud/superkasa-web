@@ -1057,7 +1057,7 @@ export default {
 <li>Chạm vào <strong>Tôi đã trả – kiểm tra</strong>.</li>
 </ol>
 <aside class="note warn"><p>Thanh toán QR được ghép tự động, thường trong vài phút sau khi tiền vào tài khoản của chúng tôi, và giấy phép được gia hạn mà bạn không cần làm gì thêm. Nếu bạn không thấy thanh toán QR trong máy tính tiền, hoặc đến ngày làm việc tiếp theo thanh toán vẫn chưa được ghép, hãy gọi cho chúng tôi và chúng tôi sẽ gửi mã giấy phép. Mã giấy phép thì bạn dán vào ô <strong>Mã giấy phép</strong> và chạm vào <strong>Kích hoạt</strong>.</p></aside>
-<p>Sau khi hết thời gian dùng thử, bạn còn bán được 3 ngày kèm thông báo nhắc, sau khi hết thời gian đã trả cũng là 3 ngày (để kịp nhận tiền). Sau đó máy chuyển sang gói Miễn phí: bán hàng, hóa đơn, chốt ca và EET 2.0 vẫn chạy trên 1 thiết bị, tối đa 300 mặt hàng và không có chức năng trả phí. Dữ liệu, hóa đơn, chốt ca, trả hàng và xuất dữ liệu vẫn hoạt động.</p>
+<p>Sau khi hết thời gian dùng thử, bạn còn bán được 3 ngày kèm thông báo nhắc, sau khi hết thời gian đã trả cũng là 3 ngày (để kịp nhận tiền). Sau đó cần thanh toán. Dữ liệu, hóa đơn, chốt ca và xuất dữ liệu vẫn được giữ, thanh toán xong là tiếp tục ngay.</p>
 <p><strong>Ngôn ngữ.</strong> Lá cờ ở phía trên chuyển giữa tiếng Séc, tiếng Việt và tiếng Anh. Mỗi nhân viên có ngôn ngữ riêng. Hóa đơn cho khách luôn bằng tiếng Séc.</p>`,
       },
     ],
@@ -1475,7 +1475,7 @@ export default {
         id: "kolik-zarizeni",
         h2: "Trong gói có bao nhiêu thiết bị",
         html: `
-<p>Mỗi gói trả phí có <strong>tối đa 10 thiết bị</strong>, gói Miễn phí có 1 thiết bị. Mỗi máy tính, máy tính bảng, điện thoại và mỗi trình duyệt đăng nhập như một thiết bị mới đều được tính. Bạn xem số thiết bị đang có trong <strong>Quản lý → Hệ thống → Giấy phép và gói</strong>, ở dòng <strong>Thiết bị</strong>.</p>
+<p>Mỗi gói có <strong>tối đa 10 thiết bị</strong>. Mỗi máy tính, máy tính bảng, điện thoại và mỗi trình duyệt đăng nhập như một thiết bị mới đều được tính. Bạn xem số thiết bị đang có trong <strong>Quản lý → Hệ thống → Giấy phép và gói</strong>, ở dòng <strong>Thiết bị</strong>.</p>
 <ul>
 <li>Khi đã hết hạn mức, máy hiện <strong>Thay thiết bị cũ</strong>. Bạn chọn thiết bị không còn dùng.</li>
 <li>Bạn gỡ thiết bị cũ trong <strong>Quản lý → Thiết bị</strong> bằng nút <strong>Gỡ bỏ</strong>.</li>
@@ -1681,7 +1681,7 @@ ${teyaBox("vi", "teya-wide")}`,
 <li>Trong <strong>Quản lý → EET 2.0</strong>, tải tệp và mật khẩu lên rồi chạm vào <strong>Kiểm tra kết nối</strong>.</li>
 <li>Trong năm 2026, bạn có thể chọn chế độ <strong>Chạy thử</strong>. Hãy bật EET thật vào ngày 1 tháng 1 năm 2027, chậm nhất là lúc có khoản doanh thu đầu tiên của năm 2027.</li>
 </ol>
-<p>EET thật chạy cả trong 10 ngày dùng thử, ở gói trả phí và ở gói Miễn phí. Cách làm chi tiết có trong hướng dẫn <a href="eet-2-0-krok-za-krokem.html">EET 2.0 từng bước</a>.</p>
+<p>EET thật chạy ngay trong 10 ngày dùng thử. Cách làm chi tiết có trong hướng dẫn <a href="eet-2-0-krok-za-krokem.html">EET 2.0 từng bước</a>.</p>
 <p>Chúng tôi hỗ trợ qua điện thoại, cả bằng tiếng Việt: <a href="tel:+420608886882">+420&nbsp;608&nbsp;886&nbsp;882</a>. Chúng tôi sẽ cùng bạn thiết lập máy.</p>`,
       },
     ],
@@ -1782,7 +1782,6 @@ ${teyaBox("vi", "teya-wide")}`,
 <ul>
   <li>Giá 99 Kč mỗi tháng hoặc 990 Kč mỗi năm, đã gồm thuế DPH, như nhau cho mọi ngành hàng. 10 ngày đầu miễn phí.</li>
   <li>Mọi gói trả phí đều có kho, EET 2.0 và tối đa 10 thiết bị; nhãn giá có trong gói Cửa hàng.</li>
-  <li>Nếu không trả phí, máy chuyển sang gói Miễn phí: 1 thiết bị, nhiều nhất 300 mặt hàng, không có kho.</li>
   <li>Chạy trên trình duyệt ở máy tính, máy tính bảng hoặc điện thoại của bạn.</li>
   <li>Giao diện có tiếng Séc, tiếng Việt và tiếng Anh.</li>
   <li>Mất internet bạn vẫn bán tiếp được.</li>

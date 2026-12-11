@@ -1057,7 +1057,7 @@ export default {
 <li>Tap <strong>I've paid – check now</strong>.</li>
 </ol>
 <aside class="note warn"><p>A QR payment is matched automatically, usually within a few minutes after it reaches our account, and the licence is extended with no further step. If you do not see the QR payment in the POS, or the payment has not been matched by the next working day, call us and we will send you a licence key. You enter the licence key in the <strong>Licence key</strong> field and tap <strong>Activate</strong>.</p></aside>
-<p>After the trial ends you can still sell for 3 days with a warning, and after a paid period ends also for 3 days (time for the payment to arrive). Then the POS switches to the Free plan: sales, receipts, closings and EET 2.0 keep running on 1 device, with at most 300 products and without paid features. Data, receipts, closings, refunds and export keep working.</p>
+<p>After the trial ends you can still sell for 3 days with a warning, and after a paid period ends also for 3 days (time for the payment to arrive). After that, payment is needed. Data, receipts, closings and export stay, and everything continues as soon as you pay.</p>
 <p><strong>Language.</strong> The flag at the top switches between Czech, Vietnamese and English. Each cashier has their own language. The customer receipt is always in Czech.</p>`,
       },
     ],
@@ -1478,7 +1478,7 @@ export default {
         id: "kolik-zarizeni",
         h2: "How many devices the plan includes",
         html: `
-<p>Every paid plan includes <strong>up to 10 devices</strong>; the Free plan has 1. Each computer, tablet, phone and each browser that signs in as a new device counts. You can see how many you have in <strong>Admin → System → Licence and plan</strong> in the <strong>Devices</strong> row.</p>
+<p>Every plan includes <strong>up to 10 devices</strong>. Each computer, tablet, phone and each browser that signs in as a new device counts. You can see how many you have in <strong>Admin → System → Licence and plan</strong> in the <strong>Devices</strong> row.</p>
 <ul>
 <li>When the limit is full, the POS shows <strong>Replace an old device</strong>. You select the one you no longer use.</li>
 <li>You remove an old device in <strong>Admin → Devices</strong> with the <strong>Revoke</strong> button.</li>
@@ -1685,7 +1685,7 @@ ${teyaBox("en", "teya-wide")}`,
 <li>In <strong>Admin → EET 2.0</strong>, upload the file and password and tap <strong>Verify connection</strong>.</li>
 <li>In 2026 you can choose <strong>Dry run</strong> mode. Switch on live EET on 1 January 2027, at the latest for the first sale in 2027.</li>
 </ol>
-<p>Live EET runs during the 10-day trial, on a paid plan and on the Free plan. The detailed procedure is in the guide <a href="eet-2-0-krok-za-krokem.html">EET 2.0 step by step</a>. The SuperKasa website is also available <a href="../vi/index.html">in Vietnamese</a>.</p>
+<p>Live EET already runs during the 10-day trial. The detailed procedure is in the guide <a href="eet-2-0-krok-za-krokem.html">EET 2.0 step by step</a>. The SuperKasa website is also available <a href="../vi/index.html">in Vietnamese</a>.</p>
 <p>We can help you by phone, in Vietnamese too: <a href="tel:+420608886882">+420&nbsp;608&nbsp;886&nbsp;882</a>. We will go through the setup with you.</p>`,
       },
     ],
@@ -1786,7 +1786,6 @@ ${teyaBox("en", "teya-wide")}`,
 <ul>
   <li>It costs CZK 99 a month or CZK 990 a year including VAT, the same for any type of business. The first 10 days are free.</li>
   <li>Every paid plan includes stock, EET 2.0 and up to 10 devices; price labels are in the Shop plan.</li>
-  <li>Without payment the POS switches to the Free plan: 1 device, no more than 300 items, no stock.</li>
   <li>It runs in the browser on your own computer, tablet or phone.</li>
   <li>The staff interface is in Czech, Vietnamese and English.</li>
   <li>You keep selling when the internet goes down.</li>

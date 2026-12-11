@@ -14,14 +14,13 @@ const cards = (icons, texts) => {
 const PLAN_KEYS = ["obchod", "gastro", "sluzby"];
 
 /**
- * Spuštění na klíč do EET 2.0 (placená služba, majitel 7. 12. 2026): 990 Kč na dálku, 1 990 Kč osobně. Nabídka
+ * Spuštění na klíč do EET 2.0 (majitel 7. 12. 2026; na dálku zdarma od 10. 12. 2026, osobní návštěva se od 11. 12. nenabízí). Nabídka
  * a krátký objednávkový formulář – odešle se do SuperKasa Cloud (/api/cloud/setup-request, js/site.js), dodavatel
  * dostane e-mail a zavolá. Stejná sekce je na ceníku i na stránce EET 2.0 (id „na-klic“).
  */
 export const klicSection = (c, cls = "section") => {
   const k = c.T.common.klic;
   const f = k.form;
-  const variants = ["remote", "onsite"];
   return `
 <section class="${cls} klic" id="na-klic">
   <div class="wrap">
@@ -34,17 +33,13 @@ export const klicSection = (c, cls = "section") => {
           ${k.items.map((x) => `<li>${x}</li>`).join("\n          ")}
         </ul>
         <div class="klic-options">
-          ${k.options.map(([name, price, note]) => `<div class="klic-opt"><h3>${name}</h3><div class="klic-price">${price}</div><p class="klic-per">${k.per}</p><p class="small">${note}</p></div>`).join("\n          ")}
+          ${k.options.map(([name, price, note], i) => `<div class="klic-opt"><h3>${name}</h3><div class="klic-price">${price}</div><p class="klic-per">${i === 0 && k.perFree ? k.perFree : k.per}</p><p class="small">${note}</p></div>`).join("\n          ")}
         </div>
         <p class="small">${k.when}</p>
         <p class="small">${k.free}</p>
       </div>
       <form class="card klic-form" data-setup-form data-api="https://app.superkasa.cz" data-done="${f.done}" data-error="${f.error}" data-sending="${f.sending}" novalidate>
         <h3>${f.title}</h3>
-        <fieldset class="klic-variant">
-          <legend>${f.variant}</legend>
-          ${variants.map((v, i) => `<label class="klic-radio"><input type="radio" name="variant" value="${v}"${i === 0 ? " checked" : ""}><span>${k.options[i][0]} · ${k.options[i][1]}</span></label>`).join("\n          ")}
-        </fieldset>
         <label>${f.name}<input name="name" required maxlength="120" autocomplete="organization"></label>
         <div class="klic-row">
           <label>${f.phone}<input name="phone" type="tel" required maxlength="40" autocomplete="tel" inputmode="tel"></label>
@@ -71,7 +66,8 @@ export const cenik = (c) => {
   const kindNames = Object.fromEntries(KINDS);
   const k = t.komplet;
   // SuperKasa Komplet (majitel 7. 12. 2026): pronájem se všemi 5 doplňky za 199 Kč – srovnání s cenou doplňků jednotlivě.
-  const kompletCard = `
+  // Komplet zrušen 11. 12. 2026 (všechny funkce v ceně tarifu): bez textů komplet se karta nevykreslí.
+  const kompletCard = !k ? "" : `
     <article class="komplet" id="komplet">
       <span class="pay-badge">${k.badge}</span>
       <div class="komplet-main">
