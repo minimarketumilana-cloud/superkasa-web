@@ -176,7 +176,7 @@ export default [
 <p>Pronájem stojí <strong>99 Kč měsíčně nebo 990 Kč ročně, včetně DPH</strong>. Prvních 10 dní je zdarma. Kdo zaplatí během zkoušky, tomu zbylé dny zůstanou a placené období začne až po nich.</p>
 <ol class="steps">
 <li>Klepněte na <strong>Zaplatit</strong> v liště nahoře, nebo otevřete <strong>Správa → Systém → Licence a tarif</strong>.</li>
-<li>Vyberte doplňky, pokud je chcete, a klepněte na <strong>Vystavit QR platbu</strong>.</li>
+<li>Klepněte na <strong>Vystavit QR platbu</strong>.</li>
 <li>Zvolte <strong>Měsíc</strong> nebo <strong>Rok (2 měsíce zdarma)</strong> a zaplaťte QR kódem v bankovní aplikaci.</li>
 <li>Klepněte na <strong>Už jsem zaplatil – zkontrolovat</strong>.</li>
 </ol>
@@ -239,17 +239,7 @@ export default [
 <h3>Doplňky a poplatky</h3>
 <p>Docházka, věrnostní program nebo rezervace bývají za příplatek. Zeptejte se také na poplatek z tržeb a z plateb kartou, na smluvní závazek a na cenu za ukončení.</p>
 <h3>Příklad výpočtu</h3>
-<p>U SuperKasy je cena 99 Kč měsíčně nebo 990 Kč ročně, vždy včetně DPH. Kavárna, která chce navíc Receptury a normy za 79 Kč, platí 178 Kč měsíčně. Hardware si pořizuje sama.</p>
-<div class="tbl"><table>
-<thead><tr><th>Doplněk</th><th>Kč měsíčně s DPH</th></tr></thead>
-<tbody>
-<tr><td>Docházka a směny</td><td>79</td></tr>
-<tr><td>Věrnost a dárkové poukazy</td><td>69</td></tr>
-<tr><td>Rezervace a termíny</td><td>99</td></tr>
-<tr><td>Receptury a normy</td><td>79</td></tr>
-<tr><td>Kontrola obsluhy</td><td>69</td></tr>
-</tbody>
-</table></div>`,
+<p>U SuperKasy je cena 99 Kč měsíčně nebo 990 Kč ročně, vždy včetně DPH. Docházka, věrnostní program, rezervace, receptury i kontrola obsluhy jsou v ceně, nic se nedoplácí. Při roční platbě tedy kavárna zaplatí 990 Kč za celý rok. Hardware si pořizuje sama.</p>`,
       },
       {
         id: "eet",

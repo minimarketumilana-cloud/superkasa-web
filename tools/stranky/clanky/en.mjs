@@ -1052,7 +1052,7 @@ export default {
 <p>The licence costs <strong>CZK 99 a month or CZK 990 a year, including VAT</strong>. The first 10 days are free. If you pay during the trial, you keep the remaining days and the paid period starts only after them.</p>
 <ol class="steps">
 <li>Tap <strong>Pay</strong> in the top bar, or open <strong>Admin → System → Licence and plan</strong>.</li>
-<li>Select add-ons if you want them, and tap <strong>Create QR payment</strong>.</li>
+<li>Tap <strong>Create QR payment</strong>.</li>
 <li>Choose <strong>Month</strong> or <strong>Year (2 months free)</strong> and pay with the QR code in your banking app.</li>
 <li>Tap <strong>I've paid – check now</strong>.</li>
 </ol>
@@ -1114,17 +1114,7 @@ export default {
 <h3>Add-ons and fees</h3>
 <p>Attendance, a loyalty programme or reservations often cost extra. Also ask about fees on sales and card payments, about any contract commitment and about the cost of ending it.</p>
 <h3>Example calculation</h3>
-<p>With SuperKasa the price is CZK 99 a month or CZK 990 a year, always including VAT. A café that also wants Recipes and portion costing for CZK 79 pays CZK 178 a month. It buys its hardware itself.</p>
-<div class="tbl"><table>
-<thead><tr><th>Add-on</th><th>CZK a month incl. VAT</th></tr></thead>
-<tbody>
-<tr><td>Attendance and shifts</td><td>79</td></tr>
-<tr><td>Loyalty and gift vouchers</td><td>69</td></tr>
-<tr><td>Reservations and appointments</td><td>99</td></tr>
-<tr><td>Recipes and portion costing</td><td>79</td></tr>
-<tr><td>Staff control</td><td>69</td></tr>
-</tbody>
-</table></div>`,
+<p>With SuperKasa the price is CZK 99 a month or CZK 990 a year, always including VAT. Attendance, the loyalty programme, reservations, recipes and staff control are all included, with nothing extra to pay. Paying yearly, a café pays CZK 990 for the whole year. It buys its hardware itself.</p>`,
       },
       {
         id: "eet",
