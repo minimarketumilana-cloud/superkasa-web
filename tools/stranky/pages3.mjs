@@ -60,7 +60,7 @@ export const op = {
 
     <h2>3. Užívání pokladny</h2>
     <ol>
-      <li>Poskytovatel uživateli umožní užívat pokladnu v rozsahu zvoleného tarifu pro podnikání uživatele na území České republiky, na zařízeních podle tarifu (v placeném tarifu až 10 zařízení, v tarifu Zdarma 1 zařízení).</li>
+      <li>Poskytovatel uživateli umožní užívat pokladnu v rozsahu zvoleného tarifu pro podnikání uživatele na území České republiky, na zařízeních podle tarifu (v placeném tarifu až 50 zařízení, v tarifu Zdarma 1 zařízení).</li>
       <li>Uživatel nesmí přístup k pokladně dále prodávat, pronajímat ani poskytovat třetím osobám mimo svůj podnik, nesmí obcházet technické ochrany ani pokladnu zneužívat (například k útokům nebo nadměrné zátěži serveru).</li>
       <li>Pokladnu poskytovatel průběžně zlepšuje. Změny mohou měnit vzhled a rozšiřovat funkce; podstatné funkce zvoleného tarifu (prodej, doklady, uzávěrky, export dat, evidence tržeb) poskytovatel bez náhrady neodebere.</li>
     </ol>

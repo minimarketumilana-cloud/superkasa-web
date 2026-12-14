@@ -1041,7 +1041,7 @@ export default {
         id: "zarizeni-zalohy",
         h2: "Devices and backups",
         html: `
-<p>The plan includes up to 10 devices. A new device signs in with the owner's e-mail and password. The procedure is in the guide <a href="prodej-z-telefonu.html">The POS on a phone or tablet</a>.</p>
+<p>The plan includes up to 50 devices. A new device signs in with the owner's e-mail and password. The procedure is in the guide <a href="prodej-z-telefonu.html">The POS on a phone or tablet</a>.</p>
 <p>The server backs up the shop's data every day, and a copy is also kept off the server. There is nothing to set up.</p>
 <p>You can download your own copy at any time in <strong>Admin → System → Data export</strong>. Export still works for 12 months after the rental ends.</p>`,
       },
@@ -1468,7 +1468,7 @@ export default {
         id: "kolik-zarizeni",
         h2: "How many devices the plan includes",
         html: `
-<p>Every plan includes <strong>up to 10 devices</strong>. Each computer, tablet, phone and each browser that signs in as a new device counts. You can see how many you have in <strong>Admin → System → Licence and plan</strong> in the <strong>Devices</strong> row.</p>
+<p>Every plan includes <strong>up to 50 devices</strong>. Each computer, tablet, phone and each browser that signs in as a new device counts. You can see how many you have in <strong>Admin → System → Licence and plan</strong> in the <strong>Devices</strong> row.</p>
 <ul>
 <li>When the limit is full, the POS shows <strong>Replace an old device</strong>. You select the one you no longer use.</li>
 <li>You remove an old device in <strong>Admin → Devices</strong> with the <strong>Revoke</strong> button.</li>
@@ -1539,7 +1539,7 @@ export default {
     ],
     faq: [
       ["Can a cashier use their own phone?", "Yes, but the first sign-in must be done by the owner with their e-mail and password. The owner then logs out and the cashier enters a PIN."],
-      ["Does each phone count towards the device limit?", "Yes. The plan includes up to 10 devices. The Owner on mobile overview does not count towards the limit."],
+      ["Does each phone count towards the device limit?", "Yes. The plan includes up to 50 devices. The Owner on mobile overview does not count towards the limit."],
       ["Must the phone be on the same Wi-Fi as the main till?", "No. Printing at the main till goes over the internet, so the phone can even be on mobile data."],
       ["Does the POS work on an iPhone?", "Yes, in the browser. Only the direct connection of a Bluetooth printer does not work. You can print on the printer at the main till."],
       ["Can I print price labels on a phone?", "Yes, if you are a manager or owner and the phone has a printer set up. However, Admin is less convenient on a small screen than on a computer."],
@@ -1709,7 +1709,7 @@ ${teyaBox("en", "teya-wide")}`,
 <div class="tbl"><table>
   <thead><tr><th>System</th><th>Lowest plan</th><th>Plan with stock</th><th>Extra devices</th><th>EET 2.0</th></tr></thead>
   <tbody>
-    <tr><td>SuperKasa</td><td>CZK 99 incl. VAT (CZK 81.82 excl. VAT)</td><td>Same plan, stock is included</td><td>Up to 10 devices included</td><td>Yes, included</td></tr>
+    <tr><td>SuperKasa</td><td>CZK 99 incl. VAT (CZK 81.82 excl. VAT)</td><td>Same plan, stock is included</td><td>Up to 50 devices included</td><td>Yes, included</td></tr>
     <tr><td>Dotykačka</td><td>SNADNO CZK 590 excl. VAT (CZK 713.90 incl. VAT)</td><td>NAPLNO CZK 1,190 excl. VAT (CZK 1,439.90 incl. VAT)</td><td>Mobile waiter (Mobilní číšník): none in SNADNO, 1 in NAPLNO, unlimited in NEOMEZENĚ; the price list does not state the price of another POS</td><td>Yes, in all licences from 1 January 2027</td></tr>
     <tr><td>Storyous (O2 offer)</td><td>Licence from CZK 890 excl. VAT (CZK 1,076.90 incl. VAT); O2 offers it with a device set</td><td>Business licence from CZK 890 excl. VAT (CZK 1,076.90 incl. VAT); O2 lists stock management with it</td><td>Not stated in the offer</td><td>Supported according to O2; the vendor says it is ready</td></tr>
     <tr><td>helloCash</td><td>Basic CZK 69 excl. VAT (CZK 83.49 incl. VAT)</td><td>Prémiová CZK 219 excl. VAT (CZK 264.99 incl. VAT)</td><td>Several devices at once; the price list states neither their number nor a surcharge</td><td>We found no mention on the website</td></tr>
@@ -1775,7 +1775,7 @@ ${teyaBox("en", "teya-wide")}`,
         html: `
 <ul>
   <li>It costs CZK 99 a month or CZK 990 a year including VAT, the same for any type of business. The first 10 days are free.</li>
-  <li>Every paid plan includes stock, EET 2.0 and up to 10 devices; price labels are in the Shop plan.</li>
+  <li>Every paid plan includes stock, EET 2.0 and up to 50 devices; price labels are in the Shop plan.</li>
   <li>It runs in the browser on your own computer, tablet or phone.</li>
   <li>The staff interface is in Czech, Vietnamese and English.</li>
   <li>You keep selling when the internet goes down.</li>

@@ -1041,7 +1041,7 @@ export default {
         id: "zarizeni-zalohy",
         h2: "Thiết bị và sao lưu",
         html: `
-<p>Trong gói có tối đa 10 thiết bị. Thiết bị mới đăng nhập bằng e-mail và mật khẩu của chủ cửa hàng, cách làm có trong hướng dẫn <a href="prodej-z-telefonu.html">Máy tính tiền trên điện thoại và máy tính bảng</a>.</p>
+<p>Trong gói có tối đa 50 thiết bị. Thiết bị mới đăng nhập bằng e-mail và mật khẩu của chủ cửa hàng, cách làm có trong hướng dẫn <a href="prodej-z-telefonu.html">Máy tính tiền trên điện thoại và máy tính bảng</a>.</p>
 <p>Máy chủ sao lưu dữ liệu cửa hàng mỗi ngày, và có thêm một bản sao bên ngoài máy chủ. Bạn không cần cài đặt gì.</p>
 <p>Bạn tải bản sao riêng về bất cứ lúc nào trong <strong>Quản lý → Hệ thống → Xuất dữ liệu</strong>. Xuất dữ liệu vẫn dùng được thêm 12 tháng sau khi hết thuê.</p>`,
       },
@@ -1465,11 +1465,11 @@ export default {
         id: "kolik-zarizeni",
         h2: "Trong gói có bao nhiêu thiết bị",
         html: `
-<p>Mỗi gói có <strong>tối đa 10 thiết bị</strong>. Mỗi máy tính, máy tính bảng, điện thoại và mỗi trình duyệt đăng nhập như một thiết bị mới đều được tính. Bạn xem số thiết bị đang có trong <strong>Quản lý → Hệ thống → Giấy phép và gói</strong>, ở dòng <strong>Thiết bị</strong>.</p>
+<p>Mỗi gói có <strong>tối đa 50 thiết bị</strong>. Mỗi máy tính, máy tính bảng, điện thoại và mỗi trình duyệt đăng nhập như một thiết bị mới đều được tính. Bạn xem số thiết bị đang có trong <strong>Quản lý → Hệ thống → Giấy phép và gói</strong>, ở dòng <strong>Thiết bị</strong>.</p>
 <ul>
 <li>Khi đã hết hạn mức, máy hiện <strong>Thay thiết bị cũ</strong>. Bạn chọn thiết bị không còn dùng.</li>
 <li>Bạn gỡ thiết bị cũ trong <strong>Quản lý → Thiết bị</strong> bằng nút <strong>Gỡ bỏ</strong>.</li>
-<li>Cần hơn 10 thiết bị? <a href="kontakt.html">Hãy gọi cho chúng tôi</a>.</li>
+<li>Cần hơn 50 thiết bị? <a href="kontakt.html">Hãy gọi cho chúng tôi</a>.</li>
 </ul>
 <p>Báo cáo doanh thu cho chủ cửa hàng không chiếm thiết bị trong gói. Bạn tạo đường dẫn trong <strong>Quản lý → Hệ thống → Chủ cửa hàng trên điện thoại</strong>. Đường dẫn này chỉ để xem và dùng được ở bất cứ đâu.</p>
 <aside class="note"><p>Mọi thiết bị bán chung một ca của cửa hàng. Cả cửa hàng chỉ có một lần chốt ca, và tiền mặt nhận trên điện thoại được cộng chung với quầy chính.</p></aside>`,
@@ -1536,7 +1536,7 @@ export default {
     ],
     faq: [
       ["Nhân viên có dùng được điện thoại riêng không?", "Được, nhưng lần đăng nhập đầu phải do chủ cửa hàng làm bằng e-mail và mật khẩu của mình. Sau đó chủ đăng xuất và nhân viên nhập mã PIN."],
-      ["Mỗi điện thoại có tính là một thiết bị không?", "Có. Trong gói có tối đa 10 thiết bị. Báo cáo Chủ cửa hàng trên điện thoại không tính vào hạn mức."],
+      ["Mỗi điện thoại có tính là một thiết bị không?", "Có. Trong gói có tối đa 50 thiết bị. Báo cáo Chủ cửa hàng trên điện thoại không tính vào hạn mức."],
       ["Điện thoại có phải cùng Wi-Fi với quầy chính không?", "Không. Lệnh in ra quầy chính đi qua internet, nên điện thoại dùng dữ liệu di động cũng được."],
       ["Máy tính tiền có chạy trên iPhone không?", "Có, trên trình duyệt. Chỉ có việc kết nối trực tiếp máy in Bluetooth là không được. Bạn có thể in ở máy in của quầy chính."],
       ["Có in nhãn giá trên điện thoại được không?", "Được, nếu bạn là quản lý hoặc chủ cửa hàng và điện thoại đã cài máy in. Nhưng phần Quản lý trên màn hình nhỏ kém tiện hơn trên máy tính."],
@@ -1705,7 +1705,7 @@ ${teyaBox("vi", "teya-wide")}`,
 <div class="tbl"><table>
   <thead><tr><th>Hệ thống</th><th>Gói thấp nhất</th><th>Gói có kho</th><th>Thiết bị thêm</th><th>EET 2.0</th></tr></thead>
   <tbody>
-    <tr><td>SuperKasa</td><td>99 Kč đã gồm DPH (81,82 Kč chưa gồm DPH)</td><td>Cùng một gói, kho đã có trong giá</td><td>Tối đa 10 thiết bị trong giá</td><td>Có, trong giá</td></tr>
+    <tr><td>SuperKasa</td><td>99 Kč đã gồm DPH (81,82 Kč chưa gồm DPH)</td><td>Cùng một gói, kho đã có trong giá</td><td>Tối đa 50 thiết bị trong giá</td><td>Có, trong giá</td></tr>
     <tr><td>Dotykačka</td><td>SNADNO 590 Kč chưa gồm DPH (713,90 Kč đã gồm DPH)</td><td>NAPLNO 1 190 Kč chưa gồm DPH (1 439,90 Kč đã gồm DPH)</td><td>Mobilní číšník (máy phục vụ di động): SNADNO không có, NAPLNO 1 máy, NEOMEZENĚ không giới hạn; bảng giá không ghi giá của máy tính tiền thêm</td><td>Có, trong mọi giấy phép từ 1/1/2027</td></tr>
     <tr><td>Storyous (chào bán của O2)</td><td>Giấy phép từ 890 Kč chưa gồm DPH (1 076,90 Kč đã gồm DPH); O2 bán kèm bộ thiết bị</td><td>Giấy phép Business từ 890 Kč chưa gồm DPH (1 076,90 Kč đã gồm DPH); O2 ghi có quản lý kho</td><td>Chào bán không ghi</td><td>Theo O2 là có hỗ trợ; nhà sản xuất cho biết đã sẵn sàng</td></tr>
     <tr><td>helloCash</td><td>Basic 69 Kč chưa gồm DPH (83,49 Kč đã gồm DPH)</td><td>Prémiová 219 Kč chưa gồm DPH (264,99 Kč đã gồm DPH)</td><td>Chạy cùng lúc trên nhiều thiết bị; bảng giá không ghi số lượng và phụ phí</td><td>Chúng tôi không tìm thấy thông tin trên trang web</td></tr>
@@ -1771,7 +1771,7 @@ ${teyaBox("vi", "teya-wide")}`,
         html: `
 <ul>
   <li>Giá 99 Kč mỗi tháng hoặc 990 Kč mỗi năm, đã gồm thuế DPH, như nhau cho mọi ngành hàng. 10 ngày đầu miễn phí.</li>
-  <li>Mọi gói trả phí đều có kho, EET 2.0 và tối đa 10 thiết bị; nhãn giá có trong gói Cửa hàng.</li>
+  <li>Mọi gói trả phí đều có kho, EET 2.0 và tối đa 50 thiết bị; nhãn giá có trong gói Cửa hàng.</li>
   <li>Chạy trên trình duyệt ở máy tính, máy tính bảng hoặc điện thoại của bạn.</li>
   <li>Giao diện có tiếng Séc, tiếng Việt và tiếng Anh.</li>
   <li>Mất internet bạn vẫn bán tiếp được.</li>

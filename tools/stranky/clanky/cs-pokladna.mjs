@@ -165,7 +165,7 @@ export default [
         id: "zarizeni-zalohy",
         h2: "Zařízení a zálohy",
         html: `
-<p>V tarifu je až 10 zařízení. Nové zařízení se přihlásí e-mailem a heslem majitele, postup je v návodu <a href="prodej-z-telefonu.html">Pokladna v telefonu a tabletu</a>.</p>
+<p>V tarifu je až 50 zařízení. Nové zařízení se přihlásí e-mailem a heslem majitele, postup je v návodu <a href="prodej-z-telefonu.html">Pokladna v telefonu a tabletu</a>.</p>
 <p>Data obchodu zálohuje server každý den a kopie se ukládá i mimo něj. Nic nastavovat nemusíte.</p>
 <p>Vlastní kopii si stáhnete kdykoli ve <strong>Správě → Systém → Export dat</strong>. Export funguje ještě 12 měsíců po skončení pronájmu.</p>`,
       },
@@ -593,7 +593,7 @@ export default [
         id: "kolik-zarizeni",
         h2: "Kolik zařízení je v tarifu",
         html: `
-<p>V každém tarifu je <strong>až 10 zařízení</strong>. Počítá se každý počítač, tablet, telefon i každý prohlížeč, který se přihlásí jako nové zařízení. Kolik jich máte, uvidíte ve <strong>Správě → Systém → Licence a tarif</strong> v řádku <strong>Zařízení</strong>.</p>
+<p>V každém tarifu je <strong>až 50 zařízení</strong>. Počítá se každý počítač, tablet, telefon i každý prohlížeč, který se přihlásí jako nové zařízení. Kolik jich máte, uvidíte ve <strong>Správě → Systém → Licence a tarif</strong> v řádku <strong>Zařízení</strong>.</p>
 <ul>
 <li>Když je limit plný, pokladna ukáže <strong>Nahradit staré zařízení</strong>. Vyberete to, které už nepoužíváte.</li>
 <li>Staré zařízení odeberete ve <strong>Správě → Zařízení</strong> tlačítkem <strong>Odebrat</strong>.</li>
@@ -664,7 +664,7 @@ export default [
     ],
     faq: [
       ["Může prodavač použít vlastní telefon?", "Ano, ale první přihlášení musí udělat majitel svým e-mailem a heslem. Pak se odhlásí a prodavač zadá PIN."],
-      ["Počítá se každý telefon do limitu zařízení?", "Ano. V tarifu je až 10 zařízení. Přehled Majitel na mobilu se do limitu nepočítá."],
+      ["Počítá se každý telefon do limitu zařízení?", "Ano. V tarifu je až 50 zařízení. Přehled Majitel na mobilu se do limitu nepočítá."],
       ["Musí být telefon na stejné Wi-Fi jako hlavní kasa?", "Ne. Tisk na hlavní kase jde přes internet, telefon může být klidně na mobilních datech."],
       ["Funguje pokladna na iPhonu?", "Ano, v prohlížeči. Nefunguje jen přímé připojení Bluetooth tiskárny. Tisknout můžete na tiskárně u hlavní kasy."],
       ["Můžu na telefonu tisknout cenovky?", "Ano, když jste vedoucí nebo majitel a telefon má nastavenou tiskárnu. Správa je ale na malé obrazovce méně pohodlná než na počítači."],
@@ -834,7 +834,7 @@ ${teyaBox("cs", "teya-wide")}`,
 <div class="tbl"><table>
   <thead><tr><th>Systém</th><th>Nejnižší tarif</th><th>Tarif se skladem</th><th>Další zařízení</th><th>EET 2.0</th></tr></thead>
   <tbody>
-    <tr><td>SuperKasa</td><td>99 Kč s DPH (81,82 Kč bez DPH)</td><td>Stejný tarif, sklad je v ceně</td><td>Až 10 zařízení v ceně</td><td>Ano, v ceně</td></tr>
+    <tr><td>SuperKasa</td><td>99 Kč s DPH (81,82 Kč bez DPH)</td><td>Stejný tarif, sklad je v ceně</td><td>Až 50 zařízení v ceně</td><td>Ano, v ceně</td></tr>
     <tr><td>Dotykačka</td><td>SNADNO 590 Kč bez DPH (713,90 Kč s DPH)</td><td>NAPLNO 1 190 Kč bez DPH (1 439,90 Kč s DPH)</td><td>Mobilní číšník: SNADNO ne, NAPLNO 1×, NEOMEZENĚ neomezeně; cenu další pokladny ceník neuvádí</td><td>Ano, ve všech licencích od 1. 1. 2027</td></tr>
     <tr><td>Storyous (nabídka O2)</td><td>Licence od 890 Kč bez DPH (1 076,90 Kč s DPH); O2 ji nabízí se sestavou zařízení</td><td>Licence Business od 890 Kč bez DPH (1 076,90 Kč s DPH); O2 u ní uvádí skladové hospodářství</td><td>Nabídka neuvádí</td><td>Podle O2 ho podporuje; výrobce uvádí, že je připraven</td></tr>
     <tr><td>helloCash</td><td>Basic 69 Kč bez DPH (83,49 Kč s DPH)</td><td>Prémiová 219 Kč bez DPH (264,99 Kč s DPH)</td><td>Více zařízení souběžně; počet ani příplatek ceník neuvádí</td><td>Zmínku jsme na webu nenašli</td></tr>
@@ -900,7 +900,7 @@ ${teyaBox("cs", "teya-wide")}`,
         html: `
 <ul>
   <li>Stojí 99 Kč měsíčně nebo 990 Kč ročně včetně DPH, stejně pro kterýkoli obor. Prvních 10 dní je zdarma.</li>
-  <li>V každém placeném tarifu je sklad, EET 2.0 a až 10 zařízení; cenovky jsou v tarifu Obchod.</li>
+  <li>V každém placeném tarifu je sklad, EET 2.0 a až 50 zařízení; cenovky jsou v tarifu Obchod.</li>
   <li>Běží v prohlížeči na vašem počítači, tabletu nebo mobilu.</li>
   <li>Obsluha je česky, vietnamsky a anglicky.</li>
   <li>Při výpadku internetu prodáváte dál.</li>
