@@ -94,7 +94,7 @@ export const op = {
 
     <h2 id="zaruka">5b. Záruka vrácení peněz</h2>
     <ol>
-      <li>Nevyhovuje-li uživateli pokladna, může do 30 dnů od připsání své první platby poskytovateli požádat o vrácení všech peněz, které do té doby poskytovateli zaplatil (měsíční nebo roční pronájem, koupě licence i placené doplňky), a to bez udání důvodu.</li>
+      <li>Nevyhovuje-li uživateli pokladna, může do 30 dnů od připsání své první platby poskytovateli požádat o vrácení všech peněz, které do té doby poskytovateli zaplatil (měsíční nebo roční pronájem, koupě licence i dříve zaplacené doplňky), a to bez udání důvodu.</li>
       <li>Žádost uživatel pošle e-mailem na ${EMAIL || "e-mail poskytovatele"}, nejlépe z e-mailu účtu majitele, a uvede adresu svého obchodu (název.superkasa.cz).</li>
       <li>Poskytovatel vrátí celou zaplacenou částku do 14 dnů od doručení žádosti na bankovní účet, ze kterého platba přišla, a vystaví k ní opravný daňový doklad.</li>
       <li>Vrácením peněz skončí zaplacené období pronájmu i koupená licence a pokladna přejde na tarif Zdarma (čl. 5 odst. 6); data účtu obchodu zůstávají. Pozdější platby se řídí čl. 5 a záruka se na ně již nevztahuje.</li>
