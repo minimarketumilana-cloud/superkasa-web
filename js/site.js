@@ -151,4 +151,56 @@
         .then(function () { sbtn.disabled = false; sbtn.textContent = slabel; });
     });
   });
+
+  // Cookie lišta a měření Google Ads. Bez souhlasu se z Googlu nic nenačítá a neukládá se žádná cookie;
+  // volba („ano“/„ne“) zůstává jen v localStorage prohlížeče. Konverze = klik na registraci (odkaz na app.superkasa.cz).
+  var AW = "AW-10874307754";
+  var SEND_TO = AW + "/jfZ3CNzQm84dEKqJo8Eo";
+  var KEY = "sk-souhlas-cookies";
+  var bar = document.getElementById("cookie-bar");
+  var read = function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  var store = function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} };
+  var loaded = false;
+  var startAds = function () {
+    if (loaded) return;
+    loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "denied", analytics_storage: "denied" });
+    window.gtag("js", new Date());
+    window.gtag("config", AW);
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + AW;
+    document.head.appendChild(s);
+  };
+  var dropCookies = function () {
+    document.cookie.split(";").forEach(function (c) {
+      var name = c.split("=")[0].trim();
+      if (!/^_g/.test(name)) return;
+      ["", "; domain=superkasa.cz", "; domain=.superkasa.cz"].forEach(function (d) {
+        document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+      });
+    });
+  };
+  if (bar) {
+    var choice = read();
+    if (choice === "ano") startAds();
+    else if (choice !== "ne") bar.hidden = false;
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-consent]");
+      if (!b) return;
+      var v = b.getAttribute("data-consent");
+      var was = read();
+      store(v);
+      bar.hidden = true;
+      if (v === "ano") startAds();
+      else if (was === "ano") { dropCookies(); location.reload(); }
+    });
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("[data-cookies]")) { bar.hidden = false; var y = bar.querySelector("[data-consent=ano]"); if (y) y.focus(); return; }
+      var a = e.target.closest("a[href^='https://app.superkasa.cz']");
+      if (a && loaded && window.gtag) window.gtag("event", "conversion", { send_to: SEND_TO, transport_type: "beacon" });
+    });
+  }
 })();

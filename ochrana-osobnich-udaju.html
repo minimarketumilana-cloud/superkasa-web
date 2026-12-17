@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pfgOMgfVZwm2ODyms34QYW9h8EwicylhV77q5LHK8c0='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://app.superkasa.cz; base-uri 'self'; form-action 'self' https://app.superkasa.cz">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pfgOMgfVZwm2ODyms34QYW9h8EwicylhV77q5LHK8c0=' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://*.doubleclick.net https://www.google.com https://www.google.cz; connect-src 'self' https://app.superkasa.cz https://www.googletagmanager.com https://www.google.com https://www.google.cz https://*.doubleclick.net https://www.googleadservices.com; frame-src 'self' https://td.doubleclick.net https://www.googletagmanager.com; base-uri 'self'; form-action 'self' https://app.superkasa.cz">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ochrana osobních údajů – SuperKasa</title>
@@ -75,6 +75,9 @@
 
     <h2>2. Web superkasa.cz</h2>
     <ul>
+      <li id="cookies">Reklamní cookies web používá jen s&nbsp;vaším souhlasem; bez souhlasu nenačítá nic od Googlu.</li>
+      <li>Když v&nbsp;liště na webu kliknete na „Souhlasím“, web načte značku Google Ads (Google Ireland Limited) a&nbsp;uloží reklamní cookies (například _gcl_au). Slouží jen k&nbsp;měření, zda návštěvník z&nbsp;reklamy klikl na registraci pokladny; Google k&nbsp;tomu dostává IP adresu, údaje o&nbsp;prohlížeči, adresu stránky a&nbsp;identifikátor kliknutí na reklamu. Právní základ: váš souhlas (čl. 6 odst. 1 písm. a) GDPR a&nbsp;§&nbsp;89 odst. 3 zákona č. 127/2005 Sb.). Cookies platí nejvýše 90&nbsp;dní. Předání do USA se opírá o&nbsp;EU-US Data Privacy Framework.</li>
+      <li>Vaši volbu si web pamatuje v&nbsp;prohlížeči. Souhlas můžete kdykoli odvolat odkazem „Nastavení cookies“ v&nbsp;patičce; web pak reklamní cookies smaže a&nbsp;značku Google přestane načítat. Odmítnutí nemá na používání webu žádný vliv.</li>
       <li>Na webu není zapnuté samostatné měření návštěvnosti.</li>
       <li>Po klepnutí na tlačítko chatu se na stránce otevře živý chat poskytovaný společností Smartsupp.com, s.r.o. Jeho kód běží jen v&nbsp;samostatné stránce chatu (superkasa.cz/chat/okno.html) a&nbsp;do ostatních stránek se nevkládá. Před prvním otevřením chatu se nic nenačítá; kdo chat jednou otevřel, tomu se na dalších stránkách načte na pozadí, aby dostal upozornění na odpověď (v&nbsp;prohlížeči se k&nbsp;tomu uloží jen značka, že chat byl otevřen). Pro provoz chatu se zpracují technické údaje (například IP adresa, prohlížeč a&nbsp;identifikátor chatu) a&nbsp;zprávy a&nbsp;údaje, které nám sami předáte; Smartsupp je může uložit pro zachování konverzace. Chat nevyžaduje souhlas s&nbsp;měřením. Právní základ: oprávněný zájem odpovědět na váš dotaz (čl. 6 odst. 1 písm. f) GDPR). Podrobnosti viz <a href="https://help.smartsupp.com/cs/articles/12647741-ochrana-dat-gdpr">ochrana dat Smartsupp</a>.</li>
       <li>Web běží na službě GitHub Pages (GitHub, Inc., USA). Ta technicky zaznamenává přístupy (IP adresu, čas, adresu stránky, údaje o&nbsp;prohlížeči) kvůli provozu a&nbsp;zabezpečení. Předání do USA se opírá o&nbsp;rozhodnutí Evropské komise o&nbsp;odpovídající ochraně (EU-US Data Privacy Framework). Právní základ: oprávněný zájem na provozu a&nbsp;zabezpečení webu (čl. 6 odst. 1 písm. f) GDPR).</li>
@@ -103,7 +106,7 @@
     </ul>
 
     <h2>5. Příjemci</h2>
-    <p>Údaje zpracovávají tito dodavatelé správce: INTERNET CZ, a.s., IČO 26043319 (server pokladny, Česká republika), GitHub, Inc. (web superkasa.cz, USA), Seznam.cz, a.s., IČO 26168685 (e-mailová schránka info@superkasa.cz – komunikace se zákazníky a&nbsp;zasílání daňových dokladů, Česká republika), Google Ireland Limited (e-mailová schránka správce – upozornění na nové registrace) a&nbsp;osoba vedoucí správci účetnictví. Platby procházejí bankou správce; daňové údaje a&nbsp;evidované tržby dostává ze zákona Finanční správa. Předání údajů do USA (GitHub, Google) se opírá o&nbsp;rozhodnutí Evropské komise o&nbsp;odpovídající ochraně (EU-US Data Privacy Framework). Údaje neprodáváme a&nbsp;nepoužíváme k&nbsp;reklamě.</p>
+    <p>Údaje zpracovávají tito dodavatelé správce: INTERNET CZ, a.s., IČO 26043319 (server pokladny, Česká republika), GitHub, Inc. (web superkasa.cz, USA), Seznam.cz, a.s., IČO 26168685 (e-mailová schránka info@superkasa.cz – komunikace se zákazníky a&nbsp;zasílání daňových dokladů, Česká republika), Google Ireland Limited (e-mailová schránka správce – upozornění na nové registrace; se souhlasem návštěvníka také měření reklam Google Ads) a&nbsp;osoba vedoucí správci účetnictví. Platby procházejí bankou správce; daňové údaje a&nbsp;evidované tržby dostává ze zákona Finanční správa. Předání údajů do USA (GitHub, Google) se opírá o&nbsp;rozhodnutí Evropské komise o&nbsp;odpovídající ochraně (EU-US Data Privacy Framework). Údaje neprodáváme; k&nbsp;reklamě slouží jen cookies Google Ads na webu, a&nbsp;to pouze s&nbsp;vaším souhlasem.</p>
 
     <h2>6. Vaše práva</h2>
     <p>Máte právo na přístup k&nbsp;osobním údajům, jejich opravu, výmaz, omezení zpracování, přenositelnost a&nbsp;právo vznést námitku proti zpracování na základě oprávněného zájmu. Žádost pošlete na kontakt výše; vyřídíme ji do jednoho měsíce. Stížnost můžete podat u&nbsp;Úřadu pro ochranu osobních údajů (<a href="https://uoou.gov.cz/" rel="noopener">uoou.gov.cz</a>).</p>
@@ -159,11 +162,12 @@
           <li><a href="obchodni-podminky.html">Obchodní podmínky</a></li>
           <li><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></li>
           <li><a href="https://eet.gov.cz/" rel="noopener">EET&nbsp;2.0 – Finanční správa</a></li>
+          <li><button type="button" class="foot-link" data-cookies>Nastavení cookies</button></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      © 2026 SuperKasa. Údaje o&nbsp;provozovateli najdete na stránce Kontakt. Tento web nepoužívá cookies ani sledovací nástroje.
+      © 2026 SuperKasa. Údaje o&nbsp;provozovateli najdete na stránce Kontakt. Reklamní cookies Google Ads používáme jen s&nbsp;vaším souhlasem.
     </div>
   </div>
 </footer>
@@ -174,5 +178,14 @@
   <a href="kontakt.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Kontakt</span></a>
   <a href="prihlaseni.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Přihlásit</span></a>
 </nav>
+<div class="cookie-bar" id="cookie-bar" role="region" aria-label="Nastavení cookies" hidden>
+  <div class="wrap cookie-in">
+    <p>Smíme použít cookies Google Ads? Pomohou nám zjistit, které reklamy fungují. Bez souhlasu web funguje stejně. <a href="ochrana-osobnich-udaju.html#cookies">Více informací</a></p>
+    <div class="cookie-btns">
+      <button type="button" class="btn btn-ghost" data-consent="ne">Nesouhlasím</button>
+      <button type="button" class="btn btn-primary" data-consent="ano">Souhlasím</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>

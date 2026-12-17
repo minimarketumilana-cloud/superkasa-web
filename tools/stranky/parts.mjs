@@ -132,11 +132,13 @@ export const ogImage = (lang) => `${SITE}/img/og${lang === "cs" ? "" : "-" + lan
 const INLINE_HASH = createHash("sha256").update(INLINE_JS).digest("base64");
 export const CSP = [
   "default-src 'self'",
-  `script-src 'self' 'sha256-${INLINE_HASH}'`,
+  `script-src 'self' 'sha256-${INLINE_HASH}' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com`,
   // Bez 'unsafe-inline': stránky nemají žádný vložený styl (style="…" ani <style>), mezery řeší třídy u-* v css/style.css.
   "style-src 'self'",
-  "img-src 'self' data:",
-  "connect-src 'self' https://app.superkasa.cz" + umamiConnect,
+  // Google Ads (měření konverzí) se načte jen po souhlasu v cookie liště (js/site.js); bez souhlasu se z cizích serverů nic nenačítá.
+  "img-src 'self' data: https://www.googletagmanager.com https://*.doubleclick.net https://www.google.com https://www.google.cz",
+  "connect-src 'self' https://app.superkasa.cz https://www.googletagmanager.com https://www.google.com https://www.google.cz https://*.doubleclick.net https://www.googleadservices.com" + umamiConnect,
+  "frame-src 'self' https://td.doubleclick.net https://www.googletagmanager.com",
   "base-uri 'self'",
   "form-action 'self' https://app.superkasa.cz",
 ].join("; ");
@@ -368,6 +370,7 @@ ${configureUmami ? umamiPanel(lang, file) + "\n" : ""}</main>
           <li><a href="obchodni-podminky.html">${L.docOp}</a></li>
           <li><a href="ochrana-osobnich-udaju.html">${L.docGdpr}</a></li>${umamiEnabled ? "\n          " + umamiFooterLink(lang) : ""}
           <li><a href="https://eet.gov.cz/" rel="noopener">${L.docEet}</a></li>
+          <li><button type="button" class="foot-link" data-cookies>${L.cookieSettings}</button></li>
         </ul>
       </div>
     </div>
@@ -377,6 +380,15 @@ ${configureUmami ? umamiPanel(lang, file) + "\n" : ""}</main>
   </div>
 </footer>
 ${bottomNav(c, current ?? file)}
+<div class="cookie-bar" id="cookie-bar" role="region" aria-label="${L.cookieSettings}" hidden>
+  <div class="wrap cookie-in">
+    <p>${L.cookieText} <a href="${up}ochrana-osobnich-udaju.html#cookies">${L.cookieMore}</a></p>
+    <div class="cookie-btns">
+      <button type="button" class="btn btn-ghost" data-consent="ne">${L.cookieNo}</button>
+      <button type="button" class="btn btn-primary" data-consent="ano">${L.cookieYes}</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
 `;

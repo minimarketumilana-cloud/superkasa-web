@@ -397,6 +397,19 @@ td.n { color: var(--muted); }
 .site-footer { background: var(--plum-dark); color: #d9c3cf; padding: 48px 0 28px; font-size: .97rem; }
 .site-footer a { color: #fff; text-decoration: none; }
 .site-footer a:hover { color: var(--gold); text-decoration: underline; }
+.foot-link { background: none; border: 0; padding: 0; font: inherit; color: #fff; cursor: pointer; text-align: left; }
+.foot-link:hover { color: var(--gold); text-decoration: underline; }
+
+/* ===== Cookie lišta (souhlas s Google Ads) ===== */
+.cookie-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 24px rgba(58, 15, 44, .12); padding: 16px 0; }
+.cookie-in { display: flex; align-items: center; gap: 20px; }
+.cookie-in p { margin: 0; flex: 1; color: var(--ink); font-size: .95rem; line-height: 1.5; }
+.cookie-in a { color: var(--plum); }
+.cookie-btns { display: flex; gap: 10px; flex-shrink: 0; }
+@media (max-width: 760px) {
+  .cookie-in { flex-direction: column; align-items: stretch; gap: 12px; }
+  .cookie-btns .btn { flex: 1; }
+}
 .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr 1.2fr; gap: 32px; }
 .foot-brand { display: flex; align-items: center; gap: 12px; font-size: 1.35rem; font-weight: 750; color: #fff; margin-bottom: 10px; }
 .foot-brand img { width: 40px; height: 40px; border-radius: 10px; }

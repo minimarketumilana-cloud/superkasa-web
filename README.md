@@ -2,6 +2,7 @@
 
 Statický web: hotové HTML a CSS bez frameworku. Na hosting se nahrávají soubory tak, jak jsou.
 Volitelné měření na veřejném webu je bez analytických cookies a jen se souhlasem; viz [Umami](UMAMI.md).
+Google Ads (konverze „klik na registraci“, AW-10874307754) se načte jen po souhlasu v cookie liště; volba je v localStorage `sk-souhlas-cookies`, logika v `js/site.js`, texty `cookie*` v `tools/stranky/texty/*.mjs`, CSP v `tools/stranky/parts.mjs`.
 
 Web je ve třech jazycích: **čeština** v kořeni (`/index.html`…), **vietnamština** v `/vi/` a **angličtina** v `/en/` – se stejnými
 názvy souborů. Přepínač jazyků v hlavičce (na mobilu v menu) vede na stejnou stránku v jiném jazyce, každá stránka má
